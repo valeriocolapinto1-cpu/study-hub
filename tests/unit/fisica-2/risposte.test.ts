@@ -67,7 +67,10 @@ const EXPECTED: Record<string, number> = {
 };
 
 describe('fisica-2: risposte numeriche degli esercizi statici', () => {
-  const numeric = all.filter((e) => e.answer?.some((a) => typeof a.value === 'number'));
+  // Gli esercizi di livello 3 (`f2-l3-*`, più campi di risposta) hanno il loro ricalcolo in livello-3.test.ts.
+  const numeric = all.filter(
+    (e) => !e.id.startsWith('f2-l3-') && e.answer?.some((a) => typeof a.value === 'number'),
+  );
   it('ogni esercizio numerico ha un ricalcolo', () => {
     expect(numeric.map((e) => e.id).sort()).toEqual(Object.keys(EXPECTED).sort());
   });

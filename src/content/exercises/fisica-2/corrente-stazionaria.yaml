@@ -519,3 +519,139 @@
       value: 0.544
       unit: 'W'
   origin: originale
+# Livello 3 (revisione di dicembre 2026): più passaggi, scelta del metodo, casi limite; valori verificati in tests/unit/fisica-2/livello-3.test.ts
+- id: f2-l3-cs-1
+  topic: corrente-stazionaria
+  objectives:
+    - corrente-stazionaria.4
+    - corrente-stazionaria.5
+  difficulty: 3
+  kind: static
+  figure:
+    netlist:
+      elements:
+        - { type: V, id: E1, a: a1, b: '0', label: E1 }
+        - { type: R, id: r1, a: a1, b: a, value: 3, label: r1 }
+        - { type: V, id: E2, a: a2, b: '0', label: E2 }
+        - { type: R, id: r2, a: a2, b: a, value: 6, label: r2 }
+        - { type: R, id: RL, a: a, b: '0', value: 2, label: RL }
+  statement:
+    it: 'Due generatori reali sono collegati in parallelo ai capi di un carico $R_L$: il primo ha $\mathcal E_1=18\,\mathrm{V}$ e resistenza interna $r_1=3\,\Omega$, il secondo $\mathcal E_2=6\,\mathrm{V}$ e $r_2=6\,\Omega$ (poli positivi dallo stesso lato). Calcola: la tensione $V_{th}$ e la resistenza $R_{th}$ del generatore equivalente di Thévenin visto dal carico; la potenza massima trasferibile a $R_L$; la corrente (con segno, positiva se uscente dal polo positivo) nel secondo generatore quando $R_L$ ha il valore di massimo trasferimento.'
+    en: 'Two real sources are connected in parallel across a load $R_L$: the first has $\mathcal E_1=18\,\mathrm{V}$ and internal resistance $r_1=3\,\Omega$, the second $\mathcal E_2=6\,\mathrm{V}$ and $r_2=6\,\Omega$ (positive terminals on the same side). Find: the voltage $V_{th}$ and resistance $R_{th}$ of the Thévenin equivalent seen by the load; the maximum power that can be delivered to $R_L$; the current (signed, positive if leaving the positive terminal) in the second source when $R_L$ has the maximum-transfer value.'
+  steps:
+    - title:
+        it: Generatore equivalente (Thévenin)
+        en: Equivalent source (Thévenin)
+      body:
+        it: 'Si toglie il carico: la tensione a vuoto è la tensione del nodo comune, ricavata con Millman (legge dei nodi): $V_{th}=\dfrac{\mathcal E_1/r_1+\mathcal E_2/r_2}{1/r_1+1/r_2}=\dfrac{6+1}{1/3+1/6}=14\,\mathrm{V}$. Spegnendo i generatori ($\mathcal E\to0$) le due resistenze interne sono in parallelo: $R_{th}=\dfrac{r_1r_2}{r_1+r_2}=2\,\Omega$.'
+        en: 'Remove the load: the open-circuit voltage is the common node voltage, found with Millman (node law): $V_{th}=\dfrac{\mathcal E_1/r_1+\mathcal E_2/r_2}{1/r_1+1/r_2}=\dfrac{6+1}{1/3+1/6}=14\,\mathrm{V}$. Turning the sources off ($\mathcal E\to0$) the two internal resistances are in parallel: $R_{th}=\dfrac{r_1r_2}{r_1+r_2}=2\,\Omega$.'
+    - title:
+        it: Massimo trasferimento di potenza
+        en: Maximum power transfer
+      body:
+        it: Con il generatore equivalente, $P_L=\dfrac{V_{th}^2R_L}{(R_{th}+R_L)^2}$ è massima per $R_L=R_{th}=2\,\Omega$ ($dP/dR_L=0$), e vale $P_{max}=\dfrac{V_{th}^2}{4R_{th}}=\dfrac{196}{8}=24{,}5\,\mathrm{W}$.
+        en: With the equivalent source, $P_L=\dfrac{V_{th}^2R_L}{(R_{th}+R_L)^2}$ is maximum for $R_L=R_{th}=2\,\Omega$ ($dP/dR_L=0$), and equals $P_{max}=\dfrac{V_{th}^2}{4R_{th}}=\dfrac{196}{8}=24.5\,\mathrm{W}$.
+    - title:
+        it: Correnti nei due rami
+        en: Currents in the two branches
+      body:
+        it: 'Con $R_L=2\,\Omega$ il nodo comune sta a $V_a=\dfrac{6+1}{1/3+1/6+1/2}=7\,\mathrm{V}$ (metà di $V_{th}$). Corrente uscente dal polo positivo del generatore 2: $I_2=\dfrac{\mathcal E_2-V_a}{r_2}=\dfrac{6-7}{6}\approx-0{,}167\,\mathrm{A}$: negativa, cioè il generatore 2 viene **caricato** (assorbe potenza) dal generatore 1, che eroga $I_1=\dfrac{18-7}{3}\approx3{,}67\,\mathrm{A}$. Verifica del nodo: $3{,}67-0{,}167=3{,}5\,\mathrm{A}=V_a/R_L$ ✓.'
+        en: 'With $R_L=2\,\Omega$ the common node sits at $V_a=\dfrac{6+1}{1/3+1/6+1/2}=7\,\mathrm{V}$ (half of $V_{th}$). Current leaving the positive terminal of source 2: $I_2=\dfrac{\mathcal E_2-V_a}{r_2}=\dfrac{6-7}{6}\approx-0.167\,\mathrm{A}$: negative, i.e. source 2 is being **charged** (absorbs power) by source 1, which delivers $I_1=\dfrac{18-7}{3}\approx3.67\,\mathrm{A}$. Node check: $3.67-0.167=3.5\,\mathrm{A}=V_a/R_L$ ✓.'
+    - title:
+        it: Rendimento (commento)
+        en: Efficiency (comment)
+      body:
+        it: 'Potenza erogata dai generatori: $\mathcal E_1I_1+\mathcal E_2I_2=66-1=65\,\mathrm{W}$; al carico arrivano $24{,}5\,\mathrm{W}$: rendimento $\approx38\,\%$. Il massimo trasferimento non è il massimo rendimento: a $R_L=R_{th}$ la metà della potenza va sempre nelle resistenze interne (equivalenti).'
+        en: 'Power delivered by the sources: $\mathcal E_1I_1+\mathcal E_2I_2=66-1=65\,\mathrm{W}$; the load receives $24.5\,\mathrm{W}$: efficiency $\approx38\,\%$. Maximum transfer is not maximum efficiency: at $R_L=R_{th}$ half the power always goes into the (equivalent) internal resistance.'
+  answer:
+    - label:
+        it: $V_{th}$
+        en: $V_{th}$
+      value: 14.0
+      unit: V
+    - label:
+        it: $R_{th}$
+        en: $R_{th}$
+      value: 2.0
+      unit: Ω
+    - label:
+        it: $P_{max}$
+        en: $P_{max}$
+      value: 24.5
+      unit: W
+    - label:
+        it: $I_2$
+        en: $I_2$
+      value: -0.16667
+      unit: A
+  origin: originale
+- id: f2-l3-cs-2
+  topic: corrente-stazionaria
+  objectives:
+    - corrente-stazionaria.7
+    - corrente-stazionaria.3
+  difficulty: 3
+  kind: static
+  figure:
+    netlist:
+      elements:
+        - { type: V, id: E, a: a, b: '0', label: E }
+        - { type: SW, id: T, a: a, b: b, closed: false, toggleAt: 0 }
+        - { type: R, id: R, a: b, b: c, value: 2000, label: R }
+        - { type: C, id: C, a: c, b: '0', value: 0.000005, label: C }
+  statement:
+    it: 'Un condensatore $C=5\,\mu\mathrm{F}$, inizialmente scarico, è caricato da un generatore ideale $\mathcal E=100\,\mathrm{V}$ attraverso $R=2\,\mathrm{k}\Omega$. Calcola: l''istante $t_{1/2}$ in cui l''energia nel condensatore è metà del valore finale; la potenza erogata dal generatore a quell''istante; l''energia dissipata in $R$ fino a $t_{1/2}$. A carica completata si riempie il condensatore (generatore ancora collegato) con un dielettrico di $\varepsilon_r=3$: calcola l''energia dissipata in $R$ durante il nuovo transitorio.'
+    en: 'A capacitor $C=5\,\mu\mathrm{F}$, initially uncharged, is charged by an ideal source $\mathcal E=100\,\mathrm{V}$ through $R=2\,\mathrm{k}\Omega$. Find: the instant $t_{1/2}$ at which the energy in the capacitor is half its final value; the power delivered by the source at that instant; the energy dissipated in $R$ up to $t_{1/2}$. When charging is complete the capacitor is filled (source still connected) with a dielectric of $\varepsilon_r=3$: find the energy dissipated in $R$ during the new transient.'
+  steps:
+    - title:
+        it: Carica del condensatore
+        en: Capacitor charging
+      body:
+        it: $\tau=RC=10\,\mathrm{ms}$. $v_C(t)=\mathcal E(1-e^{-t/\tau})$, $i(t)=\dfrac{\mathcal E}{R}e^{-t/\tau}$. Energia nel condensatore $U_C=\tfrac12Cv_C^2=\tfrac12C\mathcal E^2(1-e^{-t/\tau})^2$, valore finale $\tfrac12C\mathcal E^2=25\,\mathrm{mJ}$.
+        en: $\tau=RC=10\,\mathrm{ms}$. $v_C(t)=\mathcal E(1-e^{-t/\tau})$, $i(t)=\dfrac{\mathcal E}{R}e^{-t/\tau}$. Energy in the capacitor $U_C=\tfrac12Cv_C^2=\tfrac12C\mathcal E^2(1-e^{-t/\tau})^2$, final value $\tfrac12C\mathcal E^2=25\,\mathrm{mJ}$.
+    - title:
+        it: Istante di metà energia
+        en: Half-energy instant
+      body:
+        it: '$U_C=\tfrac12U_\infty\iff(1-e^{-t/\tau})^2=\tfrac12\iff e^{-t/\tau}=1-\tfrac1{\sqrt2}\approx0{,}2929$. Quindi $t_{1/2}=-\tau\ln(0{,}2929)\approx1{,}228\,\tau\approx12{,}28\,\mathrm{ms}$ (a quell''istante $v_C=\mathcal E/\sqrt2\approx70{,}7\,\mathrm{V}$: l''energia scala col quadrato della tensione).'
+        en: '$U_C=\tfrac12U_\infty\iff(1-e^{-t/\tau})^2=\tfrac12\iff e^{-t/\tau}=1-\tfrac1{\sqrt2}\approx0.2929$. So $t_{1/2}=-\tau\ln(0.2929)\approx1.228\,\tau\approx12.28\,\mathrm{ms}$ (at that instant $v_C=\mathcal E/\sqrt2\approx70.7\,\mathrm{V}$: energy scales with the square of the voltage).'
+    - title:
+        it: Potenza del generatore ed energia dissipata
+        en: Source power and dissipated energy
+      body:
+        it: '$P_g=\mathcal E\,i(t_{1/2})=\dfrac{\mathcal E^2}{R}e^{-t/\tau}=5\,\mathrm{W}\cdot0{,}2929\approx1{,}46\,\mathrm{W}$. L''energia dissipata in $R$ è $W_R=\int_0^{t}Ri^2dt''=\tfrac12C\mathcal E^2(1-e^{-2t/\tau})\approx25\,\mathrm{mJ}\cdot0{,}9142\approx22{,}9\,\mathrm{mJ}$: a quell''istante la dissipazione ha già superato l''energia immagazzinata ($12{,}5\,\mathrm{mJ}$): in totale il generatore ha fornito $35{,}4\,\mathrm{mJ}$.'
+        en: '$P_g=\mathcal E\,i(t_{1/2})=\dfrac{\mathcal E^2}{R}e^{-t/\tau}=5\,\mathrm{W}\cdot0.2929\approx1.46\,\mathrm{W}$. The energy dissipated in $R$ is $W_R=\int_0^{t}Ri^2dt''=\tfrac12C\mathcal E^2(1-e^{-2t/\tau})\approx25\,\mathrm{mJ}\cdot0.9142\approx22.9\,\mathrm{mJ}$: at that instant the dissipation already exceeds the stored energy ($12.5\,\mathrm{mJ}$): in total the source has supplied $35.4\,\mathrm{mJ}$.'
+    - title:
+        it: Inserimento del dielettrico
+        en: Dielectric insertion
+      body:
+        it: 'A $\mathcal E$ costante la nuova carica finale è $3C\mathcal E$: il generatore deve fornire $\Delta Q=2C\mathcal E=1\,\mathrm{mC}$ e quindi $W_g=\mathcal E\Delta Q=100\,\mathrm{mJ}$. L''energia del condensatore passa da $25\,\mathrm{mJ}$ a $75\,\mathrm{mJ}$: $\Delta U=\tfrac12(3C-C)\mathcal E^2=50\,\mathrm{mJ}$. La differenza è dissipata in $R$: $W_{diss}=W_g-\Delta U=50\,\mathrm{mJ}$, indipendente da $R$ (metà del lavoro del generatore, come nella carica a partire da zero).'
+        en: 'At constant $\mathcal E$ the new final charge is $3C\mathcal E$: the source must supply $\Delta Q=2C\mathcal E=1\,\mathrm{mC}$ and hence $W_g=\mathcal E\Delta Q=100\,\mathrm{mJ}$. The capacitor energy goes from $25\,\mathrm{mJ}$ to $75\,\mathrm{mJ}$: $\Delta U=\tfrac12(3C-C)\mathcal E^2=50\,\mathrm{mJ}$. The difference is dissipated in $R$: $W_{diss}=W_g-\Delta U=50\,\mathrm{mJ}$, independent of $R$ (half of the source work, as when charging from zero).'
+    - title:
+        it: Controllo
+        en: Check
+      body:
+        it: 'Ordine di grandezza: $t_{1/2}=-\tau\ln(1-1/\sqrt2)\approx1{,}23\,\tau=12{,}3\,\mathrm{ms}$, poco più di una costante di tempo, come atteso perché $U$ cresce come $(1-e^{-t/\tau})^2$. In ogni caso $W_R\le W_{diss,tot}$ e la potenza del generatore è positiva.'
+        en: 'Order of magnitude: $t_{1/2}=-\tau\ln(1-1/\sqrt2)\approx1.23\,\tau=12.3\,\mathrm{ms}$, a bit more than one time constant, as expected since $U$ grows like $(1-e^{-t/\tau})^2$. Also $W_R$ never exceeds the total dissipated energy and the generator power is positive.'
+  answer:
+    - label:
+        it: $t_{1/2}$
+        en: $t_{1/2}$
+      value: 12.279
+      unit: ms
+    - label:
+        it: $P_g$
+        en: $P_g$
+      value: 1.4645
+      unit: W
+    - label:
+        it: $W_R$
+        en: $W_R$
+      value: 22.855
+      unit: mJ
+    - label:
+        it: $W_{diss}$ (dielettrico)
+        en: $W_{diss}$ (dielectric)
+      value: 50.0
+      unit: mJ
+  origin: originale

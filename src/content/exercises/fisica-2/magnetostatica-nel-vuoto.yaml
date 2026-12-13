@@ -417,3 +417,129 @@
         en: '$\nabla\times\vec A=\mu_0\vec J$'
       correct: false
   origin: originale
+# Livello 3 (revisione di dicembre 2026): più passaggi, scelta del metodo, casi limite; valori verificati in tests/unit/fisica-2/livello-3.test.ts
+- id: f2-l3-mn-1
+  topic: magnetostatica-nel-vuoto
+  objectives:
+    - magnetostatica-nel-vuoto.4
+  difficulty: 3
+  kind: static
+  figure:
+    diagram:
+      {
+        type: magnetic-field,
+        params: { source: coax, innerLabel: a, outerLabel: b, shellLabel: c, currentLabel: I },
+      }
+  statement:
+    it: Un cavo coassiale ha un conduttore interno pieno di raggio $a=2\,\mathrm{mm}$ percorso dalla corrente $I=10\,\mathrm{A}$ distribuita uniformemente, e uno schermo cilindrico cavo di raggio interno $b=6\,\mathrm{mm}$ ed esterno $c=8\,\mathrm{mm}$ percorso dalla stessa corrente in verso opposto, distribuita uniformemente nella sezione dello schermo. Calcola il modulo di $\vec B$ a $r=1\,\mathrm{mm}$, $r=4\,\mathrm{mm}$ e $r=7\,\mathrm{mm}$ e spiega quanto vale (e perché) a $r=10\,\mathrm{mm}$.
+    en: A coaxial cable has a solid inner conductor of radius $a=2\,\mathrm{mm}$ carrying the current $I=10\,\mathrm{A}$ uniformly distributed, and a hollow cylindrical shield of inner radius $b=6\,\mathrm{mm}$ and outer radius $c=8\,\mathrm{mm}$ carrying the same current in the opposite direction, uniformly distributed over the shield cross-section. Find the magnitude of $\vec B$ at $r=1\,\mathrm{mm}$, $r=4\,\mathrm{mm}$ and $r=7\,\mathrm{mm}$ and explain what it is (and why) at $r=10\,\mathrm{mm}$.
+  steps:
+    - title:
+        it: Simmetria e circuitazione
+        en: Symmetry and circulation
+      body:
+        it: 'Per la simmetria cilindrica $\vec B=B(r)\hat u_\varphi$, con linee circolari attorno all''asse. Ampère su una circonferenza di raggio $r$: $2\pi rB=\mu_0I_{c}(r)$, con $I_c(r)$ la corrente concatenata (con segno).'
+        en: 'By cylindrical symmetry $\vec B=B(r)\hat u_\varphi$, with circular field lines around the axis. Ampère on a circle of radius $r$: $2\pi rB=\mu_0I_{c}(r)$, with $I_c(r)$ the (signed) enclosed current.'
+    - title:
+        it: Dentro il conduttore interno ($r<a$)
+        en: Inside the inner conductor ($r<a$)
+      body:
+        it: 'La corrente concatenata è la frazione di area $r^2/a^2$: $I_c=I\,r^2/a^2$ e $B=\dfrac{\mu_0Ir}{2\pi a^2}$. A $r=1\,\mathrm{mm}$: $B=\dfrac{2\cdot10^{-7}\cdot10\cdot10^{-3}}{4\cdot10^{-6}}=0{,}500\,\mathrm{mT}$.'
+        en: 'The enclosed current is the area fraction $r^2/a^2$: $I_c=I\,r^2/a^2$ and $B=\dfrac{\mu_0Ir}{2\pi a^2}$. At $r=1\,\mathrm{mm}$: $B=\dfrac{2\cdot10^{-7}\cdot10\cdot10^{-3}}{4\cdot10^{-6}}=0.500\,\mathrm{mT}$.'
+    - title:
+        it: Fra i conduttori ($a<r<b$)
+        en: Between the conductors ($a<r<b$)
+      body:
+        it: 'È concatenata tutta la corrente del filo interno: $B=\dfrac{\mu_0I}{2\pi r}$. A $r=4\,\mathrm{mm}$: $B=\dfrac{2\cdot10^{-7}\cdot10}{4\cdot10^{-3}}=0{,}500\,\mathrm{mT}$ (stesso valore di prima, per coincidenza: $B(a/2)=B(2a)=\mu_0I/(4\pi a)$).'
+        en: 'All the current of the inner wire is enclosed: $B=\dfrac{\mu_0I}{2\pi r}$. At $r=4\,\mathrm{mm}$: $B=\dfrac{2\cdot10^{-7}\cdot10}{4\cdot10^{-3}}=0.500\,\mathrm{mT}$ (same value as before, by coincidence: $B(a/2)=B(2a)=\mu_0I/(4\pi a)$).'
+    - title:
+        it: Dentro lo schermo ($b<r<c$)
+        en: Inside the shield ($b<r<c$)
+      body:
+        it: 'La corrente di ritorno è distribuita su un''area $\pi(c^2-b^2)$: la parte concatenata è $I\,\dfrac{r^2-b^2}{c^2-b^2}$ con verso opposto. $I_c=I\Big(1-\dfrac{r^2-b^2}{c^2-b^2}\Big)$; a $r=7\,\mathrm{mm}$: $I_c=I\Big(1-\dfrac{13}{28}\Big)=\dfrac{15}{28}I\approx5{,}36\,\mathrm{A}$ e $B=\dfrac{\mu_0I_c}{2\pi r}\approx0{,}153\,\mathrm{mT}$.'
+        en: 'The return current is spread over an area $\pi(c^2-b^2)$: the enclosed part is $I\,\dfrac{r^2-b^2}{c^2-b^2}$ in the opposite direction. $I_c=I\Big(1-\dfrac{r^2-b^2}{c^2-b^2}\Big)$; at $r=7\,\mathrm{mm}$: $I_c=I\Big(1-\dfrac{13}{28}\Big)=\dfrac{15}{28}I\approx5.36\,\mathrm{A}$ and $B=\dfrac{\mu_0I_c}{2\pi r}\approx0.153\,\mathrm{mT}$.'
+    - title:
+        it: Fuori dal cavo ($r>c$)
+        en: Outside the cable ($r>c$)
+      body:
+        it: 'La corrente totale concatenata è $I-I=0$: $B=0$ a $r=10\,\mathrm{mm}$ e ovunque fuori. Il campo è confinato fra i conduttori: è lo scopo dello schermo (nessun campo esterno, nessuna interferenza). Il campo è continuo in $r=a$, $b$, $c$ ✓ ($B(b^-)=\mu_0I/2\pi b$, $B(b^+)$ uguale perché lo schermo inizia con corrente concatenata nulla in più).'
+        en: 'The total enclosed current is $I-I=0$: $B=0$ at $r=10\,\mathrm{mm}$ and everywhere outside. The field is confined between the conductors: this is the purpose of the shield (no external field, no interference). The field is continuous at $r=a$, $b$, $c$ ✓ ($B(b^-)=\mu_0I/2\pi b$, and $B(b^+)$ is equal because the shield starts with no extra enclosed current).'
+    - title:
+        it: Controllo
+        en: Check
+      body:
+        it: 'Controllo: $B$ è continuo in $r=a,b,c$; sull''asse $B\to0$ e per $r>c$ la corrente totale è nulla, quindi il campo esterno è nullo (il coassiale non irradia in regime stazionario). Le unità: $\mu_0 I/(2\pi r)$ dà $\mathrm T$.'
+        en: 'Check: $B$ is continuous at $r=a,b,c$; on the axis $B\to0$ and for $r>c$ the total current is zero, so the outer field vanishes (a coaxial cable does not radiate in steady state). Units: $\mu_0 I/(2\pi r)$ gives $\mathrm T$.'
+  answer:
+    - label:
+        it: $B(1\,\mathrm{mm})$
+        en: $B(1\,\mathrm{mm})$
+      value: 0.5
+      unit: mT
+    - label:
+        it: $B(4\,\mathrm{mm})$
+        en: $B(4\,\mathrm{mm})$
+      value: 0.5
+      unit: mT
+    - label:
+        it: $B(7\,\mathrm{mm})$
+        en: $B(7\,\mathrm{mm})$
+      value: 0.15306
+      unit: mT
+  origin: originale
+- id: f2-l3-mn-2
+  topic: magnetostatica-nel-vuoto
+  objectives:
+    - magnetostatica-nel-vuoto.1
+  difficulty: 3
+  kind: static
+  statement:
+    it: 'Un fascio di ioni singolarmente carichi di neon-20 e neon-22 (masse $20\,\mathrm{u}$ e $22\,\mathrm{u}$, $\mathrm{u}=1{,}6605\cdot10^{-27}\,\mathrm{kg}$) attraversa un selettore di velocità con $E=20\,\mathrm{kV/m}$ e $B_1=0{,}10\,\mathrm{T}$ perpendicolari tra loro e al fascio, ed entra poi in uno spettrometro di massa con campo uniforme $B_2=0{,}50\,\mathrm{T}$ perpendicolare alla velocità. Calcola: la velocità degli ioni selezionati; il raggio dell''orbita del neon-20; la distanza fra i punti dove i due isotopi colpiscono la lastra, dopo mezza circonferenza; il tempo impiegato dal neon-20 a percorrerla.'
+    en: 'A beam of singly charged neon-20 and neon-22 ions (masses $20\,\mathrm{u}$ and $22\,\mathrm{u}$, $\mathrm{u}=1.6605\cdot10^{-27}\,\mathrm{kg}$) goes through a velocity selector with $E=20\,\mathrm{kV/m}$ and $B_1=0.10\,\mathrm{T}$ perpendicular to each other and to the beam, then enters a mass spectrometer with a uniform field $B_2=0.50\,\mathrm{T}$ perpendicular to the velocity. Find: the velocity of the selected ions; the orbit radius of neon-20; the distance between the points where the two isotopes hit the plate, after half a circle; the time taken by neon-20 to travel it.'
+  steps:
+    - title:
+        it: Selettore di velocità
+        en: Velocity selector
+      body:
+        it: 'Passano solo gli ioni su cui la forza elettrica e quella magnetica si annullano: $qE=qvB_1$, quindi $v=\dfrac{E}{B_1}=2{,}0\cdot10^{5}\,\mathrm{m/s}=200\,\mathrm{km/s}$, indipendente da massa e carica (per questo isotopi diversi escono con la stessa $v$).'
+        en: 'Only the ions for which the electric and magnetic forces cancel go through: $qE=qvB_1$, so $v=\dfrac{E}{B_1}=2.0\cdot10^{5}\,\mathrm{m/s}=200\,\mathrm{km/s}$, independent of mass and charge (which is why different isotopes exit with the same $v$).'
+    - title:
+        it: Orbita nello spettrometro
+        en: Orbit in the spectrometer
+      body:
+        it: 'In $B_2$ la forza di Lorentz fa da forza centripeta: $qvB_2=\dfrac{mv^2}{r}$, quindi $r=\dfrac{mv}{qB_2}$. Per il neon-20: $r_1=\dfrac{20\cdot1{,}6605\cdot10^{-27}\cdot2\cdot10^{5}}{1{,}602\cdot10^{-19}\cdot0{,}5}\approx8{,}29\,\mathrm{mm}$; per il neon-22 $r_2=\tfrac{22}{20}r_1\approx9{,}12\,\mathrm{mm}$.'
+        en: 'In $B_2$ the Lorentz force acts as the centripetal force: $qvB_2=\dfrac{mv^2}{r}$, so $r=\dfrac{mv}{qB_2}$. For neon-20: $r_1=\dfrac{20\cdot1.6605\cdot10^{-27}\cdot2\cdot10^{5}}{1.602\cdot10^{-19}\cdot0.5}\approx8.29\,\mathrm{mm}$; for neon-22 $r_2=\tfrac{22}{20}r_1\approx9.12\,\mathrm{mm}$.'
+    - title:
+        it: Distanza sulla lastra
+        en: Distance on the plate
+      body:
+        it: 'Dopo mezza circonferenza lo ione è a distanza $2r$ dall''ingresso: $\Delta x=2(r_2-r_1)=2r_1\cdot0{,}1\approx1{,}66\,\mathrm{mm}$. È proporzionale alla differenza di massa, ed è per questo che lo spettrometro separa gli isotopi.'
+        en: 'After half a circle the ion is at distance $2r$ from the entrance: $\Delta x=2(r_2-r_1)=2r_1\cdot0.1\approx1.66\,\mathrm{mm}$. It is proportional to the mass difference, which is why the spectrometer separates isotopes.'
+    - title:
+        it: Tempo di volo
+        en: Flight time
+      body:
+        it: 'Mezza circonferenza dura metà periodo: $t=\dfrac{T}{2}=\dfrac{\pi m}{qB_2}\approx\dfrac{\pi\cdot3{,}321\cdot10^{-26}}{1{,}602\cdot10^{-19}\cdot0{,}5}\approx1{,}30\,\mu\mathrm{s}$. Il periodo non dipende dal raggio né dalla velocità (principio del ciclotrone), solo da $m/q$ e $B$. Controllo: $\pi r_1/v=1{,}30\,\mu\mathrm{s}$ ✓.'
+        en: 'Half a circle takes half a period: $t=\dfrac{T}{2}=\dfrac{\pi m}{qB_2}\approx\dfrac{\pi\cdot3.321\cdot10^{-26}}{1.602\cdot10^{-19}\cdot0.5}\approx1.30\,\mu\mathrm{s}$. The period depends neither on the radius nor on the speed (cyclotron principle), only on $m/q$ and $B$. Check: $\pi r_1/v=1.30\,\mu\mathrm{s}$ ✓.'
+  answer:
+    - label:
+        it: $v$
+        en: $v$
+      value: 200.0
+      unit: km/s
+    - label:
+        it: $r_{20}$
+        en: $r_{20}$
+      value: 82.914
+      unit: mm
+    - label:
+        it: $\Delta x$
+        en: $\Delta x$
+      value: 16.583
+      unit: mm
+    - label:
+        it: $t$
+        en: $t$
+      value: 1.3024
+      unit: μs
+  origin: originale

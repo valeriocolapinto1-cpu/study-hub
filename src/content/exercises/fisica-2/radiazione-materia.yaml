@@ -384,3 +384,125 @@
         en: 'Kirchhoff introduces the backward wave'
       correct: false
   origin: originale
+# Livello 3 (revisione di dicembre 2026): più passaggi, scelta del metodo, casi limite; valori verificati in tests/unit/fisica-2/livello-3.test.ts
+- id: f2-l3-rm-1
+  topic: radiazione-materia
+  objectives:
+    - radiazione-materia.2
+  difficulty: 3
+  kind: static
+  figure:
+    diagram:
+      { type: refraction, params: { n1: 1.48, n2: 1.46, incidence: 80, critical: true, reflected: true } }
+  statement:
+    it: 'Una fibra ottica a salto d''indice ha un nucleo con $n_1=1{,}48$ e un mantello con $n_2=1{,}46$; la luce entra dall''aria ($n=1$) sulla faccia piana perpendicolare all''asse. Calcola: l''angolo critico di riflessione totale all''interfaccia nucleo-mantello; l''apertura numerica $\mathrm{NA}=\sqrt{n_1^2-n_2^2}$ e l''angolo massimo di ingresso in aria (misurato rispetto all''asse) perché il raggio resti guidato; la differenza di tempo di percorrenza su $1\,\mathrm{km}$ fra il raggio assiale e quello al limite di guida.'
+    en: 'A step-index optical fibre has a core with $n_1=1.48$ and a cladding with $n_2=1.46$; light enters from air ($n=1$) on the flat face perpendicular to the axis. Find: the critical angle for total reflection at the core–cladding interface; the numerical aperture $\mathrm{NA}=\sqrt{n_1^2-n_2^2}$ and the maximum entry angle in air (measured from the axis) for the ray to remain guided; the travel-time difference over $1\,\mathrm{km}$ between the axial ray and the ray at the guiding limit.'
+  steps:
+    - title:
+        it: Angolo critico
+        en: Critical angle
+      body:
+        it: 'La riflessione totale all''interfaccia nucleo-mantello richiede incidenza (rispetto alla normale all''interfaccia) $\theta\ge\theta_c$ con $\sin\theta_c=\dfrac{n_2}{n_1}$ (Snell con $\theta_2=90^\circ$; serve $n_1>n_2$): $\theta_c=\arcsin\dfrac{1{,}46}{1{,}48}\approx80{,}6^\circ$.'
+        en: 'Total reflection at the core–cladding interface requires incidence (from the interface normal) $\theta\ge\theta_c$ with $\sin\theta_c=\dfrac{n_2}{n_1}$ (Snell with $\theta_2=90^\circ$; it needs $n_1>n_2$): $\theta_c=\arcsin\dfrac{1.46}{1.48}\approx80.6^\circ$.'
+    - title:
+        it: Apertura numerica
+        en: Numerical aperture
+      body:
+        it: 'All''ingresso, Snell aria-nucleo: $\sin\theta_0=n_1\sin\theta_r$. Il raggio rifratto forma con l''asse l''angolo $\theta_r$, quindi con la normale all''interfaccia laterale $90^\circ-\theta_r$, che deve essere $\ge\theta_c$: $\cos\theta_r\ge\dfrac{n_2}{n_1}$. Al limite $\sin\theta_{0,max}=n_1\sin\theta_r=n_1\sqrt{1-n_2^2/n_1^2}=\sqrt{n_1^2-n_2^2}=\mathrm{NA}\approx0{,}2425$ e $\theta_{0,max}=\arcsin(0{,}2425)\approx14{,}0^\circ$.'
+        en: 'At entry, air–core Snell: $\sin\theta_0=n_1\sin\theta_r$. The refracted ray makes angle $\theta_r$ with the axis, hence $90^\circ-\theta_r$ with the normal to the lateral interface, which must be $\ge\theta_c$: $\cos\theta_r\ge\dfrac{n_2}{n_1}$. At the limit $\sin\theta_{0,max}=n_1\sin\theta_r=n_1\sqrt{1-n_2^2/n_1^2}=\sqrt{n_1^2-n_2^2}=\mathrm{NA}\approx0.2425$ and $\theta_{0,max}=\arcsin(0.2425)\approx14.0^\circ$.'
+    - title:
+        it: Dispersione modale
+        en: Modal dispersion
+      body:
+        it: 'Il raggio assiale percorre $L$ alla velocità $c/n_1$: $t_{min}=\dfrac{Ln_1}{c}\approx4{,}94\,\mu\mathrm{s}$. Il raggio al limite di guida (angolo con l''asse $\theta_r$ tale che $\cos\theta_r=n_2/n_1$) percorre il cammino $L/\cos\theta_r=Ln_1/n_2$: $t_{max}=\dfrac{Ln_1^2}{cn_2}$. La differenza è $\Delta t=\dfrac{Ln_1}{c}\Big(\dfrac{n_1}{n_2}-1\Big)\approx4{,}94\,\mu\mathrm{s}\cdot0{,}01370\approx67{,}6\,\mathrm{ns}$: limita la velocità di trasmissione di una fibra multimodo (impulsi che si allargano).'
+        en: 'The axial ray covers $L$ at speed $c/n_1$: $t_{min}=\dfrac{Ln_1}{c}\approx4.94\,\mu\mathrm{s}$. The ray at the guiding limit (axis angle $\theta_r$ with $\cos\theta_r=n_2/n_1$) travels the path $L/\cos\theta_r=Ln_1/n_2$: $t_{max}=\dfrac{Ln_1^2}{cn_2}$. The difference is $\Delta t=\dfrac{Ln_1}{c}\Big(\dfrac{n_1}{n_2}-1\Big)\approx4.94\,\mu\mathrm{s}\cdot0.01370\approx67.6\,\mathrm{ns}$: it limits the data rate of a multimode fibre (pulses spread out).'
+    - title:
+        it: Controllo
+        en: Check
+      body:
+        it: 'Se $n_2\to n_1$: $\mathrm{NA}\to0$ e $\Delta t\to0$ (nessuna guida, nessuna dispersione) ✓. Se $n_2=1$ (nucleo nudo in aria) $\mathrm{NA}=\sqrt{n_1^2-1}=1{,}09>1$: ogni raggio entrante è guidato ($\theta_{0,max}=90^\circ$) ✓ (la formula va sostituita da $\theta_{0,max}=90^\circ$ quando $\mathrm{NA}\ge1$).'
+        en: 'If $n_2\to n_1$: $\mathrm{NA}\to0$ and $\Delta t\to0$ (no guiding, no dispersion) ✓. If $n_2=1$ (bare core in air) $\mathrm{NA}=\sqrt{n_1^2-1}=1.09>1$: every entering ray is guided ($\theta_{0,max}=90^\circ$) ✓ (the formula is replaced by $\theta_{0,max}=90^\circ$ when $\mathrm{NA}\ge1$).'
+  answer:
+    - label:
+        it: $\theta_c$
+        en: $\theta_c$
+      value: 80.57
+      unit: °
+    - label:
+        it: $\mathrm{NA}$
+        en: $\mathrm{NA}$
+      value: 0.24249
+    - label:
+        it: $\theta_{0,max}$
+        en: $\theta_{0,max}$
+      value: 14.033
+      unit: °
+    - label:
+        it: $\Delta t$
+        en: $\Delta t$
+      value: 67.627
+      unit: ns
+  origin: originale
+- id: f2-l3-rm-2
+  topic: radiazione-materia
+  objectives:
+    - radiazione-materia.6
+  difficulty: 3
+  kind: static
+  figure:
+    diagram:
+      { type: slits, params: { slits: 2, width: 3, separation: 15, widthLabel: a, separationLabel: d } }
+  statement:
+    it: 'Due fenditure di larghezza $a=0{,}060\,\mathrm{mm}$ e distanti $d=0{,}30\,\mathrm{mm}$ sono illuminate da luce monocromatica di lunghezza d''onda $\lambda=600\,\mathrm{nm}$; lo schermo è a $D=2{,}0\,\mathrm{m}$ (angoli piccoli). Calcola: la distanza fra frange luminose consecutive dell''interferenza; la posizione del primo minimo di diffrazione dal centro; il numero di frange luminose di interferenza contenute nel massimo centrale di diffrazione; il rapporto fra l''intensità a $y=1{,}0\,\mathrm{mm}$ dal centro e quella al centro.'
+    en: 'Two slits of width $a=0.060\,\mathrm{mm}$ and separation $d=0.30\,\mathrm{mm}$ are illuminated by monochromatic light of wavelength $\lambda=600\,\mathrm{nm}$; the screen is at $D=2.0\,\mathrm{m}$ (small angles). Find: the spacing of consecutive bright interference fringes; the position of the first diffraction minimum from the centre; the number of bright interference fringes inside the central diffraction maximum; the ratio of the intensity at $y=1.0\,\mathrm{mm}$ from the centre to that at the centre.'
+  steps:
+    - title:
+        it: Interferenza e diffrazione
+        en: Interference and diffraction
+      body:
+        it: 'L''intensità è il prodotto del termine di interferenza (due fenditure) e dell''inviluppo di diffrazione (una fenditura): $I(\theta)=I_0\cos^2\beta\,\Big(\dfrac{\sin\alpha}{\alpha}\Big)^2$ con $\beta=\dfrac{\pi d\sin\theta}{\lambda}$, $\alpha=\dfrac{\pi a\sin\theta}{\lambda}$, e per angoli piccoli $\sin\theta\approx y/D$.'
+        en: 'The intensity is the product of the interference term (two slits) and the diffraction envelope (one slit): $I(\theta)=I_0\cos^2\beta\,\Big(\dfrac{\sin\alpha}{\alpha}\Big)^2$ with $\beta=\dfrac{\pi d\sin\theta}{\lambda}$, $\alpha=\dfrac{\pi a\sin\theta}{\lambda}$, and for small angles $\sin\theta\approx y/D$.'
+    - title:
+        it: Frange e minimo di diffrazione
+        en: Fringes and diffraction minimum
+      body:
+        it: 'Massimi di interferenza: $d\sin\theta=m\lambda$, cioè $\Delta y=\dfrac{\lambda D}{d}=\dfrac{600\cdot10^{-9}\cdot2}{0{,}3\cdot10^{-3}}=4{,}0\,\mathrm{mm}$. Primo minimo di diffrazione: $a\sin\theta=\lambda$, cioè $y_1=\dfrac{\lambda D}{a}=20\,\mathrm{mm}$.'
+        en: 'Interference maxima: $d\sin\theta=m\lambda$, i.e. $\Delta y=\dfrac{\lambda D}{d}=\dfrac{600\cdot10^{-9}\cdot2}{0.3\cdot10^{-3}}=4.0\,\mathrm{mm}$. First diffraction minimum: $a\sin\theta=\lambda$, i.e. $y_1=\dfrac{\lambda D}{a}=20\,\mathrm{mm}$.'
+    - title:
+        it: Frange nel massimo centrale
+        en: Fringes in the central maximum
+      body:
+        it: 'Il minimo di diffrazione cade a $m=d/a=5$: l''ordine 5 dell''interferenza coincide col minimo e manca (ordine mancante). Restano gli ordini $m=0,\pm1,\dots,\pm4$: $2\cdot4+1=9$ frange luminose nel massimo centrale.'
+        en: 'The diffraction minimum falls at $m=d/a=5$: interference order 5 coincides with the minimum and is missing. The orders $m=0,\pm1,\dots,\pm4$ remain: $2\cdot4+1=9$ bright fringes in the central maximum.'
+    - title:
+        it: Intensità relativa a 1 mm
+        en: Relative intensity at 1 mm
+      body:
+        it: 'A $y=1{,}0\,\mathrm{mm}$: $\sin\theta=5\cdot10^{-4}$, $\beta=\pi\cdot0{,}3\cdot10^{-3}\cdot5\cdot10^{-4}/6\cdot10^{-7}=\pi/4$ e $\alpha=\pi/20=0{,}1571$. $\cos^2\beta=0{,}5$ e $\Big(\dfrac{\sin\alpha}{\alpha}\Big)^2=\Big(\dfrac{0{,}15643}{0{,}15708}\Big)^2\approx0{,}9918$: $I/I_0\approx0{,}496$. Il punto è a metà fra il massimo centrale e il primo minimo di interferenza ($\beta=\pi/2$ a $y=2\,\mathrm{mm}$), dove ci si aspetta circa metà intensità ✓.'
+        en: 'At $y=1.0\,\mathrm{mm}$: $\sin\theta=5\cdot10^{-4}$, $\beta=\pi\cdot0.3\cdot10^{-3}\cdot5\cdot10^{-4}/6\cdot10^{-7}=\pi/4$ and $\alpha=\pi/20=0.1571$. $\cos^2\beta=0.5$ and $\Big(\dfrac{\sin\alpha}{\alpha}\Big)^2=\Big(\dfrac{0.15643}{0.15708}\Big)^2\approx0.9918$: $I/I_0\approx0.496$. The point is halfway between the central maximum and the first interference minimum ($\beta=\pi/2$ at $y=2\,\mathrm{mm}$), where about half the intensity is expected ✓.'
+    - title:
+        it: Controllo
+        en: Check
+      body:
+        it: 'Controllo: la frangia centrale ha $I/I_0=1$; a $y=\lambda D/d$ vale $\mathrm{sinc}^2(a/d)\approx0{,}875$, coerente con il rapporto $a/d=0{,}2$; agli ordini $\pm5$ (zero dell''inviluppo, $y_1=\lambda D/a$) l''intensità è nulla: per questo le frange sono $2\cdot4+1=9$.'
+        en: 'Check: the central fringe has $I/I_0=1$; at $y=\lambda D/d$ it equals $\mathrm{sinc}^2(a/d)\approx0.875$, consistent with $a/d=0.2$; at orders $\pm5$ (envelope zero, $y_1=\lambda D/a$) the intensity vanishes: hence $2\cdot4+1=9$ fringes.'
+  answer:
+    - label:
+        it: $\Delta y$
+        en: $\Delta y$
+      value: 4.0
+      unit: mm
+    - label:
+        it: $y_1$
+        en: $y_1$
+      value: 20.0
+      unit: mm
+    - label:
+        it: Numero di frange
+        en: Number of fringes
+      value: 9
+    - label:
+        it: $I/I_0$
+        en: $I/I_0$
+      value: 0.4959
+  origin: originale

@@ -530,3 +530,190 @@
   kind: generated
   generator: fisica-2/b4-rapporto-densita
   origin: tipologia-appello
+# Livello 3 (revisione di dicembre 2026): più passaggi, scelta del metodo, casi limite; valori verificati in tests/unit/fisica-2/livello-3.test.ts
+- id: f2-l3-cv-1
+  topic: campi-variabili
+  objectives:
+    - campi-variabili.1
+    - campi-variabili.5
+  difficulty: 3
+  kind: static
+  figure:
+    diagram:
+      {
+        type: induction,
+        params: { setup: sliding-bar, lengthLabel: l, velocityLabel: v, fieldLabel: B, resistanceLabel: R },
+      }
+  statement:
+    it: 'Una barra conduttrice di massa $m=0{,}1\,\mathrm{kg}$ e lunghezza $\ell=0{,}5\,\mathrm{m}$ scivola senza attrito su due rotaie orizzontali, collegate a un''estremità da una resistenza $R=2\,\Omega$ (resistenza di barra e rotaie trascurabile), in un campo magnetico uniforme verticale $B=0{,}8\,\mathrm{T}$. All''istante iniziale la barra ha velocità $v_0=5\,\mathrm{m/s}$ e poi nessuna forza esterna agisce. Calcola: la corrente iniziale; la costante di tempo del rallentamento; la distanza totale percorsa prima di fermarsi; la carica totale che attraversa $R$.'
+    en: 'A conducting bar of mass $m=0.1\,\mathrm{kg}$ and length $\ell=0.5\,\mathrm{m}$ slides without friction on two horizontal rails, joined at one end by a resistor $R=2\,\Omega$ (bar and rail resistance negligible), in a uniform vertical magnetic field $B=0.8\,\mathrm{T}$. At the initial instant the bar has speed $v_0=5\,\mathrm{m/s}$ and then no external force acts. Find: the initial current; the slowing-down time constant; the total distance travelled before stopping; the total charge flowing through $R$.'
+  steps:
+    - title:
+        it: F.e.m. e corrente
+        en: EMF and current
+      body:
+        it: 'La barra in moto taglia le linee di $\vec B$: $\mathcal E=B\ell v$ (Faraday-Neumann: il flusso concatenato col circuito cambia come $d\Phi/dt=B\ell v$). Corrente $I=\dfrac{B\ell v}{R}$; all''inizio $I_0=\dfrac{0{,}8\cdot0{,}5\cdot5}{2}=1{,}0\,\mathrm{A}$.'
+        en: 'The moving bar cuts the field lines of $\vec B$: $\mathcal E=B\ell v$ (Faraday-Neumann: the flux linked with the circuit changes as $d\Phi/dt=B\ell v$). Current $I=\dfrac{B\ell v}{R}$; initially $I_0=\dfrac{0.8\cdot0.5\cdot5}{2}=1.0\,\mathrm{A}$.'
+    - title:
+        it: Equazione del moto
+        en: Equation of motion
+      body:
+        it: La corrente nel campo dà la forza $F=-B\ell I=-\dfrac{B^2\ell^2}{R}v$, frenante (legge di Lenz). $m\dot v=-\dfrac{B^2\ell^2}{R}v$ ha soluzione $v(t)=v_0e^{-t/\tau}$ con $\tau=\dfrac{mR}{B^2\ell^2}=\dfrac{0{,}1\cdot2}{0{,}16}=1{,}25\,\mathrm{s}$.
+        en: The current in the field gives the force $F=-B\ell I=-\dfrac{B^2\ell^2}{R}v$, braking (Lenz's law). $m\dot v=-\dfrac{B^2\ell^2}{R}v$ has solution $v(t)=v_0e^{-t/\tau}$ with $\tau=\dfrac{mR}{B^2\ell^2}=\dfrac{0.1\cdot2}{0.16}=1.25\,\mathrm{s}$.
+    - title:
+        it: Distanza e carica
+        en: Distance and charge
+      body:
+        it: '$x_{tot}=\int_0^\infty v\,dt=v_0\tau=6{,}25\,\mathrm{m}$ (si ferma solo asintoticamente, ma percorre una distanza finita). La carica totale: $q=\int_0^\infty I\,dt=\dfrac{B\ell}{R}x_{tot}=\dfrac{\Delta\Phi}{R}=\dfrac{0{,}4\cdot6{,}25}{2}=1{,}25\,\mathrm{C}$ (legge di Felici: dipende solo dalla variazione di flusso $B\ell x_{tot}=2{,}5\,\mathrm{Wb}$ e da $R$).'
+        en: '$x_{tot}=\int_0^\infty v\,dt=v_0\tau=6.25\,\mathrm{m}$ (it stops only asymptotically, but covers a finite distance). Total charge: $q=\int_0^\infty I\,dt=\dfrac{B\ell}{R}x_{tot}=\dfrac{\Delta\Phi}{R}=\dfrac{0.4\cdot6.25}{2}=1.25\,\mathrm{C}$ (Felici''s law: it depends only on the flux change $B\ell x_{tot}=2.5\,\mathrm{Wb}$ and on $R$).'
+    - title:
+        it: Bilancio energetico
+        en: Energy balance
+      body:
+        it: 'Energia dissipata in $R$: $\int_0^\infty RI^2dt=\int R\dfrac{B^2\ell^2v^2}{R^2}dt=\tfrac12mv_0^2=1{,}25\,\mathrm{J}$: tutta l''energia cinetica iniziale diventa calore per effetto Joule ✓ (controllo con $\int_0^\infty R I_0^2e^{-2t/\tau}dt=RI_0^2\tau/2=2\cdot1\cdot0{,}625=1{,}25\,\mathrm{J}$).'
+        en: 'Energy dissipated in $R$: $\int_0^\infty RI^2dt=\int R\dfrac{B^2\ell^2v^2}{R^2}dt=\tfrac12mv_0^2=1.25\,\mathrm{J}$: all the initial kinetic energy becomes Joule heat ✓ (check with $\int_0^\infty R I_0^2e^{-2t/\tau}dt=RI_0^2\tau/2=2\cdot1\cdot0.625=1.25\,\mathrm{J}$).'
+  answer:
+    - label:
+        it: $I_0$
+        en: $I_0$
+      value: 1.0
+      unit: A
+    - label:
+        it: $\tau$
+        en: $\tau$
+      value: 1.25
+      unit: s
+    - label:
+        it: $x_{tot}$
+        en: $x_{tot}$
+      value: 6.25
+      unit: m
+    - label:
+        it: $q$
+        en: $q$
+      value: 1.25
+      unit: C
+  origin: originale
+- id: f2-l3-cv-2
+  topic: campi-variabili
+  objectives:
+    - campi-variabili.4
+    - campi-variabili.6
+  difficulty: 3
+  kind: static
+  figure:
+    netlist:
+      elements:
+        - { type: V, id: E, a: a, b: '0', label: E }
+        - { type: SW, id: T, a: a, b: b, closed: false, toggleAt: 0 }
+        - { type: R, id: R, a: b, b: c, value: 50, label: R }
+        - { type: L, id: L, a: c, b: '0', value: 0.2, label: L }
+  statement:
+    it: 'Un''induttanza $L=0{,}2\,\mathrm{H}$ in serie con una resistenza $R=50\,\Omega$ viene collegata all''istante $t=0$ a un generatore $\mathcal E=10\,\mathrm{V}$. Calcola: l''istante $t_{1/2}$ in cui l''energia magnetica è la metà del valore a regime. A regime il generatore viene escluso e il circuito ($L$ e $R$) viene chiuso su una resistenza $R_2=450\,\Omega$ in serie: calcola la tensione iniziale ai capi di $R_2$, la nuova costante di tempo e l''energia dissipata in $R_2$.'
+    en: 'An inductance $L=0.2\,\mathrm{H}$ in series with a resistance $R=50\,\Omega$ is connected at $t=0$ to a source $\mathcal E=10\,\mathrm{V}$. Find: the instant $t_{1/2}$ at which the magnetic energy is half its steady-state value. In steady state the source is removed and the circuit ($L$ and $R$) is closed on a resistance $R_2=450\,\Omega$ in series: find the initial voltage across $R_2$, the new time constant and the energy dissipated in $R_2$.'
+  steps:
+    - title:
+        it: Chiusura del circuito RL
+        en: Closing the RL circuit
+      body:
+        it: '$\tau=L/R=4\,\mathrm{ms}$. $i(t)=I_\infty(1-e^{-t/\tau})$ con $I_\infty=\mathcal E/R=0{,}2\,\mathrm{A}$ (all''inizio $i=0$: l''induttanza si oppone alla variazione). Energia magnetica $U=\tfrac12Li^2$: $U=\tfrac12U_\infty$ se $(1-e^{-t/\tau})^2=\tfrac12$.'
+        en: '$\tau=L/R=4\,\mathrm{ms}$. $i(t)=I_\infty(1-e^{-t/\tau})$ with $I_\infty=\mathcal E/R=0.2\,\mathrm{A}$ (initially $i=0$: the inductance opposes the change). Magnetic energy $U=\tfrac12Li^2$: $U=\tfrac12U_\infty$ if $(1-e^{-t/\tau})^2=\tfrac12$.'
+    - title:
+        it: Istante di metà energia
+        en: Half-energy instant
+      body:
+        it: $e^{-t/\tau}=1-\tfrac1{\sqrt2}\approx0{,}2929$, quindi $t_{1/2}=\tau\ln\dfrac1{0{,}2929}\approx1{,}228\,\tau\approx4{,}91\,\mathrm{ms}$. (Stessa struttura del circuito RC con $\mathcal E\leftrightarrow I_\infty$, $C\leftrightarrow L$.)
+        en: $e^{-t/\tau}=1-\tfrac1{\sqrt2}\approx0.2929$, so $t_{1/2}=\tau\ln\dfrac1{0.2929}\approx1.228\,\tau\approx4.91\,\mathrm{ms}$. (Same structure as the RC circuit with $\mathcal E\leftrightarrow I_\infty$, $C\leftrightarrow L$.)
+    - title:
+        it: Scarica su $R_2$
+        en: Discharge into $R_2$
+      body:
+        it: 'La corrente nell''induttanza non può cambiare istantaneamente: subito dopo il cambio vale ancora $I_\infty=0{,}2\,\mathrm{A}$, che ora attraversa $R_2$: $V_{R_2}(0^+)=I_\infty R_2=90\,\mathrm{V}$ (nove volte la tensione del generatore! è l''effetto della brusca interruzione). Nuova costante di tempo $\tau''=\dfrac{L}{R+R_2}=\dfrac{0{,}2}{500}=0{,}4\,\mathrm{ms}$.'
+        en: 'The current in the inductance cannot change instantaneously: right after the change it is still $I_\infty=0.2\,\mathrm{A}$, now flowing through $R_2$: $V_{R_2}(0^+)=I_\infty R_2=90\,\mathrm{V}$ (nine times the source voltage! This is the effect of the abrupt interruption). New time constant $\tau''=\dfrac{L}{R+R_2}=\dfrac{0.2}{500}=0.4\,\mathrm{ms}$.'
+    - title:
+        it: Bilancio energetico
+        en: Energy balance
+      body:
+        it: 'L''energia iniziale $\tfrac12LI_\infty^2=4\,\mathrm{mJ}$ si dissipa in $R$ e $R_2$ (in serie, stessa corrente) in proporzione alle resistenze: $W_{R_2}=4\,\mathrm{mJ}\cdot\dfrac{450}{500}=3{,}6\,\mathrm{mJ}$. Si verifica con l''integrale $\int_0^\infty R_2I_\infty^2e^{-2t/\tau''}dt=R_2I_\infty^2\tau''/2=450\cdot0{,}04\cdot0{,}2\,\mathrm{ms}=3{,}6\,\mathrm{mJ}$ ✓.'
+        en: 'The initial energy $\tfrac12LI_\infty^2=4\,\mathrm{mJ}$ is dissipated in $R$ and $R_2$ (in series, same current) in proportion to the resistances: $W_{R_2}=4\,\mathrm{mJ}\cdot\dfrac{450}{500}=3.6\,\mathrm{mJ}$. Check with the integral $\int_0^\infty R_2I_\infty^2e^{-2t/\tau''}dt=R_2I_\infty^2\tau''/2=450\cdot0.04\cdot0.2\,\mathrm{ms}=3.6\,\mathrm{mJ}$ ✓.'
+  answer:
+    - label:
+        it: $t_{1/2}$
+        en: $t_{1/2}$
+      value: 4.9118
+      unit: ms
+    - label:
+        it: $V_{R_2}(0^+)$
+        en: $V_{R_2}(0^+)$
+      value: 90.0
+      unit: V
+    - label:
+        it: $\tau'$
+        en: $\tau'$
+      value: 0.4
+      unit: ms
+    - label:
+        it: $W_{R_2}$
+        en: $W_{R_2}$
+      value: 3.6
+      unit: mJ
+  origin: originale
+- id: f2-l3-cv-3
+  topic: campi-variabili
+  objectives:
+    - campi-variabili.3
+    - campi-variabili.6
+  difficulty: 3
+  kind: static
+  figure:
+    diagram: { type: magnetic-field, params: { source: solenoid, currentLabel: I1 } }
+  statement:
+    it: 'Un solenoide lungo $\ell=40\,\mathrm{cm}$ con $N_1=500$ spire e raggio $r_1=2\,\mathrm{cm}$ è circondato, nella sua parte centrale, da una bobina corta di $N_2=100$ spire dello stesso raggio medio (si supponga che concateni tutto il flusso del solenoide e si trascurino gli effetti di bordo). Calcola: la mutua induttanza $M$; l''autoinduttanza $L_1$ del solenoide; la f.e.m. indotta nella bobina quando la corrente del solenoide scende linearmente da $2\,\mathrm{A}$ a $0$ in $5\,\mathrm{ms}$; l''energia magnetica del solenoide a $2\,\mathrm{A}$.'
+    en: 'A solenoid of length $\ell=40\,\mathrm{cm}$ with $N_1=500$ turns and radius $r_1=2\,\mathrm{cm}$ is surrounded, in its central part, by a short coil of $N_2=100$ turns of the same mean radius (assume that it links the whole solenoid flux and neglect edge effects). Find: the mutual inductance $M$; the self-inductance $L_1$ of the solenoid; the emf induced in the coil when the solenoid current decreases linearly from $2\,\mathrm{A}$ to $0$ in $5\,\mathrm{ms}$; the magnetic energy of the solenoid at $2\,\mathrm{A}$.'
+  steps:
+    - title:
+        it: Campo del solenoide e flusso
+        en: Solenoid field and flux
+      body:
+        it: 'Dentro il solenoide lungo $B=\mu_0\dfrac{N_1}{\ell}I_1$ (Ampère), uniforme su $A=\pi r_1^2\approx12{,}57\,\mathrm{cm^2}$. Flusso concatenato con una spira della bobina: $\Phi_{1}=BA$; con la bobina intera $\Phi_{12}=N_2BA$.'
+        en: 'Inside the long solenoid $B=\mu_0\dfrac{N_1}{\ell}I_1$ (Ampère), uniform over $A=\pi r_1^2\approx12.57\,\mathrm{cm^2}$. Flux linked with one turn of the coil: $\Phi_{1}=BA$; with the whole coil $\Phi_{12}=N_2BA$.'
+    - title:
+        it: Mutua e auto
+        en: Mutual and self
+      body:
+        it: '$M=\dfrac{\Phi_{12}}{I_1}=\dfrac{\mu_0N_1N_2A}{\ell}\approx197{,}4\,\mu\mathrm{H}$. L''autoinduttanza è il flusso concatenato con le stesse $N_1$ spire del solenoide: $L_1=\dfrac{N_1\Phi_1}{I_1}=\dfrac{\mu_0N_1^2A}{\ell}\approx987{,}0\,\mu\mathrm{H}$. Si noti $M=L_1N_2/N_1$.'
+        en: '$M=\dfrac{\Phi_{12}}{I_1}=\dfrac{\mu_0N_1N_2A}{\ell}\approx197.4\,\mu\mathrm{H}$. The self-inductance is the flux linked with the solenoid''s own $N_1$ turns: $L_1=\dfrac{N_1\Phi_1}{I_1}=\dfrac{\mu_0N_1^2A}{\ell}\approx987.0\,\mu\mathrm{H}$. Note $M=L_1N_2/N_1$.'
+    - title:
+        it: F.e.m. indotta
+        en: Induced emf
+      body:
+        it: '$\mathcal E_2=-M\dfrac{dI_1}{dt}$ con $\dfrac{dI_1}{dt}=-\dfrac{2\,\mathrm{A}}{5\,\mathrm{ms}}=-400\,\mathrm{A/s}$: $|\mathcal E_2|=197{,}4\,\mu\mathrm{H}\cdot400\,\mathrm{A/s}\approx78{,}96\,\mathrm{mV}$. Il segno è tale da opporsi alla diminuzione del flusso (Lenz): stessa direzione della corrente del solenoide.'
+        en: '$\mathcal E_2=-M\dfrac{dI_1}{dt}$ with $\dfrac{dI_1}{dt}=-\dfrac{2\,\mathrm{A}}{5\,\mathrm{ms}}=-400\,\mathrm{A/s}$: $|\mathcal E_2|=197.4\,\mu\mathrm{H}\cdot400\,\mathrm{A/s}\approx78.96\,\mathrm{mV}$. The sign opposes the decrease of flux (Lenz): same direction as the solenoid current.'
+    - title:
+        it: Energia magnetica
+        en: Magnetic energy
+      body:
+        it: '$U=\tfrac12L_1I_1^2=\tfrac12\cdot987{,}0\,\mu\mathrm{H}\cdot4\,\mathrm{A^2}\approx1{,}974\,\mathrm{mJ}$. Controllo con la densità di energia: $u=\dfrac{B^2}{2\mu_0}$ con $B=\mu_0N_1I/\ell=3{,}14\,\mathrm{mT}$ dà $u=3{,}93\,\mathrm{J/m^3}$, per il volume $A\ell=5{,}03\cdot10^{-4}\,\mathrm{m^3}$: $1{,}974\,\mathrm{mJ}$ ✓.'
+        en: '$U=\tfrac12L_1I_1^2=\tfrac12\cdot987.0\,\mu\mathrm{H}\cdot4\,\mathrm{A^2}\approx1.974\,\mathrm{mJ}$. Check with the energy density: $u=\dfrac{B^2}{2\mu_0}$ with $B=\mu_0N_1I/\ell=3.14\,\mathrm{mT}$ gives $u=3.93\,\mathrm{J/m^3}$, times the volume $A\ell=5.03\cdot10^{-4}\,\mathrm{m^3}$: $1.974\,\mathrm{mJ}$ ✓.'
+  answer:
+    - label:
+        it: $M$
+        en: $M$
+      value: 197.39
+      unit: μH
+    - label:
+        it: $L_1$
+        en: $L_1$
+      value: 986.96
+      unit: μH
+    - label:
+        it: $|\mathcal E_2|$
+        en: $|\mathcal E_2|$
+      value: 78.957
+      unit: mV
+    - label:
+        it: $U$
+        en: $U$
+      value: 1.9739
+      unit: mJ
+  origin: originale

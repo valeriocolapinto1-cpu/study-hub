@@ -326,3 +326,178 @@
       value: 2.246888e-07
       unit: 'N'
   origin: originale
+# Livello 3 (revisione di dicembre 2026): più passaggi, scelta del metodo, casi limite; valori verificati in tests/unit/fisica-2/livello-3.test.ts
+- id: f2-l3-cc-1
+  topic: conduttori-capacita
+  objectives:
+    - conduttori-capacita.3
+    - conduttori-capacita.5
+    - conduttori-capacita.6
+  difficulty: 3
+  kind: static
+  figure:
+    diagram:
+      {
+        type: charge-distribution,
+        params: { shape: sphere-in-shell, conductor: true, innerLabel: R1, outerLabel: R2 },
+      }
+  statement:
+    it: 'Una sfera conduttrice di raggio $R_1=5\,\mathrm{cm}$ con carica $Q=10\,\mathrm{nC}$ è al centro di un guscio sferico conduttore sottile di raggio $R_2=10\,\mathrm{cm}$, inizialmente scarico e isolato. Si collega poi il guscio a terra. Calcola: la capacità $C$ del sistema sfera-guscio; il potenziale della sfera dopo il collegamento a terra; l''energia dissipata nel collegamento; la pressione elettrostatica sul guscio dopo il collegamento.'
+    en: 'A conducting sphere of radius $R_1=5\,\mathrm{cm}$ with charge $Q=10\,\mathrm{nC}$ sits at the centre of a thin conducting spherical shell of radius $R_2=10\,\mathrm{cm}$, initially uncharged and isolated. The shell is then connected to ground. Find: the capacitance $C$ of the sphere–shell system; the potential of the sphere after grounding; the energy dissipated in the connection; the electrostatic pressure on the shell after grounding.'
+  steps:
+    - title:
+        it: Capacità
+        en: Capacitance
+      body:
+        it: 'Il sistema è un condensatore sferico: tra le armature $E=\dfrac{Q}{4\pi\varepsilon_0r^2}$, quindi $\Delta V=\dfrac{Q}{4\pi\varepsilon_0}\Big(\dfrac1{R_1}-\dfrac1{R_2}\Big)$ e $C=\dfrac{4\pi\varepsilon_0R_1R_2}{R_2-R_1}\approx11{,}13\,\mathrm{pF}$.'
+        en: 'The system is a spherical capacitor: between the plates $E=\dfrac{Q}{4\pi\varepsilon_0r^2}$, so $\Delta V=\dfrac{Q}{4\pi\varepsilon_0}\Big(\dfrac1{R_1}-\dfrac1{R_2}\Big)$ and $C=\dfrac{4\pi\varepsilon_0R_1R_2}{R_2-R_1}\approx11.13\,\mathrm{pF}$.'
+    - title:
+        it: 'Prima del collegamento: energia'
+        en: 'Before grounding: energy'
+      body:
+        it: 'Guscio isolato e scarico: la carica indotta $-Q$ sulla faccia interna è compensata da $+Q$ sull''esterna, che genera fuori un campo come quello di una carica $Q$ nel centro. Potenziale del guscio $kQ/R_2$, della sfera $kQ/R_1$ ($k=1/4\pi\varepsilon_0$). Energia: $U_1=\tfrac12QV_1=\dfrac{kQ^2}{2R_1}$.'
+        en: 'Isolated, uncharged shell: the induced charge $-Q$ on the inner face is compensated by $+Q$ on the outer one, which produces outside the field of a charge $Q$ at the centre. Shell potential $kQ/R_2$, sphere potential $kQ/R_1$ ($k=1/4\pi\varepsilon_0$). Energy: $U_1=\tfrac12QV_1=\dfrac{kQ^2}{2R_1}$.'
+    - title:
+        it: Dopo il collegamento a terra
+        en: After grounding
+      body:
+        it: 'La terra porta via la carica $+Q$ della faccia esterna: il guscio è a potenziale $0$ con carica $-Q$ e il campo fuori è nullo. La sfera ha $V_1=\dfrac{Q}{C}=kQ\Big(\dfrac1{R_1}-\dfrac1{R_2}\Big)\approx898{,}8\,\mathrm{V}$ (metà di $kQ/R_1\approx1797{,}5\,\mathrm{V}$). Energia $U_2=\tfrac12\dfrac{Q^2}{C}$, perciò l''energia dissipata (nel filo di terra) è $U_1-U_2=\dfrac{kQ^2}{2R_2}\approx4{,}494\,\mu\mathrm{J}$: è l''energia del campo che c''era fuori dal guscio.'
+        en: 'Ground takes away the $+Q$ of the outer face: the shell is at potential $0$ with charge $-Q$ and the field outside vanishes. The sphere has $V_1=\dfrac{Q}{C}=kQ\Big(\dfrac1{R_1}-\dfrac1{R_2}\Big)\approx898.8\,\mathrm{V}$ (half of $kQ/R_1\approx1797.5\,\mathrm{V}$). Energy $U_2=\tfrac12\dfrac{Q^2}{C}$, so the dissipated energy (in the ground wire) is $U_1-U_2=\dfrac{kQ^2}{2R_2}\approx4.494\,\mu\mathrm{J}$: it is the energy of the field that used to exist outside the shell.'
+    - title:
+        it: Pressione sul guscio
+        en: Pressure on the shell
+      body:
+        it: Ora l'unica carica del guscio è $-Q$ sulla faccia interna, con $\sigma=\dfrac{Q}{4\pi R_2^2}\approx79{,}6\,\mathrm{nC/m^2}$ in modulo. La pressione elettrostatica sul conduttore è $p=\dfrac{\sigma^2}{2\varepsilon_0}\approx3{,}58\cdot10^{-4}\,\mathrm{Pa}$, diretta verso l'esterno del conduttore (cioè verso la cavità tra sfera e guscio, dove c'è campo).
+        en: Now the only charge on the shell is $-Q$ on the inner face, with $\sigma=\dfrac{Q}{4\pi R_2^2}\approx79.6\,\mathrm{nC/m^2}$ in magnitude. The electrostatic pressure on the conductor is $p=\dfrac{\sigma^2}{2\varepsilon_0}\approx3.58\cdot10^{-4}\,\mathrm{Pa}$, directed out of the conductor (i.e. towards the gap between sphere and shell, where the field is).
+    - title:
+        it: Controllo
+        en: Check
+      body:
+        it: 'Il campo nella cavità vale al massimo $E(R_1)=Q/(4\pi\varepsilon_0R_1^2)\approx36\,\mathrm{kV/m}$ e la capacità $4\pi\varepsilon_0R_1R_2/(R_2-R_1)=2\cdot4\pi\varepsilon_0R_1$ (con $R_2=2R_1$) è doppia di quella della sola sfera isolata: coerente. Per $R_2\to\infty$ si ritrova $C\to4\pi\varepsilon_0R_1$; l''energia dissipata è positiva come deve essere.'
+        en: 'The cavity field is at most $E(R_1)=Q/(4\pi\varepsilon_0R_1^2)\approx36\,\mathrm{kV/m}$ and the capacitance $4\pi\varepsilon_0R_1R_2/(R_2-R_1)=2\cdot4\pi\varepsilon_0R_1$ (with $R_2=2R_1$) is twice that of the isolated sphere alone: consistent. For $R_2\to\infty$ it gives $C\to4\pi\varepsilon_0R_1$; the dissipated energy is positive, as it must be.'
+  answer:
+    - label:
+        it: $C$
+        en: $C$
+      value: 11.127
+      unit: pF
+    - label:
+        it: $V_1$ dopo
+        en: $V_1$ after
+      value: 898.76
+      unit: V
+    - label:
+        it: Energia dissipata
+        en: Dissipated energy
+      value: 4.4938
+      unit: μJ
+    - label:
+        it: $p$
+        en: $p$
+      value: 0.0003576
+      unit: Pa
+  origin: originale
+- id: f2-l3-cc-2
+  topic: conduttori-capacita
+  objectives:
+    - conduttori-capacita.4
+    - conduttori-capacita.6
+  difficulty: 3
+  kind: static
+  statement:
+    it: 'Un condensatore piano con armature di area $A=200\,\mathrm{cm^2}$ a distanza $d=5\,\mathrm{mm}$ nel vuoto è caricato a $V_0=500\,\mathrm{V}$ e poi isolato. Si inserisce, parallela alle armature e senza toccarle, una lastra conduttrice scarica di spessore $s=2\,\mathrm{mm}$. Calcola: la nuova capacità; la nuova differenza di potenziale; il lavoro fatto dalle forze del campo durante l''inserimento (di che segno è?).'
+    en: 'A parallel-plate capacitor with plates of area $A=200\,\mathrm{cm^2}$ at distance $d=5\,\mathrm{mm}$ in vacuum is charged to $V_0=500\,\mathrm{V}$ and then isolated. An uncharged conducting slab of thickness $s=2\,\mathrm{mm}$ is inserted parallel to the plates without touching them. Find: the new capacitance; the new potential difference; the work done by the field forces during insertion (what is its sign?).'
+  steps:
+    - title:
+        it: Stato iniziale
+        en: Initial state
+      body:
+        it: $C_0=\dfrac{\varepsilon_0A}{d}\approx35{,}4\,\mathrm{pF}$ e $Q=C_0V_0\approx17{,}7\,\mathrm{nC}$. Energia $U_0=\tfrac12C_0V_0^2\approx4{,}43\,\mu\mathrm{J}$. Una volta isolato, $Q$ resta costante.
+        en: $C_0=\dfrac{\varepsilon_0A}{d}\approx35.4\,\mathrm{pF}$ and $Q=C_0V_0\approx17.7\,\mathrm{nC}$. Energy $U_0=\tfrac12C_0V_0^2\approx4.43\,\mu\mathrm{J}$. Once isolated, $Q$ stays constant.
+    - title:
+        it: Effetto della lastra conduttrice
+        en: Effect of the conducting slab
+      body:
+        it: 'Dentro il conduttore $E=0$: il campo esiste solo nei due tratti vuoti, di spessore totale $d-s=3\,\mathrm{mm}$, con lo stesso $E=\sigma/\varepsilon_0$ di prima ($\sigma=Q/A$ non cambia). Quindi $V''=E\,(d-s)=V_0\dfrac{d-s}{d}=300\,\mathrm{V}$, e la capacità equivale a quella di un piano con distanza $d-s$ (due condensatori in serie): $C''=\dfrac{\varepsilon_0A}{d-s}\approx59{,}0\,\mathrm{pF}$. La posizione della lastra tra le armature non conta.'
+        en: 'Inside the conductor $E=0$: the field exists only in the two empty gaps, of total thickness $d-s=3\,\mathrm{mm}$, with the same $E=\sigma/\varepsilon_0$ as before ($\sigma=Q/A$ does not change). So $V''=E\,(d-s)=V_0\dfrac{d-s}{d}=300\,\mathrm{V}$, and the capacitance equals that of a capacitor with gap $d-s$ (two capacitors in series): $C''=\dfrac{\varepsilon_0A}{d-s}\approx59.0\,\mathrm{pF}$. The position of the slab between the plates does not matter.'
+    - title:
+        it: Lavoro del campo
+        en: Work done by the field
+      body:
+        it: 'A carica costante $U=Q^2/2C$: $U''=\tfrac12QV''\approx2{,}66\,\mu\mathrm{J}$. Il sistema è isolato, quindi il lavoro del campo è $W=U_0-U''=\tfrac12Q(V_0-V'')\approx1{,}77\,\mu\mathrm{J}$, positivo: la lastra viene risucchiata dentro il condensatore (la forza del campo spinge verso l''interno).'
+        en: 'At constant charge $U=Q^2/2C$: $U''=\tfrac12QV''\approx2.66\,\mu\mathrm{J}$. The system is isolated, so the field work is $W=U_0-U''=\tfrac12Q(V_0-V'')\approx1.77\,\mu\mathrm{J}$, positive: the slab is pulled into the capacitor (the field force pushes inwards).'
+    - title:
+        it: Controllo
+        en: Check
+      body:
+        it: 'Casi limite: $s\to0$ dà $C''\to C_0$, $V''\to V_0$, $W\to0$ ✓; $s\to d$ darebbe $C''\to\infty$ e $V''\to0$, cioè le due armature in contatto con la lastra ✓.'
+        en: 'Limiting cases: $s\to0$ gives $C''\to C_0$, $V''\to V_0$, $W\to0$ ✓; $s\to d$ would give $C''\to\infty$ and $V''\to0$, i.e. the two plates in contact with the slab ✓.'
+  answer:
+    - label:
+        it: $C'$
+        en: $C'$
+      value: 59.028
+      unit: pF
+    - label:
+        it: $V'$
+        en: $V'$
+      value: 300.0
+      unit: V
+    - label:
+        it: $W$ del campo
+        en: Field work $W$
+      value: 1.7708
+      unit: μJ
+  origin: originale
+- id: f2-l3-cc-3
+  topic: conduttori-capacita
+  objectives:
+    - conduttori-capacita.1
+    - conduttori-capacita.7
+  difficulty: 3
+  kind: static
+  statement:
+    it: 'Una carica puntiforme $q=+2\,\mathrm{nC}$ è a distanza $h=4\,\mathrm{cm}$ da un piano conduttore indefinito collegato a terra. Calcola: il modulo della forza con cui il piano attira la carica; il lavoro minimo da compiere per portare la carica all''infinito; il modulo della densità di carica indotta sul piano nel punto più vicino alla carica.'
+    en: 'A point charge $q=+2\,\mathrm{nC}$ is at distance $h=4\,\mathrm{cm}$ from an infinite grounded conducting plane. Find: the magnitude of the force by which the plane attracts the charge; the minimum work needed to take the charge to infinity; the magnitude of the induced surface charge density on the plane at the point nearest to the charge.'
+  steps:
+    - title:
+        it: Metodo delle immagini
+        en: Method of images
+      body:
+        it: 'Il piano a terra è la superficie equipotenziale $V=0$. Nel semispazio della carica la soluzione è unica e si ottiene con una carica immagine $-q$ nel punto simmetrico (a distanza $2h$ da $q$): per simmetria $V=0$ sul piano e la condizione al contorno è soddisfatta.'
+        en: 'The grounded plane is the equipotential surface $V=0$. In the half-space of the charge the solution is unique and is obtained with an image charge $-q$ at the symmetric point (at distance $2h$ from $q$): by symmetry $V=0$ on the plane and the boundary condition holds.'
+    - title:
+        it: Forza
+        en: Force
+      body:
+        it: 'La forza sulla carica reale è quella della sola immagine: $F=\dfrac{q^2}{4\pi\varepsilon_0(2h)^2}=\dfrac{kq^2}{4h^2}\approx5{,}62\,\mu\mathrm{N}$, attrattiva, perpendicolare al piano.'
+        en: 'The force on the real charge is that of the image alone: $F=\dfrac{q^2}{4\pi\varepsilon_0(2h)^2}=\dfrac{kq^2}{4h^2}\approx5.62\,\mu\mathrm{N}$, attractive, normal to the plane.'
+    - title:
+        it: Lavoro
+        en: Work
+      body:
+        it: 'Il lavoro esterno è l''opposto di quello della forza: $W=\int_h^\infty\dfrac{kq^2}{4x^2}\,dx=\dfrac{kq^2}{4h}\approx0{,}225\,\mu\mathrm{J}$. Attenzione: è la metà dell''energia $kq^2/2h$ di due cariche reali a distanza $2h$, perché il campo dell''immagine esiste solo da un lato del piano (l''energia del campo è la metà).'
+        en: 'The external work is the opposite of that of the force: $W=\int_h^\infty\dfrac{kq^2}{4x^2}\,dx=\dfrac{kq^2}{4h}\approx0.225\,\mu\mathrm{J}$. Note: this is half the energy $kq^2/2h$ of two real charges at distance $2h$, because the image field exists only on one side of the plane (the field energy is half).'
+    - title:
+        it: Carica indotta
+        en: Induced charge
+      body:
+        it: 'Nel punto $P$ del piano più vicino a $q$ (distanza $h$ da $q$ e da $-q$) i due campi si sommano lungo la normale: $E=\dfrac{2kq}{h^2}$. Per il teorema di Coulomb $|\sigma|=\varepsilon_0E=\dfrac{q}{2\pi h^2}\approx0{,}199\,\mu\mathrm{C/m^2}$ (carica negativa). Controllo: l''integrale di $\sigma$ su tutto il piano vale $-q$ (induzione completa).'
+        en: 'At the point $P$ of the plane nearest to $q$ (distance $h$ from both $q$ and $-q$) the two fields add along the normal: $E=\dfrac{2kq}{h^2}$. By Coulomb''s theorem $|\sigma|=\varepsilon_0E=\dfrac{q}{2\pi h^2}\approx0.199\,\mu\mathrm{C/m^2}$ (negative charge). Check: the integral of $\sigma$ over the whole plane equals $-q$ (complete induction).'
+  answer:
+    - label:
+        it: $F$
+        en: $F$
+      value: 5.6172
+      unit: μN
+    - label:
+        it: $W$
+        en: $W$
+      value: 0.22469
+      unit: μJ
+    - label:
+        it: $|\sigma|$
+        en: $|\sigma|$
+      value: 0.19894
+      unit: μC/m²
+  origin: originale

@@ -191,3 +191,132 @@
       value: 1.770838
       unit: 'μC/m²'
   origin: originale
+# Livello 3 (revisione di dicembre 2026): più passaggi, scelta del metodo, casi limite; valori verificati in tests/unit/fisica-2/livello-3.test.ts
+- id: f2-l3-di-1
+  topic: dielettrici
+  objectives:
+    - dielettrici.3
+    - dielettrici.4
+    - dielettrici.6
+  difficulty: 3
+  kind: static
+  figure:
+    diagram:
+      {
+        type: capacitor,
+        params:
+          {
+            geometry: parallel,
+            dielectric: layers,
+            dielectricLabels: [εr1, εr2],
+            voltageLabel: V,
+            field: true,
+          },
+      }
+  statement:
+    it: 'Un condensatore piano con armature di area $A=100\,\mathrm{cm^2}$ è riempito da due lastre dielettriche che occupano tutta la superficie e sono sovrapposte: la prima di spessore $d_1=2\,\mathrm{mm}$ e $\varepsilon_{r1}=4$, la seconda di spessore $d_2=4\,\mathrm{mm}$ e $\varepsilon_{r2}=2$. Le armature sono collegate a un generatore di $300\,\mathrm{V}$. Calcola: la capacità; il modulo del campo elettrico in ciascun dielettrico; la densità superficiale di carica di polarizzazione sull''interfaccia fra i due dielettrici (con segno, normale orientata dal dielettrico 1 al 2).'
+    en: 'A parallel-plate capacitor with plate area $A=100\,\mathrm{cm^2}$ is filled with two stacked dielectric slabs that cover the whole area: the first of thickness $d_1=2\,\mathrm{mm}$ and $\varepsilon_{r1}=4$, the second of thickness $d_2=4\,\mathrm{mm}$ and $\varepsilon_{r2}=2$. The plates are connected to a $300\,\mathrm{V}$ source. Find: the capacitance; the magnitude of the electric field in each dielectric; the polarization surface charge density at the interface between the two dielectrics (signed, normal pointing from dielectric 1 to 2).'
+  steps:
+    - title:
+        it: Capacità
+        en: Capacitance
+      body:
+        it: 'Le due lastre sono in serie (stessa $D$, tensioni che si sommano): $\dfrac1C=\dfrac{d_1}{\varepsilon_0\varepsilon_{r1}A}+\dfrac{d_2}{\varepsilon_0\varepsilon_{r2}A}$, cioè $C=\dfrac{\varepsilon_0A}{d_1/\varepsilon_{r1}+d_2/\varepsilon_{r2}}=\dfrac{\varepsilon_0A}{2{,}5\,\mathrm{mm}}\approx35{,}4\,\mathrm{pF}$.'
+        en: 'The two slabs are in series (same $D$, voltages add up): $\dfrac1C=\dfrac{d_1}{\varepsilon_0\varepsilon_{r1}A}+\dfrac{d_2}{\varepsilon_0\varepsilon_{r2}A}$, i.e. $C=\dfrac{\varepsilon_0A}{d_1/\varepsilon_{r1}+d_2/\varepsilon_{r2}}=\dfrac{\varepsilon_0A}{2.5\,\mathrm{mm}}\approx35.4\,\mathrm{pF}$.'
+    - title:
+        it: Spostamento e campi
+        en: Displacement and fields
+      body:
+        it: 'Carica libera $Q=CV\approx10{,}6\,\mathrm{nC}$. Gauss per $\vec D$ (solo cariche libere) con la normale alle lastre: $D=Q/A\approx1{,}06\,\mu\mathrm{C/m^2}$, uguale nei due dielettrici (condizione al contorno su $D_n$). Poi $E_i=\dfrac{D}{\varepsilon_0\varepsilon_{ri}}$: $E_1=30\,\mathrm{kV/m}$, $E_2=60\,\mathrm{kV/m}$. Controllo: $E_1d_1+E_2d_2=60+240=300\,\mathrm{V}$ ✓. Il campo è maggiore nel dielettrico con $\varepsilon_r$ minore.'
+        en: 'Free charge $Q=CV\approx10.6\,\mathrm{nC}$. Gauss for $\vec D$ (free charges only) with the normal to the slabs: $D=Q/A\approx1.06\,\mu\mathrm{C/m^2}$, equal in the two dielectrics (boundary condition on $D_n$). Then $E_i=\dfrac{D}{\varepsilon_0\varepsilon_{ri}}$: $E_1=30\,\mathrm{kV/m}$, $E_2=60\,\mathrm{kV/m}$. Check: $E_1d_1+E_2d_2=60+240=300\,\mathrm{V}$ ✓. The field is larger in the dielectric with smaller $\varepsilon_r$.'
+    - title:
+        it: Polarizzazione e carica di polarizzazione
+        en: Polarization and polarization charge
+      body:
+        it: '$P_i=\varepsilon_0(\varepsilon_{ri}-1)E_i=D\Big(1-\dfrac1{\varepsilon_{ri}}\Big)$: $P_1=0{,}75\,D\approx797\,\mathrm{nC/m^2}$, $P_2=0{,}5\,D\approx531\,\mathrm{nC/m^2}$, entrambe dirette da armatura positiva a negativa. Sull''interfaccia $\sigma_p=\vec P\cdot\hat n$ per ciascun lato (con $\hat n$ uscente dal dielettrico): lato 1 $+P_1$, lato 2 $-P_2$. Totale $\sigma_p=P_1-P_2=0{,}25\,D\approx266\,\mathrm{nC/m^2}$, positiva.'
+        en: '$P_i=\varepsilon_0(\varepsilon_{ri}-1)E_i=D\Big(1-\dfrac1{\varepsilon_{ri}}\Big)$: $P_1=0.75\,D\approx797\,\mathrm{nC/m^2}$, $P_2=0.5\,D\approx531\,\mathrm{nC/m^2}$, both directed from the positive to the negative plate. On the interface $\sigma_p=\vec P\cdot\hat n$ for each side (with $\hat n$ outward from the dielectric): side 1 gives $+P_1$, side 2 gives $-P_2$. Total $\sigma_p=P_1-P_2=0.25\,D\approx266\,\mathrm{nC/m^2}$, positive.'
+    - title:
+        it: Controllo
+        en: Check
+      body:
+        it: 'Se i due dielettrici fossero uguali ($\varepsilon_{r1}=\varepsilon_{r2}$) si avrebbe $\sigma_p=0$: nessuna carica di polarizzazione sull''interfaccia, come in un dielettrico omogeneo ✓. Senza dielettrici, a parità di tensione, il campo sarebbe $E=V/d=50\,\mathrm{kV/m}$ in tutto il volume ($d=6\,\mathrm{mm}$): i due valori trovati ($30$ e $60\,\mathrm{kV/m}$) lo comprendono, coerenti con $\varepsilon_r$ fra 2 e 4.'
+        en: 'If the two dielectrics were equal ($\varepsilon_{r1}=\varepsilon_{r2}$) one would get $\sigma_p=0$: no polarization charge on the interface, as in a homogeneous dielectric ✓. Without dielectrics, at the same voltage, the field would be $E=V/d=50\,\mathrm{kV/m}$ throughout ($d=6\,\mathrm{mm}$): the two values found ($30$ and $60\,\mathrm{kV/m}$) bracket it, consistent with $\varepsilon_r$ between 2 and 4.'
+  answer:
+    - label:
+        it: $C$
+        en: $C$
+      value: 35.417
+      unit: pF
+    - label:
+        it: $E_1$
+        en: $E_1$
+      value: 30.0
+      unit: kV/m
+    - label:
+        it: $E_2$
+        en: $E_2$
+      value: 60.0
+      unit: kV/m
+    - label:
+        it: $\sigma_p$
+        en: $\sigma_p$
+      value: 265.63
+      unit: nC/m²
+  origin: originale
+- id: f2-l3-di-2
+  topic: dielettrici
+  objectives:
+    - dielettrici.3
+    - dielettrici.4
+  difficulty: 3
+  kind: static
+  statement:
+    it: 'Una sfera conduttrice di raggio $a=2\,\mathrm{cm}$ porta la carica libera $Q=5\,\mathrm{nC}$ ed è rivestita da un guscio dielettrico omogeneo con $\varepsilon_r=3$ fino al raggio $b=5\,\mathrm{cm}$; all''esterno c''è il vuoto. Calcola: il modulo del campo elettrico a $r=3\,\mathrm{cm}$; il potenziale della sfera (nullo all''infinito); le densità superficiali di polarizzazione sulla faccia interna ($r=a$) e su quella esterna ($r=b$) del dielettrico.'
+    en: 'A conducting sphere of radius $a=2\,\mathrm{cm}$ carries the free charge $Q=5\,\mathrm{nC}$ and is coated with a homogeneous dielectric shell with $\varepsilon_r=3$ out to radius $b=5\,\mathrm{cm}$; outside there is vacuum. Find: the magnitude of the electric field at $r=3\,\mathrm{cm}$; the potential of the sphere (zero at infinity); the polarization surface densities on the inner face ($r=a$) and the outer face ($r=b$) of the dielectric.'
+  steps:
+    - title:
+        it: Spostamento con Gauss per D
+        en: Displacement from Gauss for D
+      body:
+        it: 'Per simmetria sferica e con sole cariche libere $Q$ sulla sfera: $D=\dfrac{Q}{4\pi r^2}$ per ogni $r>a$ (anche dentro il dielettrico: la polarizzazione non cambia $D$). Nel dielettrico $E=\dfrac{D}{\varepsilon_0\varepsilon_r}=\dfrac{kQ}{\varepsilon_rr^2}$; a $r=3\,\mathrm{cm}$: $E\approx16{,}6\,\mathrm{kV/m}$. Fuori $E=kQ/r^2$.'
+        en: 'By spherical symmetry, with free charge $Q$ only on the sphere: $D=\dfrac{Q}{4\pi r^2}$ for any $r>a$ (also inside the dielectric: polarization does not change $D$). In the dielectric $E=\dfrac{D}{\varepsilon_0\varepsilon_r}=\dfrac{kQ}{\varepsilon_rr^2}$; at $r=3\,\mathrm{cm}$: $E\approx16.6\,\mathrm{kV/m}$. Outside $E=kQ/r^2$.'
+    - title:
+        it: Potenziale della sfera
+        en: Potential of the sphere
+      body:
+        it: $V(a)=\int_a^bE\,dr+\int_b^\infty E\,dr=\dfrac{kQ}{\varepsilon_r}\Big(\dfrac1a-\dfrac1b\Big)+\dfrac{kQ}{b}=14{,}98\cdot30+44{,}94\cdot20\approx449{,}4+898{,}8\approx1348\,\mathrm{V}$ ($kQ=44{,}94\,\mathrm{V\cdot m}$, $1/a=50$, $1/b=20\,\mathrm{m^{-1}}$).
+        en: $V(a)=\int_a^bE\,dr+\int_b^\infty E\,dr=\dfrac{kQ}{\varepsilon_r}\Big(\dfrac1a-\dfrac1b\Big)+\dfrac{kQ}{b}=14.98\cdot30+44.94\cdot20\approx449.4+898.8\approx1348\,\mathrm{V}$ ($kQ=44.94\,\mathrm{V\cdot m}$, $1/a=50$, $1/b=20\,\mathrm{m^{-1}}$).
+    - title:
+        it: Cariche di polarizzazione
+        en: Polarization charges
+      body:
+        it: 'Nel dielettrico $\vec P=\varepsilon_0(\varepsilon_r-1)\vec E=\dfrac{\varepsilon_r-1}{\varepsilon_r}\dfrac{Q}{4\pi r^2}\hat u_r$. Densità superficiale $\sigma_p=\vec P\cdot\hat n$ con $\hat n$ uscente dal dielettrico: in $r=a$ ($\hat n=-\hat u_r$) $\sigma_{p,a}=-\dfrac{\varepsilon_r-1}{\varepsilon_r}\dfrac{Q}{4\pi a^2}\approx-663\,\mathrm{nC/m^2}$; in $r=b$ ($\hat n=+\hat u_r$) $\sigma_{p,b}=+\dfrac{\varepsilon_r-1}{\varepsilon_r}\dfrac{Q}{4\pi b^2}\approx+106\,\mathrm{nC/m^2}$.'
+        en: 'In the dielectric $\vec P=\varepsilon_0(\varepsilon_r-1)\vec E=\dfrac{\varepsilon_r-1}{\varepsilon_r}\dfrac{Q}{4\pi r^2}\hat u_r$. Surface density $\sigma_p=\vec P\cdot\hat n$ with $\hat n$ outward from the dielectric: at $r=a$ ($\hat n=-\hat u_r$) $\sigma_{p,a}=-\dfrac{\varepsilon_r-1}{\varepsilon_r}\dfrac{Q}{4\pi a^2}\approx-663\,\mathrm{nC/m^2}$; at $r=b$ ($\hat n=+\hat u_r$) $\sigma_{p,b}=+\dfrac{\varepsilon_r-1}{\varepsilon_r}\dfrac{Q}{4\pi b^2}\approx+106\,\mathrm{nC/m^2}$.'
+    - title:
+        it: Controllo
+        en: Check
+      body:
+        it: 'La carica di polarizzazione totale è nulla: $\sigma_{p,a}4\pi a^2+\sigma_{p,b}4\pi b^2=-\tfrac23Q+\tfrac23Q=0$ ✓ (il dielettrico è neutro). Il campo effettivo vicino alla sfera è dovuto a $Q-\tfrac23Q=\tfrac13Q$, cioè $Q/\varepsilon_r$: coerente con $E=kQ/(\varepsilon_rr^2)$ ✓.'
+        en: 'The total polarization charge is zero: $\sigma_{p,a}4\pi a^2+\sigma_{p,b}4\pi b^2=-\tfrac23Q+\tfrac23Q=0$ ✓ (the dielectric is neutral). The effective field near the sphere is due to $Q-\tfrac23Q=\tfrac13Q$, i.e. $Q/\varepsilon_r$: consistent with $E=kQ/(\varepsilon_rr^2)$ ✓.'
+  answer:
+    - label:
+        it: $E(3\,\mathrm{cm})$
+        en: $E(3\,\mathrm{cm})$
+      value: 16.644
+      unit: kV/m
+    - label:
+        it: $V(a)$
+        en: $V(a)$
+      value: 1348.1
+      unit: V
+    - label:
+        it: $\sigma_{p}(a)$
+        en: $\sigma_{p}(a)$
+      value: -663.15
+      unit: nC/m²
+    - label:
+        it: $\sigma_{p}(b)$
+        en: $\sigma_{p}(b)$
+      value: 106.1
+      unit: nC/m²
+  origin: originale

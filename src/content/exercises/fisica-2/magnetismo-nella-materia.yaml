@@ -173,3 +173,121 @@
         en: 'The area is stored energy, returned at the end of the cycle'
       correct: false
   origin: originale
+# Livello 3 (revisione di dicembre 2026): più passaggi, scelta del metodo, casi limite; valori verificati in tests/unit/fisica-2/livello-3.test.ts
+- id: f2-l3-mm-1
+  topic: magnetismo-nella-materia
+  objectives:
+    - magnetismo-nella-materia.2
+    - magnetismo-nella-materia.5
+  difficulty: 3
+  kind: static
+  figure:
+    diagram: { type: magnetic-field, params: { source: toroid, gap: true, gapLabel: g, currentLabel: I } }
+  statement:
+    it: 'Un nucleo di ferro (permeabilità relativa costante $\mu_r=1500$) ha forma di toroide di raggio medio $R=15\,\mathrm{cm}$ e sezione $S=4\,\mathrm{cm^2}$, con un traferro di larghezza $g=2\,\mathrm{mm}$. Su di esso sono avvolte $N=500$ spire percorse da $I=1{,}5\,\mathrm{A}$. Trascurando la dispersione del flusso e l''effetto di bordo nel traferro, calcola: il flusso $\Phi$; l''induzione $B$ nel ferro; il campo $H$ nel ferro; l''autoinduttanza $L$.'
+    en: 'An iron core (constant relative permeability $\mu_r=1500$) is shaped as a toroid of mean radius $R=15\,\mathrm{cm}$ and cross-section $S=4\,\mathrm{cm^2}$, with an air gap of width $g=2\,\mathrm{mm}$. $N=500$ turns carrying $I=1.5\,\mathrm{A}$ are wound on it. Neglecting flux leakage and fringing in the gap, find: the flux $\Phi$; the induction $B$ in the iron; the field $H$ in the iron; the self-inductance $L$.'
+  steps:
+    - title:
+        it: Circuito magnetico
+        en: Magnetic circuit
+      body:
+        it: 'Il flusso è lo stesso in tutta la sezione (nessuna dispersione, $\nabla\cdot\vec B=0$): $B=\Phi/S$ è uguale nel ferro e nel traferro. Legge di Hopkinson: $\mathcal F=NI=\Phi\,\mathcal R$ con $\mathcal R$ somma delle riluttanze in serie (ferro e traferro).'
+        en: 'The flux is the same through the whole section (no leakage, $\nabla\cdot\vec B=0$): $B=\Phi/S$ is equal in iron and gap. Hopkinson''s law: $\mathcal F=NI=\Phi\,\mathcal R$ with $\mathcal R$ the sum of the series reluctances (iron and gap).'
+    - title:
+        it: Riluttanze
+        en: Reluctances
+      body:
+        it: 'Lunghezza del ferro $\ell=2\pi R-g=0{,}9405\,\mathrm{m}$. $\mathcal R_{Fe}=\dfrac{\ell}{\mu_0\mu_rS}\approx1{,}247\cdot10^{6}\,\mathrm{H^{-1}}$ e $\mathcal R_g=\dfrac{g}{\mu_0S}\approx3{,}979\cdot10^{6}\,\mathrm{H^{-1}}$: il traferro, pur essendo lungo $0{,}2\,\%$ del circuito, ha una riluttanza circa 3 volte quella del ferro. $\mathcal R=5{,}226\cdot10^{6}\,\mathrm{H^{-1}}$.'
+        en: 'Iron length $\ell=2\pi R-g=0.9405\,\mathrm{m}$. $\mathcal R_{Fe}=\dfrac{\ell}{\mu_0\mu_rS}\approx1.247\cdot10^{6}\,\mathrm{H^{-1}}$ and $\mathcal R_g=\dfrac{g}{\mu_0S}\approx3.979\cdot10^{6}\,\mathrm{H^{-1}}$: the gap, though only $0.2\,\%$ of the circuit length, has a reluctance about 3 times that of the iron. $\mathcal R=5.226\cdot10^{6}\,\mathrm{H^{-1}}$.'
+    - title:
+        it: Flusso, induzione e campo
+        en: Flux, induction and field
+      body:
+        it: '$\Phi=\dfrac{NI}{\mathcal R}=\dfrac{750}{5{,}226\cdot10^{6}}\approx143{,}5\,\mu\mathrm{Wb}$, $B=\Phi/S\approx0{,}359\,\mathrm{T}$. Nel ferro $H_{Fe}=\dfrac{B}{\mu_0\mu_r}\approx190\,\mathrm{A/m}$ (nel traferro $H_g=B/\mu_0\approx2{,}86\cdot10^{5}\,\mathrm{A/m}$). Verifica della legge di Ampère per $\vec H$: $H_{Fe}\ell+H_gg\approx179+571=750\,\mathrm{A}=NI$ ✓.'
+        en: '$\Phi=\dfrac{NI}{\mathcal R}=\dfrac{750}{5.226\cdot10^{6}}\approx143.5\,\mu\mathrm{Wb}$, $B=\Phi/S\approx0.359\,\mathrm{T}$. In the iron $H_{Fe}=\dfrac{B}{\mu_0\mu_r}\approx190\,\mathrm{A/m}$ (in the gap $H_g=B/\mu_0\approx2.86\cdot10^{5}\,\mathrm{A/m}$). Check with Ampère''s law for $\vec H$: $H_{Fe}\ell+H_gg\approx179+571=750\,\mathrm{A}=NI$ ✓.'
+    - title:
+        it: Autoinduttanza
+        en: Self-inductance
+      body:
+        it: 'Il flusso concatenato è $N\Phi$: $L=\dfrac{N\Phi}{I}=\dfrac{N^2}{\mathcal R}\approx47{,}8\,\mathrm{mH}$. Senza traferro sarebbe $N^2/\mathcal R_{Fe}\approx200\,\mathrm{mH}$: il traferro riduce $L$ ma rende il circuito più lineare (lontano dalla saturazione del ferro).'
+        en: 'The linked flux is $N\Phi$: $L=\dfrac{N\Phi}{I}=\dfrac{N^2}{\mathcal R}\approx47.8\,\mathrm{mH}$. Without the gap it would be $N^2/\mathcal R_{Fe}\approx200\,\mathrm{mH}$: the gap lowers $L$ but makes the circuit more linear (away from iron saturation).'
+  answer:
+    - label:
+        it: $\Phi$
+        en: $\Phi$
+      value: 143.51
+      unit: μWb
+    - label:
+        it: $B$
+        en: $B$
+      value: 0.35877
+      unit: T
+    - label:
+        it: $H_{Fe}$
+        en: $H_{Fe}$
+      value: 190.33
+      unit: A/m
+    - label:
+        it: $L$
+        en: $L$
+      value: 47.836
+      unit: mH
+  origin: originale
+- id: f2-l3-mm-2
+  topic: magnetismo-nella-materia
+  objectives:
+    - magnetismo-nella-materia.2
+    - magnetismo-nella-materia.3
+  difficulty: 3
+  kind: static
+  statement:
+    it: 'In un blocco di ferro dolce (lineare, $\mu_r=1000$) l''induzione ha modulo $B_{Fe}=1{,}2\,\mathrm{T}$ e forma un angolo di $30^\circ$ con la normale alla superficie piana che lo separa dall''aria. Nell''aria, appena fuori dalla superficie, calcola: l''angolo che $\vec B$ forma con la normale; il modulo di $B$; la componente tangente di $\vec H$ (uguale nei due mezzi); la componente normale di $\vec H$.'
+    en: 'In a block of soft iron (linear, $\mu_r=1000$) the induction has magnitude $B_{Fe}=1.2\,\mathrm{T}$ and makes an angle of $30^\circ$ with the normal to the flat surface separating it from the air. In the air, just outside the surface, find: the angle $\vec B$ makes with the normal; the magnitude of $B$; the tangential component of $\vec H$ (equal in both media); the normal component of $\vec H$.'
+  steps:
+    - title:
+        it: Condizioni di raccordo
+        en: Boundary conditions
+      body:
+        it: 'Senza correnti libere di superficie: $B_n$ continua (da $\nabla\cdot\vec B=0$) e $H_t$ continua (da $\oint\vec H\cdot d\vec s=0$). Quindi $B_n$ nell''aria è uguale a quella nel ferro: $B_n=B_{Fe}\cos30^\circ\approx1{,}039\,\mathrm{T}$.'
+        en: 'With no free surface currents: $B_n$ is continuous (from $\nabla\cdot\vec B=0$) and $H_t$ is continuous (from $\oint\vec H\cdot d\vec s=0$). So $B_n$ in the air equals that in the iron: $B_n=B_{Fe}\cos30^\circ\approx1.039\,\mathrm{T}$.'
+    - title:
+        it: Componente tangente di H
+        en: Tangential component of H
+      body:
+        it: Nel ferro $B_t=B_{Fe}\sin30^\circ=0{,}600\,\mathrm{T}$ e $H_t=\dfrac{B_t}{\mu_0\mu_r}=\dfrac{0{,}6}{1{,}2566\cdot10^{-3}}\approx477{,}5\,\mathrm{A/m}$, valore che si conserva nell'aria.
+        en: In the iron $B_t=B_{Fe}\sin30^\circ=0.600\,\mathrm{T}$ and $H_t=\dfrac{B_t}{\mu_0\mu_r}=\dfrac{0.6}{1.2566\cdot10^{-3}}\approx477.5\,\mathrm{A/m}$, a value that is preserved in the air.
+    - title:
+        it: Nell'aria
+        en: In the air
+      body:
+        it: '$B_t^{aria}=\mu_0H_t=\dfrac{B_t}{\mu_r}=0{,}6\,\mathrm{mT}$: la componente tangente si riduce di $\mu_r$. $B_{aria}=\sqrt{B_n^2+B_t^2}\approx1{,}039\,\mathrm{T}$ e $\tan\theta_{aria}=\dfrac{\tan\theta_{Fe}}{\mu_r}$, cioè $\theta_{aria}\approx0{,}033^\circ$: le linee escono dal ferro quasi perpendicolari alla superficie. $H_n^{aria}=\dfrac{B_n}{\mu_0}\approx8{,}27\cdot10^{5}\,\mathrm{A/m}$ ($\mu_r$ volte la componente normale nel ferro, $827\,\mathrm{A/m}$).'
+        en: '$B_t^{air}=\mu_0H_t=\dfrac{B_t}{\mu_r}=0.6\,\mathrm{mT}$: the tangential component is reduced by $\mu_r$. $B_{air}=\sqrt{B_n^2+B_t^2}\approx1.039\,\mathrm{T}$ and $\tan\theta_{air}=\dfrac{\tan\theta_{Fe}}{\mu_r}$, i.e. $\theta_{air}\approx0.033^\circ$: the lines leave the iron almost perpendicular to the surface. $H_n^{air}=\dfrac{B_n}{\mu_0}\approx8.27\cdot10^{5}\,\mathrm{A/m}$ ($\mu_r$ times the normal component in the iron, $827\,\mathrm{A/m}$).'
+    - title:
+        it: Controllo
+        en: Check
+      body:
+        it: 'È la legge di rifrazione delle linee di $\vec B$: $\dfrac{\tan\theta_1}{\tan\theta_2}=\dfrac{\mu_1}{\mu_2}$. Caso limite $\mu_r\to1$: nessuna deviazione ✓. È lo stesso motivo per cui un materiale ad alta permeabilità «incanala» il flusso e per cui lo schermo magnetico funziona.'
+        en: 'This is the refraction law of the $\vec B$ lines: $\dfrac{\tan\theta_1}{\tan\theta_2}=\dfrac{\mu_1}{\mu_2}$. Limiting case $\mu_r\to1$: no deviation ✓. It is the same reason why a high-permeability material «channels» the flux and why magnetic shielding works.'
+  answer:
+    - label:
+        it: $\theta_{aria}$
+        en: $\theta_{air}$
+      value: 0.03308
+      unit: °
+      tol: 0.03
+    - label:
+        it: $B_{aria}$
+        en: $B_{air}$
+      value: 1.0392
+      unit: T
+    - label:
+        it: $H_t$
+        en: $H_t$
+      value: 477.46
+      unit: A/m
+    - label:
+        it: $H_n$ (aria)
+        en: $H_n$ (air)
+      value: 826990.0
+      unit: A/m
+  origin: originale
