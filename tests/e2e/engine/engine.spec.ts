@@ -394,3 +394,50 @@ test('ExportImport: file andata e ritorno, QR e codice incollato', async ({ page
   await page.getByRole('button', { name: 'Leggi il codice' }).click();
   await expect(page.getByText('Codice incompleto o danneggiato.')).toBeVisible();
 });
+
+test('ExercisePlayer: chiudendo e riaprendo la pagina si riprende da dove si era', async ({ page }) => {
+  await page.goto(`${C}esercizi/resistori/`);
+  const div = page.locator('article#partitore');
+  await hydrated(page, 'article#partitore');
+  await div.getByLabel('Corrente').fill('2 A');
+  await div.getByRole('button', { name: 'Verifica' }).click();
+  await expect(div.getByRole('status')).not.toBeEmpty();
+  await div.getByRole('button', { name: 'Suggerimento' }).click();
+  await div.getByRole('button', { name: 'Mostra il passo successivo' }).click();
+  await expect(div.locator('.sh-step')).toHaveCount(1);
+  // una variante diversa di un generato resta quella
+  const g = page.locator('article#ohm-generato');
+  await hydrated(page, 'article#ohm-generato');
+  await g.getByRole('button', { name: 'Nuova variante' }).click();
+  await expect(g.locator('.sh-exercise__statement')).toBeVisible();
+  const enunciato = await g.locator('.sh-exercise__statement').innerText();
+  await g.getByLabel('V', { exact: true }).fill('3,3');
+  await page.waitForTimeout(400); // attesa del salvataggio (si salva dopo 250 ms)
+
+  await page.reload();
+  await hydrated(page, 'article#partitore');
+  await expect(div.getByLabel('Corrente')).toHaveValue('2 A');
+  await expect(div.getByRole('status')).not.toBeEmpty();
+  await expect(div.locator('.sh-hints li')).toHaveCount(0); // con un passo aperto i suggerimenti si nascondono
+  await expect(div.locator('.sh-step')).toHaveCount(1);
+  await hydrated(page, 'article#ohm-generato');
+  await expect(g.getByLabel('V', { exact: true })).toHaveValue('3,3');
+  await expect(g.locator('.katex').first()).toBeVisible();
+  expect(await g.locator('.sh-exercise__statement').innerText()).toBe(enunciato);
+
+  // l'elenco degli esercizi segnala quelli lasciati a metà
+  await page.goto(`${C}esercizi/`);
+  await hydrated(page, '.sh-list');
+  await expect(page.locator('.ex-row:has(a[href$="#partitore"]) .ex-status--inprogress')).toBeVisible();
+  await page.goBack();
+  await hydrated(page, 'article#partitore');
+
+  // «Ricomincia» cancella anche lo stato salvato
+  await div.getByRole('button', { name: 'Ricomincia' }).click();
+  await expect(div.getByLabel('Corrente')).toHaveValue('');
+  await page.waitForTimeout(400);
+  await page.reload();
+  await hydrated(page, 'article#partitore');
+  await expect(div.getByLabel('Corrente')).toHaveValue('');
+  await expect(div.locator('.sh-step')).toHaveCount(0);
+});

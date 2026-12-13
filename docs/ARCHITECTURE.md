@@ -146,7 +146,7 @@ I file `src/courses/<courseId>/generators/*.ts` si registrano da soli; `loadAllG
 
 `src/engine/storage.ts`: chiavi `sh:v1:<scope>:<area>` (scope = courseId | `global`), valori JSON, ogni accesso in try/catch.
 API: `read(scope, area, fallback)`, `write`, `update`, `remove`, `listKeys(scope?)`, `subscribe(scope, area, cb)` (evento `sh:storage`
-nella scheda e `storage` tra schede), `setStorageBackend()` per i test. Aree tipiche: `progress`, `srs`, `exam`, `notes`, `studied`, `settings`;
+nella scheda e `storage` tra schede), `setStorageBackend()` per i test. Aree tipiche: `progress`, `srs`, `exam`, `notes`, `studied`, `exstate` (esercizio in corso: variante, risposte, suggerimenti e passaggi aperti; `src/engine/exstate.ts`), `settings`;
 globali: `theme`, `lang`, `examDates`, `migrations`, `backup`, `lastStudy` (con `<corso>:lastPage`: ultima pagina di studio, «Riprendi da dove eri»; non esportate),
 `courseIndex` (`"hidden"`/`"shown"`: indice del corso nascosto, preferenza del dispositivo, non esportata; `src/lib/course-index.ts`),
 `firstSteps` (guida della panoramica chiusa, R8).

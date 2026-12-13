@@ -3,7 +3,8 @@
  * Esercizio interattivo: enunciato, figura, risposta (con unità, complessi,
  * scelte), verifica con feedback sugli errori tipici, suggerimenti, soluzione
  * a passi rivelabili, "nuova variante" per i generati. Salva i tentativi in
- * `sh:v1:<courseId>:progress`. Con `exercise.detailsUrl` (pagina di un argomento)
+ * `sh:v1:<courseId>:progress` e l'esercizio in corso (variante, risposte, suggerimenti e passaggi aperti,
+ * correzione) in `sh:v1:<courseId>:exstate`: chiudendo e riaprendo la pagina si riprende da dove si era. Con `exercise.detailsUrl` (pagina di un argomento)
  * passi e spiegazioni delle scelte non sono nelle props: si scaricano da
  * `dati/<argomento>.json` al primo suggerimento, passo o verifica.
  */
@@ -13,6 +14,7 @@ import type { ExerciseData, TopicData } from '../engine/course-data';
 import { answerHelpKey } from '../engine/course-data';
 import { feedbackText, gradeAnswers, gradeChoice, type MultiResult } from '../engine/grading';
 import { toAnswerSpec } from '../engine/exam';
+import { isBlankState, loadExerciseState, saveExerciseState } from '../engine/exstate';
 import { exerciseStatus, loadProgress, saveAttempt, type ProgressState } from '../engine/progress';
 import { choiceOrder, deriveSeed, randomSeed } from '../engine/random';
 import { formatExpected, generatedContent, staticContent, type Content } from './lib/exercise-content';
@@ -93,6 +95,7 @@ export default function ExercisePlayer({
     if (!generated) return;
     // variante già resa a build-time: niente generatori né KaTeX nel browser
     if (seed === exercise.pregeneratedSeed) {
+      contentSeed.current = seed;
       setContent(staticContent(full ?? exercise));
       return;
     }
@@ -100,7 +103,11 @@ export default function ExercisePlayer({
     setContent(null);
     setGenError(false);
     generatedContent(courseId, exercise.generator!, seed, lang)
-      .then((c) => alive && setContent(c))
+      .then((c) => {
+        if (!alive) return;
+        contentSeed.current = seed;
+        setContent(c);
+      })
       .catch(() => alive && setGenError(true));
     return () => {
       alive = false;
@@ -134,12 +141,85 @@ export default function ExercisePlayer({
   }, [full]);
 
   const reset = () => {
+    selfResult.current = null;
     setFields([]);
     setPicked([]);
     setResult(null);
     setRevealed(0);
     setHints(0);
   };
+
+  // ── Stato dell'esercizio in corso: ripreso all'apertura, salvato a ogni modifica ──────────────
+  // Al primo render (anche sul server) il componente parte vuoto, così l'HTML statico non dipende da
+  // localStorage; l'effetto qui sotto rimette variante, risposte, suggerimenti e correzione.
+  /** Punteggio scelto negli esercizi da autovalutare (per salvarlo). */
+  const selfResult = useRef<number | null>(null);
+  const restored = useRef(false);
+  const firstSave = useRef(true);
+  /** Correzione da rifare appena il contenuto della variante salvata è pronto. */
+  const pendingCheck = useRef<{ self?: number } | null>(null);
+  /** Seme a cui appartiene `content` (il contenuto della variante vecchia resta finché arriva la nuova). */
+  const contentSeed = useRef<number | null>(null);
+  useEffect(() => {
+    const saved = loadExerciseState(courseId, exercise.id);
+    restored.current = true;
+    if (!saved) return;
+    if (generated && saved.seed !== undefined && saved.seed !== seed) setSeed(saved.seed);
+    setFields(saved.fields);
+    setPicked(saved.picked);
+    setHints(saved.hints);
+    setRevealed(saved.revealed);
+    if (saved.checked || saved.self !== undefined)
+      pendingCheck.current = saved.self !== undefined ? { self: saved.self } : {};
+    if (saved.hints > 0 || saved.revealed > 0 || saved.checked) loadDetails();
+  }, []);
+
+  // Rifà la correzione dello stato ripreso, senza registrare un nuovo tentativo.
+  useEffect(() => {
+    const pending = pendingCheck.current;
+    if (!pending || !content) return;
+    if (generated && !staticVariant && contentSeed.current !== seed) return;
+    pendingCheck.current = null;
+    if (pending.self !== undefined) {
+      const sc = pending.self;
+      setResult({ status: sc === 1 ? 'correct' : sc > 0 ? 'partial' : 'wrong', score: sc, fields: [] });
+    } else setResult(gradeNow(fieldsRef.current));
+  }, [content, seed]);
+
+  // Salvataggio (con un attimo di attesa mentre si scrive) e subito alla chiusura della pagina.
+  const snapshot = useRef<(() => void) | null>(null);
+  useEffect(() => {
+    // la prima esecuzione è quella dello stato vuoto del primo render: non deve cancellare quello salvato
+    if (firstSave.current) {
+      firstSave.current = false;
+      return;
+    }
+    if (!restored.current || pendingCheck.current) return;
+    const state = {
+      ...(generated ? { seed } : {}),
+      fields,
+      picked,
+      hints,
+      revealed,
+      checked: !!result && result.status !== 'blank' && result.status !== 'invalid' && !selfResult.current,
+      ...(selfResult.current !== null ? { self: selfResult.current } : {}),
+    };
+    const write = () => {
+      snapshot.current = null;
+      saveExerciseState(courseId, exercise.id, isBlankState(state, seed0 ?? 1) ? null : state);
+    };
+    snapshot.current = write;
+    const id = setTimeout(write, 250);
+    return () => clearTimeout(id);
+  }, [fields, picked, hints, revealed, result, seed]);
+  useEffect(() => {
+    const flush = () => snapshot.current?.();
+    addEventListener('pagehide', flush);
+    return () => {
+      removeEventListener('pagehide', flush);
+      flush();
+    };
+  }, []);
 
   // Alternative rimescolate per esercizio, variante e giro: il giro è il numero di tentativi già
   // fatti, letto una volta all'apertura (SSR e primo render: giro 0, stesso ordine) e poi fermo
@@ -164,16 +244,20 @@ export default function ExercisePlayer({
   const H = `h${headingLevel}` as 'h2' | 'h3';
   const title = number !== undefined ? t(lang, 'exercise.title', { n: number }) : exercise.title;
 
+  function gradeNow(current: string[]): MultiResult {
+    return content!.choices?.length
+      ? gradeChoice({ correct: content!.choices.flatMap((c, i) => (c.correct ? [i] : [])) }, picked)
+      : gradeAnswers(
+          content!.answer.map(toAnswerSpec),
+          content!.answer.map((_, i) => current[i] ?? ''),
+        );
+  }
+
   const check = (current: string[] = fieldsRef.current) => {
     if (!content) return;
     // spiegazioni delle scelte: arrivano con i testi completi
     if (content.choices?.length) loadDetails();
-    const r = content.choices?.length
-      ? gradeChoice({ correct: content.choices.flatMap((c, i) => (c.correct ? [i] : [])) }, picked)
-      : gradeAnswers(
-          content.answer.map(toAnswerSpec),
-          content.answer.map((_, i) => current[i] ?? ''),
-        );
+    const r = gradeNow(current);
     setResult(r);
     if (r.status !== 'blank' && r.status !== 'invalid') {
       saveAttempt(courseId, exercise.id, {
@@ -187,6 +271,7 @@ export default function ExercisePlayer({
   };
 
   const selfGrade = (score: number) => {
+    selfResult.current = score;
     saveAttempt(courseId, exercise.id, { at: Date.now(), score });
     setResult({ status: score === 1 ? 'correct' : score > 0 ? 'partial' : 'wrong', score, fields: [] });
   };
@@ -397,6 +482,11 @@ export default function ExercisePlayer({
                 }}
               >
                 {t(lang, 'exercise.newVariant')}
+              </button>
+            )}
+            {(result || hints > 0 || revealed > 0 || fields.some((f) => f !== '') || picked.length > 0) && (
+              <button type="button" class="btn btn--ghost" onClick={reset}>
+                {t(lang, 'exercise.restart')}
               </button>
             )}
           </div>

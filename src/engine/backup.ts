@@ -12,7 +12,7 @@ import { BACKUP_AREA, GLOBAL_SCOPE, listKeys, parseKey, read, write } from './st
 export { BACKUP_AREA };
 export const BACKUP_INTERVAL_MS = 30 * 86_400_000;
 /** Aree che contengono lavoro dell'utente (le impostazioni da sole non contano). */
-const USER_AREAS = ['progress', 'srs', 'exam', 'notes'];
+const USER_AREAS = ['progress', 'srs', 'exam', 'notes', 'exstate'];
 
 export interface BackupState {
   lastExport?: number;

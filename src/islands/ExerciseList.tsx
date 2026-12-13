@@ -8,6 +8,7 @@
  */
 import { useMemo, useState } from 'preact/hooks';
 import type { TopicInfo } from '../engine/course-data';
+import { loadExstate, type ExstateFile } from '../engine/exstate';
 import { exerciseStatus, loadProgress, type ExerciseStatus, type ProgressState } from '../engine/progress';
 import { useStored } from './lib/hooks';
 import { t, type Lang } from './lib/i18n';
@@ -72,6 +73,8 @@ export default function ExerciseList({
     () => loadProgress(courseId),
     null,
   );
+  // Esercizi lasciati a metà (risposte, suggerimenti o passaggi aperti): si riprendono da dove erano.
+  const [exstate] = useStored<ExstateFile | null>(courseId, 'exstate', () => loadExstate(courseId), null);
   const topicTitle = useMemo(() => Object.fromEntries(topics.map((tp) => [tp.id, tp.title])), [topics]);
   const objectives = topic ? (topics.find((tp) => tp.id === topic)?.objectives ?? []) : [];
 
@@ -230,6 +233,11 @@ export default function ExerciseList({
                               {t(lang, it.generated ? 'engine.generated' : 'list.static')}
                             </span>
                             <span class={`ex-status ex-status--${st}`}>{t(lang, `engine.status.${st}`)}</span>
+                            {exstate?.items[it.id] && st !== 'risolto' && (
+                              <span class="ex-status ex-status--inprogress">
+                                {t(lang, 'list.inProgress')}
+                              </span>
+                            )}
                           </span>
                         </span>
                       </li>
