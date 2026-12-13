@@ -61,7 +61,7 @@ export const SAMPLE_PAGES: SamplePage[] = [
   // capitolo più pesante di tutti i formulari (41 formule, ~285 KB)
   {
     name: 'fisica-2-formulario-capitolo-it',
-    path: `${BASE}it/anno-2/fisica-2/formulario/elettrostatica-nel-vuoto-conduttori-dielettrici/`,
+    path: `${BASE}it/anno-2/fisica-2/formulario/elettrostatica-nel-vuoto-conduttori-dielettrici-1-2/`,
     visual: 'viewport',
   },
   { name: 'fisica-2-esercizi-en', path: `${BASE}en/anno-2/fisica-2/esercizi/onde-elettromagnetiche/` },

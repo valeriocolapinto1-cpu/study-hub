@@ -117,6 +117,11 @@ export const formulaSchema = z.strictObject({
   usage: localized.optional(),
   /** Errore tipico nell'uso della formula. */
   pitfall: localized.optional(),
+  /**
+   * «Da dove viene»: i passaggi che portano alla formula dalle leggi di base del corso.
+   * Un passo per paragrafo (righe vuote tra i passi), matematica in `$…$`.
+   */
+  derivation: localized.optional(),
 });
 export type Formula = z.infer<typeof formulaSchema>;
 

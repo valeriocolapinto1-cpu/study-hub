@@ -51,7 +51,7 @@ module.exports = {
         // Formulari: indice dei capitoli e capitoli più pesanti (voci con content-visibility e
         // tracciati SVG condivisi; il formulario completo è solo in stampa).
         `${BASE}/it/anno-2/teoria-circuiti/formulario/`,
-        `${BASE}/it/anno-2/fisica-2/formulario/elettrostatica-nel-vuoto-conduttori-dielettrici/`,
+        `${BASE}/it/anno-2/fisica-2/formulario/elettrostatica-nel-vuoto-conduttori-dielettrici-1-2/`,
         `${BASE}/en/anno-1/fisica-1/formulario/sistemi-di-punti-e-corpo-rigido/`,
         `${BASE}/it/anno-2/teoria-circuiti/formulario/vi-caratterizzazione-esterna/`,
         // Sezioni del motore con i dati delle isole fuori dall'HTML (indice + dati/<argomento>.json).
