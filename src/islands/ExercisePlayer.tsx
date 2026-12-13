@@ -14,10 +14,11 @@ import type { ExerciseData, TopicData } from '../engine/course-data';
 import { answerHelpKey } from '../engine/course-data';
 import { feedbackText, gradeAnswers, gradeChoice, type MultiResult } from '../engine/grading';
 import { toAnswerSpec } from '../engine/exam';
-import { isBlankState, loadExerciseState, saveExerciseState } from '../engine/exstate';
 import { exerciseStatus, loadProgress, saveAttempt, type ProgressState } from '../engine/progress';
 import { choiceOrder, deriveSeed, randomSeed } from '../engine/random';
 import { formatExpected, generatedContent, staticContent, type Content } from './lib/exercise-content';
+import type { ExerciseState } from '../engine/exstate';
+import { readRaw, storageKey } from '../engine/storage';
 import { fetchJson, useStored } from './lib/hooks';
 import { t, type Lang } from './lib/i18n';
 import './islands.css';
@@ -48,6 +49,9 @@ const STATUS_CLASS: Record<string, string> = {
   invalid: 'is-wrong',
   blank: '',
 };
+
+/** Stato dell'esercizio in corso: modulo a parte, scaricato solo se serve (budget di JavaScript). */
+const exstate = () => import('../engine/exstate');
 
 export default function ExercisePlayer({
   lang,
@@ -160,8 +164,14 @@ export default function ExercisePlayer({
   /** Seme a cui appartiene `content` (il contenuto della variante vecchia resta finché arriva la nuova). */
   const contentSeed = useRef<number | null>(null);
   useEffect(() => {
-    const saved = loadExerciseState(courseId, exercise.id);
-    if (!saved) return;
+    // senza niente di salvato (primo accesso) il modulo non si scarica nemmeno
+    if (readRaw(storageKey(courseId, 'exstate')) === null) return;
+    void exstate().then(({ loadExerciseState }) => {
+      const saved = loadExerciseState(courseId, exercise.id);
+      if (saved) restore(saved);
+    });
+  }, []);
+  const restore = (saved: ExerciseState) => {
     if (generated && saved.seed !== undefined && saved.seed !== seed) setSeed(saved.seed);
     setFields(saved.fields);
     setPicked(saved.picked);
@@ -170,7 +180,7 @@ export default function ExercisePlayer({
     selfResult.current = saved.self ?? null;
     if (saved.checked || saved.self !== undefined) pendingCheck.current = {};
     if (saved.hints > 0 || saved.revealed > 0 || saved.checked) loadDetails();
-  }, []);
+  };
 
   // Rifà la correzione dello stato ripreso, senza registrare un nuovo tentativo.
   useEffect(() => {
@@ -202,9 +212,13 @@ export default function ExercisePlayer({
         !!result && result.status !== 'blank' && result.status !== 'invalid' && selfResult.current === null,
       ...(selfResult.current !== null ? { self: selfResult.current } : {}),
     };
+    // il modulo parte a scaricarsi alla prima modifica; la scrittura aspetta un attimo comunque
+    const loading = exstate();
     const write = () => {
       snapshot.current = null;
-      saveExerciseState(courseId, exercise.id, isBlankState(state, seed0 ?? 1) ? null : state);
+      void loading.then(({ isBlankState, saveExerciseState }) =>
+        saveExerciseState(courseId, exercise.id, isBlankState(state, seed0 ?? 1) ? null : state),
+      );
     };
     snapshot.current = write;
     const id = setTimeout(write, 250);
