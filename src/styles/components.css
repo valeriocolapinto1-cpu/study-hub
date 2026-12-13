@@ -1664,6 +1664,22 @@ progress.progress__bar::-moz-progress-bar {
 .formula-entry__meta dd {
   margin: 0;
 }
+.formula-entry__derivation {
+  margin: var(--space-2xs) 0 0;
+  font: 400 var(--step--1) / 1.5 var(--font-sans);
+}
+.formula-entry__derivation summary {
+  cursor: pointer;
+  color: var(--accent-strong);
+  font-weight: 600;
+}
+.formula-entry__derivation ol {
+  margin: var(--space-2xs) 0 0;
+  padding-left: 1.4em;
+}
+.formula-entry__derivation li + li {
+  margin-top: var(--space-2xs);
+}
 .formula-entry__link {
   margin: var(--space-3xs) 0 0;
   font: 400 var(--step--1) / 1.4 var(--font-sans);

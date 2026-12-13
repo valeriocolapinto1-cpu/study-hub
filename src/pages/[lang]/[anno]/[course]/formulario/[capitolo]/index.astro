@@ -149,6 +149,37 @@ const count = (n: number) => t(lang, n === 1 ? 'formulary.countOne' : 'formulary
 <script>
   import { read, write } from '../../../../../../engine/storage';
 
+  // «Da dove viene»: i passi si scaricano una volta sola, all'apertura della prima derivazione.
+  const derivations = document.querySelectorAll<HTMLDetailsElement>('details[data-derivation]');
+  if (derivations.length > 0) {
+    let loaded: Promise<Record<string, string[]>> | undefined;
+    const load = () =>
+      (loaded ??= fetch(new URL('../derivazioni.json', location.href)).then((r) => {
+        if (!r.ok) throw new Error(String(r.status));
+        return r.json() as Promise<Record<string, string[]>>;
+      }));
+    for (const d of derivations) {
+      d.hidden = false;
+      d.addEventListener('toggle', () => {
+        const list = d.querySelector<HTMLOListElement>('[data-derivation-steps]')!;
+        if (!d.open || list.childElementCount > 0) return;
+        load().then(
+          (all) => {
+            for (const html of all[d.dataset.derivation!] ?? []) {
+              const li = document.createElement('li');
+              li.innerHTML = html;
+              list.append(li);
+            }
+          },
+          () => {
+            loaded = undefined;
+            list.textContent = list.dataset.err ?? '';
+          },
+        );
+      });
+    }
+  }
+
   const root = document.querySelector<HTMLElement>('[data-formulary]');
   if (root) {
     const course = root.dataset.formulary!;

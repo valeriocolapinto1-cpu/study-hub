@@ -20,7 +20,18 @@ interface ChapterTopic {
 interface ChapterFormula {
   id: string;
   topic: string;
+  /** Opzionali: servono solo a stimare il peso della pagina del capitolo. */
+  latex?: string | undefined;
+  label?: { it: string } | undefined;
 }
+
+/**
+ * Peso massimo (caratteri di LaTeX + nome) di una pagina di capitolo: oltre, il capitolo si divide per
+ * argomenti in più pagine, per restare sotto il limite di dimensione delle pagine (300 KB, `html-size`).
+ * Calibrato sulle pagine reali: ~3300 caratteri ≈ 270 KB di HTML.
+ */
+const MAX_CHAPTER_WEIGHT = 3300;
+const weight = (f: ChapterFormula) => (f.latex?.length ?? 0) + (f.label?.it.length ?? 0);
 
 export interface FormularyChapter<T extends ChapterTopic, F extends ChapterFormula> {
   slug: string;
@@ -64,9 +75,41 @@ export function formularyChapters<T extends ChapterTopic, F extends ChapterFormu
       out.push({ slug: '', group: topic.group, items: [{ topic, formulas: fs }], count: 0 });
     }
   }
-  const chapters = out
+  const nonEmpty = out
     .map((c) => ({ ...c, items: c.items.filter((x) => x.formulas.length > 0) }))
     .filter((c) => c.items.length > 0);
+  // capitoli troppo pesanti: divisi per argomenti consecutivi in parti di peso simile (≤ massimo)
+  const chapters: FormularyChapter<T, F>[] = [];
+  for (const c of nonEmpty) {
+    const w = (x: { formulas: F[] }) => x.formulas.reduce((n, f) => n + weight(f), 0);
+    const total = c.items.reduce((n, x) => n + w(x), 0);
+    if (total <= MAX_CHAPTER_WEIGHT || c.items.length < 2) {
+      chapters.push(c);
+      continue;
+    }
+    const parts: (typeof c.items)[] = [];
+    let cur: typeof c.items = [];
+    let curW = 0;
+    for (const x of c.items) {
+      if (cur.length && curW + w(x) > MAX_CHAPTER_WEIGHT) {
+        parts.push(cur);
+        cur = [];
+        curW = 0;
+      }
+      cur.push(x);
+      curW += w(x);
+    }
+    if (cur.length) parts.push(cur);
+    parts.forEach((items, i) => {
+      const g = c.group;
+      const tag = parts.length > 1 ? ` (${i + 1}/${parts.length})` : '';
+      chapters.push({
+        ...c,
+        items,
+        group: g ? { it: `${g.it}${tag}`, ...(g.en ? { en: `${g.en}${tag}` } : {}) } : g,
+      });
+    });
+  }
   const used = new Set<string>();
   for (const c of chapters) {
     c.count = c.items.reduce((n, x) => n + x.formulas.length, 0);

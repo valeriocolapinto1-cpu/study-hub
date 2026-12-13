@@ -190,7 +190,17 @@ Voce in `src/content/formulas/<corso>.yaml` (un solo file per corso):
     en: λ wavelength [m]; c ≈ 3·10⁸ m/s; f frequency [Hz]
   usage: { it: 'Verifica del modello a costanti concentrate: serve L ≪ λ.', en: … }
   pitfall: { it: Applicare Kirchhoff ad alta frequenza., en: … }
+  derivation:                         # facoltativa ma richiesta per le formule non banali («Da dove viene»)
+    it: |                             # un passaggio per paragrafo (riga vuota tra i passaggi), math tra $…$
+      Si parte da $\\oint\\vec E\\cdot d\\vec s=0$ …
+
+      Quindi …
+    en: …
 ```
+
+La derivazione non finisce nell'HTML della pagina: va in `formulario/derivazioni.json` e si carica alla prima
+apertura della voce (per restare sotto i 300 KB a pagina). Un capitolo troppo pesante si divide da solo per
+argomenti in «(1/2)», «(2/2)»…
 
 Se `latex` contiene parole italiane (`\text{…}`) o decimali con la virgola, aggiungi `latexEn` con la versione
 inglese. Nei campi di testo (`symbols`, `usage`, …) la matematica va tra `$…$`.

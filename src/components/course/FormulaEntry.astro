@@ -99,6 +99,12 @@ const search = [
       )}
     </dl>
   )}
+  {f.derivation && !compact && (
+    <details class="formula-entry__derivation no-print" data-derivation={f.id} hidden>
+      <summary>{t(lang, 'formulary.derivation')}</summary>
+      <ol data-derivation-steps data-err={t(lang, 'engine.loadError')} />
+    </details>
+  )}
   {theoryHref && topicTitle && !compact && (
     <p class="formula-entry__link">
       <a href={theoryHref}>{t(lang, 'formulary.theory', { topic: topicTitle })}</a>

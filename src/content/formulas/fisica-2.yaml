@@ -32,6 +32,23 @@
   note:
     it: Campo radiale, r distanza dal filo.
     en: Radial field, r distance from the wire.
+  derivation:
+    it: |-
+      Per simmetria $\vec E$ è radiale e dipende solo dalla distanza $r$ dal filo: si sceglie come superficie chiusa un cilindro coassiale di raggio $r$ e altezza $h$.
+
+      Il flusso attraverso le due basi è nullo ($\vec E$ è parallelo ad esse); sulla superficie laterale $E$ è costante e perpendicolare: $\Phi=E\cdot 2\pi r h$.
+
+      La carica racchiusa è $\lambda h$, quindi per Gauss $E\,2\pi r h=\lambda h/\varepsilon_0$.
+
+      Semplificando $h$: $E=\lambda/(2\pi\varepsilon_0 r)$.
+    en: |-
+      By symmetry $\vec E$ is radial and depends only on the distance $r$ from the wire: choose a coaxial cylinder of radius $r$ and height $h$ as the closed surface.
+
+      The flux through the two bases is zero ($\vec E$ is parallel to them); on the lateral surface $E$ is constant and perpendicular: $\Phi=E\cdot 2\pi r h$.
+
+      The enclosed charge is $\lambda h$, so by Gauss $E\,2\pi r h=\lambda h/\varepsilon_0$.
+
+      Cancelling $h$: $E=\lambda/(2\pi\varepsilon_0 r)$.
 - id: piano-inf
   topic: elettrostatica-nel-vuoto
   latex: E = \frac{\sigma}{2\varepsilon_0}
@@ -41,24 +58,84 @@
   note:
     it: Uniforme, perpendicolare al piano.
     en: Uniform, perpendicular to the plane.
+  derivation:
+    it: |-
+      Per simmetria $\vec E$ è perpendicolare al piano e ha lo stesso modulo $E$ alla stessa distanza, da entrambi i lati.
+
+      Si prende un cilindretto con le basi di area $S$ ai due lati del piano: il flusso laterale è nullo, quello delle basi vale $2ES$.
+
+      La carica racchiusa è $\sigma S$: $2ES=\sigma S/\varepsilon_0$, da cui $E=\sigma/(2\varepsilon_0)$ (indipendente dalla distanza).
+    en: |-
+      By symmetry $\vec E$ is perpendicular to the plane and has the same magnitude $E$ at the same distance on both sides.
+
+      Take a small cylinder with bases of area $S$ on both sides of the plane: the lateral flux is zero and the two bases give $2ES$.
+
+      The enclosed charge is $\sigma S$: $2ES=\sigma S/\varepsilon_0$, hence $E=\sigma/(2\varepsilon_0)$ (independent of the distance).
 - id: sfera-unif
   topic: elettrostatica-nel-vuoto
   latex: E(r) = \begin{cases} \dfrac{Q\,r}{4\pi\varepsilon_0 R^3} & r<R \\[2mm] \dfrac{Q}{4\pi\varepsilon_0 r^2} & r\ge R \end{cases}
   label:
     it: Sfera uniformemente carica (raggio R, carica Q)
     en: Uniformly charged sphere (radius R, charge Q)
+  derivation:
+    it: |-
+      Per simmetria sferica $\vec E=E(r)\hat u_r$: Gauss su una sfera di raggio $r$ dà $E\,4\pi r^2=Q_{\text{int}}/\varepsilon_0$.
+
+      Fuori ($r\ge R$) $Q_{\text{int}}=Q$: $E=Q/(4\pi\varepsilon_0 r^2)$, come per una carica puntiforme in centro.
+
+      Dentro ($r<R$) la carica racchiusa è proporzionale al volume: $Q_{\text{int}}=Q\,r^3/R^3$.
+
+      Quindi $E\,4\pi r^2=Qr^3/(\varepsilon_0R^3)$, cioè $E=Qr/(4\pi\varepsilon_0R^3)$: cresce linearmente con $r$.
+    en: |-
+      With spherical symmetry $\vec E=E(r)\hat u_r$: Gauss on a sphere of radius $r$ gives $E\,4\pi r^2=Q_{\text{int}}/\varepsilon_0$.
+
+      Outside ($r\ge R$) $Q_{\text{int}}=Q$: $E=Q/(4\pi\varepsilon_0 r^2)$, as for a point charge at the centre.
+
+      Inside ($r<R$) the enclosed charge is proportional to the volume: $Q_{\text{int}}=Q\,r^3/R^3$.
+
+      So $E\,4\pi r^2=Qr^3/(\varepsilon_0R^3)$, i.e. $E=Qr/(4\pi\varepsilon_0R^3)$: it grows linearly with $r$.
 - id: gauss-int
   topic: elettrostatica-nel-vuoto
   latex: \Phi_S(\vec E) = \oint_S \vec E\cdot\hat n\,dS = \frac{Q_{\text{int}}}{\varepsilon_0}
   label:
     it: Teorema di Gauss (forma integrale)
     en: Gauss's theorem (integral form)
+  derivation:
+    it: |-
+      Per una carica puntiforme $q$ nell'origine, $\vec E=\dfrac{q}{4\pi\varepsilon_0 r^2}\hat u_r$ (Coulomb). Il flusso attraverso una sfera centrata in $q$ è $\dfrac{q}{4\pi\varepsilon_0r^2}\cdot4\pi r^2=\dfrac{q}{\varepsilon_0}$.
+
+      Per una superficie qualsiasi il flusso attraverso un elemento $dS$ è $\dfrac{q}{4\pi\varepsilon_0}\,d\Omega$, con $d\Omega$ angolo solido sotteso da $dS$: dipende solo dall'angolo, non dalla distanza.
+
+      Se $q$ è dentro la superficie, gli angoli solidi sommano a $4\pi$: flusso $q/\varepsilon_0$. Se è fuori, ogni direzione entra ed esce: contributo nullo.
+
+      Per più cariche si somma (sovrapposizione): $\Phi=Q_{\text{int}}/\varepsilon_0$.
+    en: |-
+      For a point charge $q$ at the origin, $\vec E=\dfrac{q}{4\pi\varepsilon_0 r^2}\hat u_r$ (Coulomb). The flux through a sphere centred on $q$ is $\dfrac{q}{4\pi\varepsilon_0r^2}\cdot4\pi r^2=\dfrac{q}{\varepsilon_0}$.
+
+      For any surface the flux through an element $dS$ is $\dfrac{q}{4\pi\varepsilon_0}\,d\Omega$, where $d\Omega$ is the solid angle subtended by $dS$: it depends only on the angle, not on the distance.
+
+      If $q$ is inside the surface the solid angles add up to $4\pi$: flux $q/\varepsilon_0$. If it is outside, every direction enters and exits: zero net contribution.
+
+      For several charges one sums (superposition): $\Phi=Q_{\text{int}}/\varepsilon_0$.
 - id: maxwell1-loc
   topic: elettrostatica-nel-vuoto
   latex: \nabla\cdot\vec E = \frac{\rho}{\varepsilon_0}
   label:
     it: I equazione di Maxwell (forma locale, vuoto)
     en: Maxwell's first equation (local form, vacuum)
+  derivation:
+    it: |-
+      Si applica il teorema della divergenza al primo membro del teorema di Gauss: $\oint_S\vec E\cdot\hat n\,dS=\int_V\nabla\cdot\vec E\,dV$.
+
+      La carica racchiusa è $Q_{\text{int}}=\int_V\rho\,dV$.
+
+      Quindi $\int_V\left(\nabla\cdot\vec E-\rho/\varepsilon_0\right)dV=0$ per ogni volume $V$: l'integrando deve annullarsi in ogni punto, $\nabla\cdot\vec E=\rho/\varepsilon_0$.
+    en: |-
+      Apply the divergence theorem to the left side of Gauss's theorem: $\oint_S\vec E\cdot\hat n\,dS=\int_V\nabla\cdot\vec E\,dV$.
+
+      The enclosed charge is $Q_{\text{int}}=\int_V\rho\,dV$.
+
+      Hence $\int_V\left(\nabla\cdot\vec E-\rho/\varepsilon_0\right)dV=0$ for every volume $V$: the integrand must vanish at every point, $\nabla\cdot\vec E=\rho/\varepsilon_0$.
 - id: divergenza
   topic: elettrostatica-nel-vuoto
   latex: \oint_S \vec F\cdot\hat n\,dS = \int_V \nabla\cdot\vec F\,dV
@@ -71,12 +148,38 @@
   label:
     it: Differenza di potenziale
     en: Potential difference
+  derivation:
+    it: |-
+      Il lavoro del campo su una carica di prova $q$ da $A$ a $B$ è $L_{A\to B}=\int_A^B q\vec E\cdot d\vec l$.
+
+      Per un campo conservativo $L_{A\to B}=-q\,[V(B)-V(A)]$ (diminuzione di energia potenziale).
+
+      Uguagliando e dividendo per $q$: $V(B)-V(A)=-\int_A^B\vec E\cdot d\vec l$.
+    en: |-
+      The work of the field on a test charge $q$ from $A$ to $B$ is $L_{A\to B}=\int_A^B q\vec E\cdot d\vec l$.
+
+      For a conservative field $L_{A\to B}=-q\,[V(B)-V(A)]$ (decrease of potential energy).
+
+      Equating and dividing by $q$: $V(B)-V(A)=-\int_A^B\vec E\cdot d\vec l$.
 - id: grad
   topic: elettrostatica-nel-vuoto
   latex: \vec E = -\nabla V
   label:
     it: Campo come gradiente del potenziale
     en: Field as the gradient of the potential
+  derivation:
+    it: |-
+      Per uno spostamento infinitesimo $d\vec l$ la definizione di potenziale dà $dV=-\vec E\cdot d\vec l$.
+
+      Per definizione di gradiente $dV=\nabla V\cdot d\vec l$.
+
+      I due risultati valgono per ogni $d\vec l$, quindi $\vec E=-\nabla V$: il campo è perpendicolare alle superfici equipotenziali e punta verso i potenziali decrescenti.
+    en: |-
+      For an infinitesimal displacement $d\vec l$ the definition of potential gives $dV=-\vec E\cdot d\vec l$.
+
+      By definition of gradient $dV=\nabla V\cdot d\vec l$.
+
+      Both hold for every $d\vec l$, so $\vec E=-\nabla V$: the field is perpendicular to equipotential surfaces and points towards decreasing potential.
 - id: grad-sfer
   topic: elettrostatica-nel-vuoto
   latex: \nabla V = \frac{\partial V}{\partial r}\hat u_r + \frac{1}{r}\frac{\partial V}{\partial \theta}\hat u_\theta + \frac{1}{r\sin\theta}\frac{\partial V}{\partial \phi}\hat u_\phi
@@ -92,12 +195,38 @@
   note:
     it: Riferimento V = 0 all'infinito (distribuzioni limitate).
     en: Reference V = 0 at infinity (bounded distributions).
+  derivation:
+    it: |-
+      Per una carica puntiforme $E=\dfrac{q}{4\pi\varepsilon_0r^2}$ radiale: integrando $V(r)=\int_r^\infty E\,dr'=\dfrac{q}{4\pi\varepsilon_0 r}$, con $V(\infty)=0$.
+
+      Una distribuzione è somma di cariche $dq=\rho(\vec r\,')\,dV'$ nei punti $\vec r\,'$, a distanza $|\vec r-\vec r\,'|$ dal punto di osservazione.
+
+      Il potenziale è lineare nelle cariche: si sommano i contributi, cioè si integra $\dfrac{dq}{4\pi\varepsilon_0|\vec r-\vec r\,'|}$ su tutta la distribuzione.
+    en: |-
+      For a point charge $E=\dfrac{q}{4\pi\varepsilon_0r^2}$ is radial: integrating $V(r)=\int_r^\infty E\,dr'=\dfrac{q}{4\pi\varepsilon_0 r}$, with $V(\infty)=0$.
+
+      A distribution is a sum of charges $dq=\rho(\vec r\,')\,dV'$ at points $\vec r\,'$, at distance $|\vec r-\vec r\,'|$ from the observation point.
+
+      The potential is linear in the charges: contributions add, i.e. one integrates $\dfrac{dq}{4\pi\varepsilon_0|\vec r-\vec r\,'|}$ over the whole distribution.
 - id: rot-e
   topic: elettrostatica-nel-vuoto
   latex: \oint_\gamma \vec E\cdot d\vec l = 0 \quad\Longleftrightarrow\quad \nabla\times\vec E = 0
   label:
     it: Conservatività del campo elettrostatico
     en: Conservativeness of the electrostatic field
+  derivation:
+    it: |-
+      Il campo di Coulomb è centrale e dipende solo da $r$: il lavoro su un cammino chiuso è nullo (il campo è conservativo), $\oint_\gamma\vec E\cdot d\vec l=0$.
+
+      Per il teorema di Stokes $\oint_\gamma\vec E\cdot d\vec l=\int_S(\nabla\times\vec E)\cdot\hat n\,dS$ per ogni superficie $S$ appoggiata a $\gamma$.
+
+      Il primo membro è nullo per ogni $S$, quindi $\nabla\times\vec E=0$ in ogni punto.
+    en: |-
+      The Coulomb field is central and depends only on $r$: the work along a closed path is zero (the field is conservative), $\oint_\gamma\vec E\cdot d\vec l=0$.
+
+      By Stokes' theorem $\oint_\gamma\vec E\cdot d\vec l=\int_S(\nabla\times\vec E)\cdot\hat n\,dS$ for any surface $S$ bounded by $\gamma$.
+
+      The left side vanishes for every $S$, so $\nabla\times\vec E=0$ at every point.
 - id: stokes
   topic: elettrostatica-nel-vuoto
   latex: \oint_\gamma \vec F\cdot d\vec l = \int_S (\nabla\times\vec F)\cdot\hat n\,dS
@@ -110,6 +239,19 @@
   label:
     it: Equazioni di Poisson e di Laplace
     en: Poisson's and Laplace's equations
+  derivation:
+    it: |-
+      Dalla I equazione di Maxwell: $\nabla\cdot\vec E=\rho/\varepsilon_0$.
+
+      Con $\vec E=-\nabla V$ si ha $\nabla\cdot(-\nabla V)=-\nabla^2V$.
+
+      Quindi $\nabla^2V=-\rho/\varepsilon_0$ (Poisson); dove $\rho=0$ vale $\nabla^2V=0$ (Laplace).
+    en: |-
+      From Maxwell's first equation: $\nabla\cdot\vec E=\rho/\varepsilon_0$.
+
+      With $\vec E=-\nabla V$ one has $\nabla\cdot(-\nabla V)=-\nabla^2V$.
+
+      Hence $\nabla^2V=-\rho/\varepsilon_0$ (Poisson); where $\rho=0$, $\nabla^2V=0$ (Laplace).
 - id: dipolo-p
   topic: elettrostatica-nel-vuoto
   latex: \vec p = q\,\vec d
@@ -125,24 +267,80 @@
   label:
     it: Potenziale del dipolo (r ≫ d)
     en: Dipole potential (r ≫ d)
+  derivation:
+    it: |-
+      Cariche $+q$ e $-q$ a distanza $d$; $r_+$ e $r_-$ le distanze del punto $P$ dalle due cariche. Per sovrapposizione $V=\dfrac{q}{4\pi\varepsilon_0}\left(\dfrac1{r_+}-\dfrac1{r_-}\right)$.
+
+      Per $r\gg d$, con $\theta$ angolo tra $\vec d$ e $\vec r$: $r_\pm\simeq r\mp\tfrac d2\cos\theta$.
+
+      Allora $\dfrac1{r_+}-\dfrac1{r_-}\simeq\dfrac{r_--r_+}{r^2}=\dfrac{d\cos\theta}{r^2}$.
+
+      Quindi $V=\dfrac{q\,d\cos\theta}{4\pi\varepsilon_0r^2}=\dfrac{p\cos\theta}{4\pi\varepsilon_0r^2}$: decade come $1/r^2$, più rapidamente della carica singola.
+    en: |-
+      Charges $+q$ and $-q$ at distance $d$; $r_+$ and $r_-$ are the distances of the point $P$ from the two charges. By superposition $V=\dfrac{q}{4\pi\varepsilon_0}\left(\dfrac1{r_+}-\dfrac1{r_-}\right)$.
+
+      For $r\gg d$, with $\theta$ the angle between $\vec d$ and $\vec r$: $r_\pm\simeq r\mp\tfrac d2\cos\theta$.
+
+      Then $\dfrac1{r_+}-\dfrac1{r_-}\simeq\dfrac{r_--r_+}{r^2}=\dfrac{d\cos\theta}{r^2}$.
+
+      Hence $V=\dfrac{q\,d\cos\theta}{4\pi\varepsilon_0r^2}=\dfrac{p\cos\theta}{4\pi\varepsilon_0r^2}$: it falls as $1/r^2$, faster than a single charge.
 - id: dipolo-e
   topic: elettrostatica-nel-vuoto
   latex: E_r = \frac{2p\cos\theta}{4\pi\varepsilon_0 r^3},\qquad E_\theta = \frac{p\sin\theta}{4\pi\varepsilon_0 r^3}
   label:
     it: Campo del dipolo (r ≫ d)
     en: Dipole field (r ≫ d)
+  derivation:
+    it: |-
+      Si parte da $V=\dfrac{p\cos\theta}{4\pi\varepsilon_0r^2}$ e si usa $\vec E=-\nabla V$ in coordinate sferiche.
+
+      Componente radiale: $E_r=-\dfrac{\partial V}{\partial r}=\dfrac{2p\cos\theta}{4\pi\varepsilon_0r^3}$.
+
+      Componente polare: $E_\theta=-\dfrac1r\dfrac{\partial V}{\partial\theta}=\dfrac{p\sin\theta}{4\pi\varepsilon_0r^3}$; $E_\phi=0$ per simmetria assiale.
+    en: |-
+      Start from $V=\dfrac{p\cos\theta}{4\pi\varepsilon_0r^2}$ and use $\vec E=-\nabla V$ in spherical coordinates.
+
+      Radial component: $E_r=-\dfrac{\partial V}{\partial r}=\dfrac{2p\cos\theta}{4\pi\varepsilon_0r^3}$.
+
+      Polar component: $E_\theta=-\dfrac1r\dfrac{\partial V}{\partial\theta}=\dfrac{p\sin\theta}{4\pi\varepsilon_0r^3}$; $E_\phi=0$ by axial symmetry.
 - id: dipolo-mom
   topic: elettrostatica-nel-vuoto
   latex: \vec M = \vec p\times\vec E
   label:
     it: Momento meccanico su dipolo
     en: Torque on a dipole
+  derivation:
+    it: |-
+      In un campo uniforme le forze sulle due cariche sono $+q\vec E$ e $-q\vec E$: risultante nulla, ma formano una coppia.
+
+      Il momento rispetto al centro è $\vec M=\left(\tfrac{\vec d}2\right)\times q\vec E+\left(-\tfrac{\vec d}2\right)\times(-q\vec E)=q\,\vec d\times\vec E$.
+
+      Cioè $\vec M=\vec p\times\vec E$: tende ad allineare $\vec p$ con $\vec E$.
+    en: |-
+      In a uniform field the forces on the two charges are $+q\vec E$ and $-q\vec E$: zero resultant, but they form a couple.
+
+      The torque about the centre is $\vec M=\left(\tfrac{\vec d}2\right)\times q\vec E+\left(-\tfrac{\vec d}2\right)\times(-q\vec E)=q\,\vec d\times\vec E$.
+
+      That is, $\vec M=\vec p\times\vec E$: it tends to align $\vec p$ with $\vec E$.
 - id: dipolo-u
   topic: elettrostatica-nel-vuoto
   latex: U = -\vec p\cdot\vec E
   label:
     it: Energia potenziale del dipolo
     en: Potential energy of a dipole
+  derivation:
+    it: |-
+      L'energia potenziale delle due cariche è $U=q\,V(\vec r+\vec d)-q\,V(\vec r)$ (la $+q$ in $\vec r+\vec d$, la $-q$ in $\vec r$).
+
+      Per $d$ piccolo $V(\vec r+\vec d)-V(\vec r)\simeq\nabla V\cdot\vec d=-\vec E\cdot\vec d$.
+
+      Quindi $U=-q\,\vec d\cdot\vec E=-\vec p\cdot\vec E$: minima ($-pE$) con $\vec p\parallel\vec E$.
+    en: |-
+      The potential energy of the two charges is $U=q\,V(\vec r+\vec d)-q\,V(\vec r)$ (the $+q$ at $\vec r+\vec d$, the $-q$ at $\vec r$).
+
+      For small $d$, $V(\vec r+\vec d)-V(\vec r)\simeq\nabla V\cdot\vec d=-\vec E\cdot\vec d$.
+
+      Hence $U=-q\,\vec d\cdot\vec E=-\vec p\cdot\vec E$: minimum ($-pE$) with $\vec p\parallel\vec E$.
 - id: dipolo-f
   topic: elettrostatica-nel-vuoto
   latex: \vec F = \nabla(\vec p\cdot\vec E) = (\vec p\cdot\nabla)\vec E
@@ -152,6 +350,223 @@
   note:
     it: La seconda uguaglianza vale per $\nabla\times\vec E = 0$. In campo uniforme $\vec F = 0$.
     en: The second equality holds because $\nabla\times\vec E = 0$. In a uniform field $\vec F = 0$.
+  derivation:
+    it: |-
+      La forza totale è $\vec F=q\vec E(\vec r+\vec d)-q\vec E(\vec r)\simeq q(\vec d\cdot\nabla)\vec E=(\vec p\cdot\nabla)\vec E$.
+
+      Per l'identità vettoriale $\nabla(\vec p\cdot\vec E)=(\vec p\cdot\nabla)\vec E+\vec p\times(\nabla\times\vec E)$ con $\vec p$ costante.
+
+      In elettrostatica $\nabla\times\vec E=0$: $\vec F=\nabla(\vec p\cdot\vec E)$, coerente con $\vec F=-\nabla U$.
+    en: |-
+      The total force is $\vec F=q\vec E(\vec r+\vec d)-q\vec E(\vec r)\simeq q(\vec d\cdot\nabla)\vec E=(\vec p\cdot\nabla)\vec E$.
+
+      By the vector identity $\nabla(\vec p\cdot\vec E)=(\vec p\cdot\nabla)\vec E+\vec p\times(\nabla\times\vec E)$ with $\vec p$ constant.
+
+      In electrostatics $\nabla\times\vec E=0$: $\vec F=\nabla(\vec p\cdot\vec E)$, consistent with $\vec F=-\nabla U$.
+- id: pot-puntiforme
+  topic: elettrostatica-nel-vuoto
+  latex: "V(r)=\\frac{1}{4\\pi\\varepsilon_0}\\frac{q}{r}"
+  label:
+    it: 'Potenziale di una carica puntiforme'
+    en: 'Potential of a point charge'
+  symbols:
+    it: "$q$ carica (C), $r$ distanza dalla carica (m); $V$ in volt, riferimento $V(\\infty)=0$."
+    en: "$q$ charge (C), $r$ distance from the charge (m); $V$ in volts, reference $V(\\infty)=0$."
+  usage:
+    it: "Per più cariche si somma (sovrapposizione); l'energia di una carica di prova è $U=q_0V$."
+    en: 'For several charges add the contributions (superposition); the energy of a test charge is $U=q_0V$.'
+  pitfall:
+    it: 'È uno scalare: si sommano i valori con il loro segno, non si compongono vettori.'
+    en: 'It is a scalar: add the values with their signs, do not compose vectors.'
+  derivation:
+    it: |-
+      Il campo di Coulomb è radiale: $E=\dfrac{q}{4\pi\varepsilon_0r^2}$.
+
+      $V(r)=-\int_\infty^rE\,dr'=\dfrac{q}{4\pi\varepsilon_0}\int_r^\infty\dfrac{dr'}{r'^2}=\dfrac{q}{4\pi\varepsilon_0r}$.
+    en: |-
+      The Coulomb field is radial: $E=\dfrac{q}{4\pi\varepsilon_0r^2}$.
+
+      $V(r)=-\int_\infty^rE\,dr'=\dfrac{q}{4\pi\varepsilon_0}\int_r^\infty\dfrac{dr'}{r'^2}=\dfrac{q}{4\pi\varepsilon_0r}$.
+- id: lavoro-el
+  topic: elettrostatica-nel-vuoto
+  latex: "L_{A\\to B}=q\\,[V(A)-V(B)]=U(A)-U(B)"
+  label:
+    it: 'Lavoro della forza elettrostatica'
+    en: 'Work of the electrostatic force'
+  symbols:
+    it: '$q$ carica che si sposta, $V$ potenziale nei punti $A$ e $B$, $U=qV$ energia potenziale.'
+    en: '$q$ moving charge, $V$ potential at points $A$ and $B$, $U=qV$ potential energy.'
+  usage:
+    it: 'Dipende solo dagli estremi, non dal percorso (campo conservativo).'
+    en: 'It depends only on the end points, not on the path (conservative field).'
+  derivation:
+    it: |-
+      $L_{A\to B}=\int_A^Bq\vec E\cdot d\vec l$.
+
+      Con $\vec E=-\nabla V$: $q\vec E\cdot d\vec l=-q\,dV$, quindi $L_{A\to B}=-q\,[V(B)-V(A)]=q\,[V(A)-V(B)]$.
+    en: |-
+      $L_{A\to B}=\int_A^Bq\vec E\cdot d\vec l$.
+
+      With $\vec E=-\nabla V$: $q\vec E\cdot d\vec l=-q\,dV$, so $L_{A\to B}=-q\,[V(B)-V(A)]=q\,[V(A)-V(B)]$.
+- id: filo-finito
+  topic: elettrostatica-nel-vuoto
+  latex: "E=\\frac{\\lambda}{4\\pi\\varepsilon_0\\,r}\\,\\frac{L}{\\sqrt{r^2+L^2/4}}"
+  label:
+    it: "Filo finito di lunghezza L: campo sull'asse perpendicolare"
+    en: 'Finite wire of length L: field on the perpendicular bisector'
+  symbols:
+    it: "$\\lambda$ densità lineare di carica, $L$ lunghezza, $r$ distanza dal filo (punto sull'asse perpendicolare passante per il centro)."
+    en: "$\\lambda$ linear charge density, $L$ length, $r$ distance from the wire (point on the perpendicular bisector)."
+  usage:
+    it: "Per $L\\to\\infty$ riduce al filo infinito, $E=\\lambda/(2\\pi\\varepsilon_0r)$."
+    en: "For $L\\to\\infty$ it reduces to the infinite wire, $E=\\lambda/(2\\pi\\varepsilon_0r)$."
+  derivation:
+    it: |-
+      Elemento $dx$ a distanza $x$ dal centro, carica $\lambda\,dx$: contributo $dE=\dfrac{\lambda\,dx}{4\pi\varepsilon_0(r^2+x^2)}$.
+
+      Per simmetria le componenti lungo il filo si annullano; resta quella perpendicolare, con fattore $\dfrac{r}{\sqrt{r^2+x^2}}$.
+
+      $E=\dfrac{\lambda r}{4\pi\varepsilon_0}\int_{-L/2}^{L/2}\dfrac{dx}{(r^2+x^2)^{3/2}}=\dfrac{\lambda r}{4\pi\varepsilon_0}\cdot\dfrac{L}{r^2\sqrt{r^2+L^2/4}}$, che dà la formula.
+    en: |-
+      Element $dx$ at distance $x$ from the centre, charge $\lambda\,dx$: contribution $dE=\dfrac{\lambda\,dx}{4\pi\varepsilon_0(r^2+x^2)}$.
+
+      By symmetry the components along the wire cancel; the perpendicular one remains, with factor $\dfrac{r}{\sqrt{r^2+x^2}}$.
+
+      $E=\dfrac{\lambda r}{4\pi\varepsilon_0}\int_{-L/2}^{L/2}\dfrac{dx}{(r^2+x^2)^{3/2}}=\dfrac{\lambda r}{4\pi\varepsilon_0}\cdot\dfrac{L}{r^2\sqrt{r^2+L^2/4}}$, which gives the formula.
+- id: anello-asse
+  topic: elettrostatica-nel-vuoto
+  latex: "E_z=\\frac{1}{4\\pi\\varepsilon_0}\\,\\frac{Q\\,z}{(R^2+z^2)^{3/2}}"
+  label:
+    it: "Anello carico: campo sull'asse"
+    en: 'Charged ring: field on the axis'
+  symbols:
+    it: "$Q$ carica totale, $R$ raggio, $z$ distanza dal centro lungo l'asse."
+    en: '$Q$ total charge, $R$ radius, $z$ distance from the centre along the axis.'
+  usage:
+    it: "Nel centro $E=0$; per $z\\gg R$ campo di una carica puntiforme."
+    en: "At the centre $E=0$; for $z\\gg R$ the field of a point charge."
+  derivation:
+    it: |-
+      Ogni elemento $dq$ dell'anello dista $\sqrt{R^2+z^2}$ dal punto: $dE=\dfrac{dq}{4\pi\varepsilon_0(R^2+z^2)}$.
+
+      Le componenti perpendicolari all'asse si compensano a coppie; resta quella assiale, con fattore $\dfrac{z}{\sqrt{R^2+z^2}}$.
+
+      Integrando su $\oint dq=Q$: $E_z=\dfrac{Q\,z}{4\pi\varepsilon_0(R^2+z^2)^{3/2}}$.
+    en: |-
+      Every element $dq$ of the ring is at distance $\sqrt{R^2+z^2}$ from the point: $dE=\dfrac{dq}{4\pi\varepsilon_0(R^2+z^2)}$.
+
+      The components perpendicular to the axis cancel in pairs; the axial one remains, with factor $\dfrac{z}{\sqrt{R^2+z^2}}$.
+
+      Integrating over $\oint dq=Q$: $E_z=\dfrac{Q\,z}{4\pi\varepsilon_0(R^2+z^2)^{3/2}}$.
+- id: disco-asse
+  topic: elettrostatica-nel-vuoto
+  latex: "E_z=\\frac{\\sigma}{2\\varepsilon_0}\\left(1-\\frac{z}{\\sqrt{z^2+R^2}}\\right)\\qquad(z>0)"
+  label:
+    it: "Disco uniformemente carico: campo sull'asse"
+    en: 'Uniformly charged disc: field on the axis'
+  symbols:
+    it: "$\\sigma$ densità superficiale, $R$ raggio, $z$ distanza dal centro lungo l'asse."
+    en: "$\\sigma$ surface density, $R$ radius, $z$ distance from the centre along the axis."
+  usage:
+    it: "Per $R\\to\\infty$ dà il piano infinito, $\\sigma/(2\\varepsilon_0)$; per $z\\gg R$ la carica puntiforme."
+    en: "For $R\\to\\infty$ it gives the infinite plane, $\\sigma/(2\\varepsilon_0)$; for $z\\gg R$ a point charge."
+  derivation:
+    it: |-
+      Il disco è somma di anelli di raggio $\rho$ e spessore $d\rho$, carica $dq=\sigma\,2\pi\rho\,d\rho$.
+
+      Ogni anello dà sull'asse $dE_z=\dfrac{z\,dq}{4\pi\varepsilon_0(\rho^2+z^2)^{3/2}}=\dfrac{\sigma z}{2\varepsilon_0}\dfrac{\rho\,d\rho}{(\rho^2+z^2)^{3/2}}$.
+
+      $E_z=\dfrac{\sigma z}{2\varepsilon_0}\int_0^R\dfrac{\rho\,d\rho}{(\rho^2+z^2)^{3/2}}=\dfrac{\sigma z}{2\varepsilon_0}\left[\dfrac1z-\dfrac1{\sqrt{R^2+z^2}}\right]$.
+    en: |-
+      The disc is a sum of rings of radius $\rho$ and width $d\rho$, charge $dq=\sigma\,2\pi\rho\,d\rho$.
+
+      Each ring gives on the axis $dE_z=\dfrac{z\,dq}{4\pi\varepsilon_0(\rho^2+z^2)^{3/2}}=\dfrac{\sigma z}{2\varepsilon_0}\dfrac{\rho\,d\rho}{(\rho^2+z^2)^{3/2}}$.
+
+      $E_z=\dfrac{\sigma z}{2\varepsilon_0}\int_0^R\dfrac{\rho\,d\rho}{(\rho^2+z^2)^{3/2}}=\dfrac{\sigma z}{2\varepsilon_0}\left[\dfrac1z-\dfrac1{\sqrt{R^2+z^2}}\right]$.
+- id: guscio
+  topic: elettrostatica-nel-vuoto
+  latex: "E(r)=\\begin{cases}0 & r<R\\\\[1mm] \\dfrac{Q}{4\\pi\\varepsilon_0r^2} & r>R\\end{cases}\\qquad V(r<R)=\\frac{Q}{4\\pi\\varepsilon_0R}"
+  label:
+    it: 'Guscio sferico carico (carica Q sulla superficie)'
+    en: 'Charged spherical shell (charge Q on the surface)'
+  usage:
+    it: 'Dentro il campo è nullo e il potenziale è costante, uguale al valore sulla superficie.'
+    en: 'Inside the field is zero and the potential is constant, equal to the value on the surface.'
+  derivation:
+    it: |-
+      Gauss su una sfera di raggio $r<R$: non racchiude cariche, $E\,4\pi r^2=0\Rightarrow E=0$.
+
+      Per $r>R$ la carica racchiusa è $Q$: $E=\dfrac{Q}{4\pi\varepsilon_0r^2}$.
+
+      Il potenziale all'interno è costante e, per continuità di $V$, uguale a $V(R)=\dfrac{Q}{4\pi\varepsilon_0R}$.
+    en: |-
+      Gauss on a sphere of radius $r<R$: it encloses no charge, $E\,4\pi r^2=0\Rightarrow E=0$.
+
+      For $r>R$ the enclosed charge is $Q$: $E=\dfrac{Q}{4\pi\varepsilon_0r^2}$.
+
+      The potential inside is constant and, by continuity of $V$, equal to $V(R)=\dfrac{Q}{4\pi\varepsilon_0R}$.
+- id: cilindro-unif
+  topic: elettrostatica-nel-vuoto
+  latex: "E(r)=\\begin{cases}\\dfrac{\\rho\\,r}{2\\varepsilon_0} & r<R\\\\[2mm] \\dfrac{\\rho R^2}{2\\varepsilon_0r}=\\dfrac{\\lambda}{2\\pi\\varepsilon_0r} & r>R\\end{cases}"
+  label:
+    it: 'Cilindro infinito uniformemente carico in volume'
+    en: 'Infinite cylinder uniformly charged in volume'
+  symbols:
+    it: "$\\rho$ densità volumica, $R$ raggio, $\\lambda=\\rho\\pi R^2$ carica per unità di lunghezza."
+    en: "$\\rho$ volume density, $R$ radius, $\\lambda=\\rho\\pi R^2$ charge per unit length."
+  derivation:
+    it: |-
+      Gauss su un cilindro coassiale di raggio $r$ e altezza $h$: $E\,2\pi rh=Q_{\text{int}}/\varepsilon_0$.
+
+      Dentro ($r<R$): $Q_{\text{int}}=\rho\pi r^2h$, quindi $E=\dfrac{\rho r}{2\varepsilon_0}$.
+
+      Fuori ($r>R$): $Q_{\text{int}}=\rho\pi R^2h=\lambda h$, quindi $E=\dfrac{\lambda}{2\pi\varepsilon_0r}$.
+    en: |-
+      Gauss on a coaxial cylinder of radius $r$ and height $h$: $E\,2\pi rh=Q_{\text{int}}/\varepsilon_0$.
+
+      Inside ($r<R$): $Q_{\text{int}}=\rho\pi r^2h$, so $E=\dfrac{\rho r}{2\varepsilon_0}$.
+
+      Outside ($r>R$): $Q_{\text{int}}=\rho\pi R^2h=\lambda h$, so $E=\dfrac{\lambda}{2\pi\varepsilon_0r}$.
+- id: muro
+  topic: elettrostatica-nel-vuoto
+  latex: "E(x)=\\begin{cases}\\dfrac{\\rho\\,x}{\\varepsilon_0} & |x|<s\\\\[2mm] \\dfrac{\\rho\\,s}{\\varepsilon_0}\\,\\mathrm{sgn}(x) & |x|>s\\end{cases}"
+  label:
+    it: 'Lastra («muro») spessa uniformemente carica'
+    en: 'Thick uniformly charged slab'
+  symbols:
+    it: "$\\rho$ densità volumica, spessore totale $2s$, $x$ distanza dal piano centrale."
+    en: "$\\rho$ volume density, total thickness $2s$, $x$ distance from the mid-plane."
+  derivation:
+    it: |-
+      Per simmetria $\vec E$ è perpendicolare alla lastra e dispari in $x$: Gauss su un cilindretto simmetrico di sezione $S$ ed estensione $\pm x$ dà $2ES=Q_{\text{int}}/\varepsilon_0$.
+
+      Dentro ($|x|<s$): $Q_{\text{int}}=\rho\,2xS$, quindi $E=\rho x/\varepsilon_0$.
+
+      Fuori ($|x|>s$): $Q_{\text{int}}=\rho\,2sS$, quindi $E=\rho s/\varepsilon_0$, costante come per un piano ($\sigma_{eq}=2\rho s$).
+    en: |-
+      By symmetry $\vec E$ is perpendicular to the slab and odd in $x$: Gauss on a symmetric small cylinder of cross-section $S$ extending $\pm x$ gives $2ES=Q_{\text{int}}/\varepsilon_0$.
+
+      Inside ($|x|<s$): $Q_{\text{int}}=\rho\,2xS$, so $E=\rho x/\varepsilon_0$.
+
+      Outside ($|x|>s$): $Q_{\text{int}}=\rho\,2sS$, so $E=\rho s/\varepsilon_0$, constant as for a plane ($\sigma_{eq}=2\rho s$).
+- id: salto-sigma
+  topic: elettrostatica-nel-vuoto
+  latex: "E_{2n}-E_{1n}=\\frac{\\sigma}{\\varepsilon_0},\\qquad E_{2t}=E_{1t}"
+  label:
+    it: 'Discontinuità del campo attraverso una superficie carica'
+    en: 'Field discontinuity across a charged surface'
+  usage:
+    it: "La componente normale salta di $\\sigma/\\varepsilon_0$, quella tangente è continua; $V$ è sempre continuo."
+    en: "The normal component jumps by $\\sigma/\\varepsilon_0$, the tangential one is continuous; $V$ is always continuous."
+  derivation:
+    it: |-
+      Cilindretto di basi $S$ ai due lati: flusso $(E_{2n}-E_{1n})S$ (con $\hat n$ da 1 a 2), carica $\sigma S$: $E_{2n}-E_{1n}=\sigma/\varepsilon_0$.
+
+      Circuitazione su un rettangolo sottile a cavallo ($\oint\vec E\cdot d\vec l=0$): $E_{2t}=E_{1t}$.
+    en: |-
+      Small cylinder with bases $S$ on both sides: flux $(E_{2n}-E_{1n})S$ (with $\hat n$ from 1 to 2), charge $\sigma S$: $E_{2n}-E_{1n}=\sigma/\varepsilon_0$.
+
+      Circulation around a thin rectangle straddling the surface ($\oint\vec E\cdot d\vec l=0$): $E_{2t}=E_{1t}$.
 - id: th-coulomb
   topic: conduttori-capacita
   latex: \vec E = \frac{\sigma}{\varepsilon_0}\,\hat n
@@ -161,9 +576,23 @@
   note:
     it: Campo immediatamente all'esterno della superficie di un conduttore in equilibrio.
     en: Field just outside the surface of a conductor in equilibrium.
+  derivation:
+    it: |-
+      In un conduttore in equilibrio $\vec E=0$ all'interno e la superficie è equipotenziale, quindi fuori $\vec E$ è perpendicolare alla superficie.
+
+      Si prende un cilindretto a cavallo della superficie, con base $S$ appena fuori e l'altra dentro: il flusso è solo quello della base esterna, $ES$.
+
+      La carica racchiusa è $\sigma S$: $ES=\sigma S/\varepsilon_0$, cioè $\vec E=(\sigma/\varepsilon_0)\hat n$.
+    en: |-
+      In a conductor in equilibrium $\vec E=0$ inside and the surface is equipotential, so outside $\vec E$ is perpendicular to the surface.
+
+      Take a small cylinder straddling the surface, with one base $S$ just outside and the other inside: the flux is only that of the outer base, $ES$.
+
+      The enclosed charge is $\sigma S$: $ES=\sigma S/\varepsilon_0$, i.e. $\vec E=(\sigma/\varepsilon_0)\hat n$.
 - id: capacita
   topic: conduttori-capacita
   latex: "C = \\frac{Q}{V}\\qquad \\text{(condensatore: } C = Q/\\Delta V)"
+  latexEn: "C = \\frac{Q}{V}\\qquad \\text{(capacitor: } C = Q/\\Delta V)"
   label:
     it: Capacità
     en: Capacitance
@@ -173,30 +602,91 @@
   label:
     it: Conduttore sferico isolato
     en: Isolated spherical conductor
+  derivation:
+    it: |-
+      Una sfera isolata di raggio $R$ con carica $Q$ ha fuori il campo di una carica puntiforme.
+
+      Il potenziale della sfera (riferimento $V=0$ all'infinito) è $V=\dfrac{Q}{4\pi\varepsilon_0R}$.
+
+      $C=Q/V=4\pi\varepsilon_0R$: dipende solo dal raggio (per la Terra, $R\simeq6{,}4\times10^6\ \mathrm m$, $C\simeq 710\ \mu\mathrm F$).
+    en: |-
+      An isolated sphere of radius $R$ with charge $Q$ has outside the field of a point charge.
+
+      The potential of the sphere (reference $V=0$ at infinity) is $V=\dfrac{Q}{4\pi\varepsilon_0R}$.
+
+      $C=Q/V=4\pi\varepsilon_0R$: it depends only on the radius (for the Earth, $R\simeq6.4\times10^6\ \mathrm m$, $C\simeq 710\ \mu\mathrm F$).
 - id: cap-piano
   topic: conduttori-capacita
   latex: C = \frac{\varepsilon_0 S}{d}
   label:
     it: Condensatore piano
     en: Parallel-plate capacitor
+  derivation:
+    it: |-
+      Armature di area $S$ con cariche $\pm Q$, distanza $d$ piccola rispetto alle dimensioni: il campo tra le armature è uniforme, $E=\sigma/\varepsilon_0=Q/(\varepsilon_0S)$ (teorema di Coulomb).
+
+      La differenza di potenziale è $\Delta V=Ed=\dfrac{Qd}{\varepsilon_0S}$.
+
+      $C=Q/\Delta V=\varepsilon_0S/d$.
+    en: |-
+      Plates of area $S$ carrying $\pm Q$, separation $d$ small compared with the size: the field between the plates is uniform, $E=\sigma/\varepsilon_0=Q/(\varepsilon_0S)$ (Coulomb's theorem).
+
+      The potential difference is $\Delta V=Ed=\dfrac{Qd}{\varepsilon_0S}$.
+
+      $C=Q/\Delta V=\varepsilon_0S/d$.
 - id: cap-sferico
   topic: conduttori-capacita
   latex: C = 4\pi\varepsilon_0\,\frac{R_1 R_2}{R_2-R_1}
   label:
     it: Condensatore sferico
     en: Spherical capacitor
+  derivation:
+    it: |-
+      Tra le armature ($R_1<r<R_2$) Gauss dà $E=\dfrac{Q}{4\pi\varepsilon_0r^2}$ (solo la carica interna contribuisce).
+
+      $\Delta V=\int_{R_1}^{R_2}E\,dr=\dfrac{Q}{4\pi\varepsilon_0}\left(\dfrac1{R_1}-\dfrac1{R_2}\right)=\dfrac{Q}{4\pi\varepsilon_0}\dfrac{R_2-R_1}{R_1R_2}$.
+
+      $C=Q/\Delta V=4\pi\varepsilon_0\dfrac{R_1R_2}{R_2-R_1}$. Per $R_2\to\infty$ si ritrova $4\pi\varepsilon_0R_1$.
+    en: |-
+      Between the plates ($R_1<r<R_2$) Gauss gives $E=\dfrac{Q}{4\pi\varepsilon_0r^2}$ (only the inner charge contributes).
+
+      $\Delta V=\int_{R_1}^{R_2}E\,dr=\dfrac{Q}{4\pi\varepsilon_0}\left(\dfrac1{R_1}-\dfrac1{R_2}\right)=\dfrac{Q}{4\pi\varepsilon_0}\dfrac{R_2-R_1}{R_1R_2}$.
+
+      $C=Q/\Delta V=4\pi\varepsilon_0\dfrac{R_1R_2}{R_2-R_1}$. For $R_2\to\infty$ one recovers $4\pi\varepsilon_0R_1$.
 - id: cap-cil
   topic: conduttori-capacita
   latex: C = \frac{2\pi\varepsilon_0\, L}{\ln(R_2/R_1)}
   label:
     it: Condensatore cilindrico
     en: Cylindrical capacitor
+  derivation:
+    it: |-
+      Con carica $Q$ su lunghezza $L$, $\lambda=Q/L$; tra le armature Gauss dà $E=\dfrac{\lambda}{2\pi\varepsilon_0r}$ (trascurando gli effetti ai bordi).
+
+      $\Delta V=\int_{R_1}^{R_2}E\,dr=\dfrac{\lambda}{2\pi\varepsilon_0}\ln\dfrac{R_2}{R_1}=\dfrac{Q}{2\pi\varepsilon_0L}\ln\dfrac{R_2}{R_1}$.
+
+      $C=Q/\Delta V=\dfrac{2\pi\varepsilon_0L}{\ln(R_2/R_1)}$.
+    en: |-
+      With charge $Q$ over length $L$, $\lambda=Q/L$; between the plates Gauss gives $E=\dfrac{\lambda}{2\pi\varepsilon_0r}$ (edge effects neglected).
+
+      $\Delta V=\int_{R_1}^{R_2}E\,dr=\dfrac{\lambda}{2\pi\varepsilon_0}\ln\dfrac{R_2}{R_1}=\dfrac{Q}{2\pi\varepsilon_0L}\ln\dfrac{R_2}{R_1}$.
+
+      $C=Q/\Delta V=\dfrac{2\pi\varepsilon_0L}{\ln(R_2/R_1)}$.
 - id: cap-serie-par
   topic: conduttori-capacita
   latex: \frac{1}{C_s} = \sum_i \frac{1}{C_i}\qquad\qquad C_p = \sum_i C_i
   label:
     it: Condensatori in serie e in parallelo
     en: Capacitors in series and in parallel
+  derivation:
+    it: |-
+      Serie: i condensatori portano la stessa carica $Q$ e le tensioni si sommano, $V=\sum_iQ/C_i$; quindi $V/Q=1/C_s=\sum_i1/C_i$.
+
+      Parallelo: stessa tensione $V$ ai capi, le cariche si sommano, $Q=\sum_iC_iV$; quindi $C_p=Q/V=\sum_iC_i$.
+    en: |-
+      Series: the capacitors carry the same charge $Q$ and the voltages add, $V=\sum_iQ/C_i$; hence $V/Q=1/C_s=\sum_i1/C_i$.
+
+      Parallel: same voltage $V$ across each, charges add, $Q=\sum_iC_iV$; hence $C_p=Q/V=\sum_iC_i$.
 - id: u-cariche
   topic: conduttori-capacita
   latex: U = \frac{1}{2}\sum_{i} q_i V_i = \frac{1}{4\pi\varepsilon_0}\sum_{i<j}\frac{q_i q_j}{r_{ij}}
@@ -209,18 +699,57 @@
   label:
     it: Energia di un condensatore
     en: Energy of a capacitor
+  derivation:
+    it: |-
+      Per portare una carica $dq$ da un'armatura all'altra, quando la carica è $q$, serve il lavoro $dW=V\,dq=\dfrac qC\,dq$.
+
+      Caricando da $0$ a $Q$: $U=\int_0^Q\dfrac qC\,dq=\dfrac{Q^2}{2C}$.
+
+      Con $Q=CV$: $U=\tfrac12CV^2=\tfrac12QV$.
+    en: |-
+      To move a charge $dq$ from one plate to the other, when the charge is $q$, the work is $dW=V\,dq=\dfrac qC\,dq$.
+
+      Charging from $0$ to $Q$: $U=\int_0^Q\dfrac qC\,dq=\dfrac{Q^2}{2C}$.
+
+      With $Q=CV$: $U=\tfrac12CV^2=\tfrac12QV$.
 - id: u-e
   topic: conduttori-capacita
   latex: u = \frac{1}{2}\varepsilon_0 E^2
   label:
     it: Densità di energia (vuoto)
     en: Energy density (vacuum)
+  derivation:
+    it: |-
+      Condensatore piano: $U=\tfrac12CV^2=\tfrac12\dfrac{\varepsilon_0S}{d}(Ed)^2=\tfrac12\varepsilon_0E^2\,(Sd)$.
+
+      $Sd$ è il volume in cui c'è il campo: l'energia per unità di volume è $u=\tfrac12\varepsilon_0E^2$.
+
+      L'espressione vale in generale: l'energia è «immagazzinata nel campo».
+    en: |-
+      Parallel-plate capacitor: $U=\tfrac12CV^2=\tfrac12\dfrac{\varepsilon_0S}{d}(Ed)^2=\tfrac12\varepsilon_0E^2\,(Sd)$.
+
+      $Sd$ is the volume where the field exists: the energy per unit volume is $u=\tfrac12\varepsilon_0E^2$.
+
+      The expression holds in general: the energy is «stored in the field».
 - id: press-el
   topic: conduttori-capacita
   latex: p = \frac{\sigma^2}{2\varepsilon_0} = \frac{1}{2}\varepsilon_0 E^2
   label:
     it: Pressione elettrostatica
     en: Electrostatic pressure
+  derivation:
+    it: |-
+      Sulla superficie di un conduttore il campo vale $\sigma/\varepsilon_0$ fuori e $0$ dentro; sulle cariche superficiali agisce il campo medio $E/2$ (la carica stessa non esercita forza su sé stessa).
+
+      Forza per unità di superficie: $p=\sigma\cdot\dfrac E2=\dfrac{\sigma^2}{2\varepsilon_0}$.
+
+      Con $E=\sigma/\varepsilon_0$: $p=\tfrac12\varepsilon_0E^2$, uguale alla densità di energia, ed è sempre una trazione verso l'esterno.
+    en: |-
+      On a conductor surface the field is $\sigma/\varepsilon_0$ outside and $0$ inside; the surface charges feel the average field $E/2$ (a charge exerts no force on itself).
+
+      Force per unit area: $p=\sigma\cdot\dfrac E2=\dfrac{\sigma^2}{2\varepsilon_0}$.
+
+      With $E=\sigma/\varepsilon_0$: $p=\tfrac12\varepsilon_0E^2$, equal to the energy density, and always an outward pull.
 - id: forza-lav-virt
   topic: conduttori-capacita
   latex: F_x = -\left(\frac{\partial U}{\partial x}\right)_{Q} = +\left(\frac{\partial U}{\partial x}\right)_{V}
@@ -230,12 +759,142 @@
   note:
     it: A carica costante (sistema isolato) o a potenziale costante (collegato a generatore).
     en: At constant charge (isolated system) or at constant potential (connected to a generator).
+  derivation:
+    it: |-
+      Spostamento virtuale $dx$: il lavoro della forza è $F_x\,dx$ e deve bilanciare le variazioni di energia.
+
+      Sistema isolato ($Q$ costante): nessun generatore fornisce lavoro, $F_x\,dx=-dU$, quindi $F_x=-(\partial U/\partial x)_Q$.
+
+      Collegato a un generatore ($V$ costante): il generatore fornisce $dW_g=V\,dQ=2\,dU$ (con $U=\tfrac12CV^2$). Bilancio: $F_x\,dx+dU=dW_g$, da cui $F_x\,dx=dU$ e $F_x=+(\partial U/\partial x)_V$.
+    en: |-
+      Virtual displacement $dx$: the force does work $F_x\,dx$, which must balance the energy changes.
+
+      Isolated system ($Q$ constant): no generator supplies work, $F_x\,dx=-dU$, so $F_x=-(\partial U/\partial x)_Q$.
+
+      Connected to a generator ($V$ constant): the generator supplies $dW_g=V\,dQ=2\,dU$ (with $U=\tfrac12CV^2$). Balance: $F_x\,dx+dU=dW_g$, so $F_x\,dx=dU$ and $F_x=+(\partial U/\partial x)_V$.
+- id: sfere-collegate
+  topic: conduttori-capacita
+  latex: "\\frac{Q_1}{Q_2}=\\frac{R_1}{R_2},\\qquad \\frac{\\sigma_1}{\\sigma_2}=\\frac{R_2}{R_1}"
+  label:
+    it: 'Due sfere conduttrici collegate: potere delle punte'
+    en: 'Two connected conducting spheres: the point effect'
+  symbols:
+    it: "$R_i$ raggi, $Q_i$ cariche finali, $\\sigma_i$ densità superficiali (sfere lontane, collegate da un filo sottile)."
+    en: "$R_i$ radii, $Q_i$ final charges, $\\sigma_i$ surface densities (far-apart spheres joined by a thin wire)."
+  usage:
+    it: "Dove il raggio di curvatura è piccolo (punte) la densità di carica e il campo $\\sigma/\\varepsilon_0$ sono più grandi."
+    en: "Where the radius of curvature is small (points) the charge density and the field $\\sigma/\\varepsilon_0$ are larger."
+  derivation:
+    it: |-
+      Collegate dal filo i conduttori hanno lo stesso potenziale: $\dfrac{Q_1}{4\pi\varepsilon_0R_1}=\dfrac{Q_2}{4\pi\varepsilon_0R_2}$, quindi $\dfrac{Q_1}{Q_2}=\dfrac{R_1}{R_2}$.
+
+      Le densità sono $\sigma_i=\dfrac{Q_i}{4\pi R_i^2}$: $\dfrac{\sigma_1}{\sigma_2}=\dfrac{Q_1R_2^2}{Q_2R_1^2}=\dfrac{R_2}{R_1}$.
+
+      La sfera più piccola ha $\sigma$ (e $E=\sigma/\varepsilon_0$) maggiore.
+    en: |-
+      Joined by the wire the conductors have the same potential: $\dfrac{Q_1}{4\pi\varepsilon_0R_1}=\dfrac{Q_2}{4\pi\varepsilon_0R_2}$, so $\dfrac{Q_1}{Q_2}=\dfrac{R_1}{R_2}$.
+
+      The densities are $\sigma_i=\dfrac{Q_i}{4\pi R_i^2}$: $\dfrac{\sigma_1}{\sigma_2}=\dfrac{Q_1R_2^2}{Q_2R_1^2}=\dfrac{R_2}{R_1}$.
+
+      The smaller sphere has larger $\sigma$ (and $E=\sigma/\varepsilon_0$).
+- id: lastra-cond
+  topic: conduttori-capacita
+  latex: "C=\\frac{\\varepsilon_0S}{d-s}"
+  label:
+    it: 'Condensatore piano con lastra conduttrice interna'
+    en: 'Parallel-plate capacitor with an inner conducting slab'
+  symbols:
+    it: '$S$ area, $d$ distanza tra le armature, $s$ spessore della lastra (parallela alle armature, senza contatto).'
+    en: '$S$ area, $d$ plate separation, $s$ slab thickness (parallel to the plates, not touching).'
+  usage:
+    it: 'Non conta la posizione della lastra: equivale a ridurre la distanza di $s$.'
+    en: 'The position of the slab does not matter: it is equivalent to reducing the distance by $s$.'
+  derivation:
+    it: |-
+      Nella lastra $E=0$; negli spazi vuoti (di spessori $d_1$ e $d_2$ con $d_1+d_2=d-s$) $E=\sigma/\varepsilon_0=Q/(\varepsilon_0S)$.
+
+      $\Delta V=E(d_1+d_2)=\dfrac{Q(d-s)}{\varepsilon_0S}$.
+
+      $C=Q/\Delta V=\dfrac{\varepsilon_0S}{d-s}$: è la serie di due condensatori $\varepsilon_0S/d_1$ e $\varepsilon_0S/d_2$.
+    en: |-
+      In the slab $E=0$; in the gaps (of thicknesses $d_1$ and $d_2$ with $d_1+d_2=d-s$) $E=\sigma/\varepsilon_0=Q/(\varepsilon_0S)$.
+
+      $\Delta V=E(d_1+d_2)=\dfrac{Q(d-s)}{\varepsilon_0S}$.
+
+      $C=Q/\Delta V=\dfrac{\varepsilon_0S}{d-s}$: it is the series of two capacitors $\varepsilon_0S/d_1$ and $\varepsilon_0S/d_2$.
+- id: forza-armature
+  topic: conduttori-capacita
+  latex: "F=\\frac{Q^2}{2\\varepsilon_0S}=\\frac{1}{2}\\,\\varepsilon_0E^2S=\\frac12\\,QE"
+  label:
+    it: 'Forza tra le armature di un condensatore piano'
+    en: 'Force between the plates of a parallel-plate capacitor'
+  symbols:
+    it: "$Q$ carica, $S$ area, $E=Q/(\\varepsilon_0S)$ campo tra le armature."
+    en: "$Q$ charge, $S$ area, $E=Q/(\\varepsilon_0S)$ field between the plates."
+  usage:
+    it: 'Attrattiva; non dipende dalla distanza finché $d$ è piccola rispetto alle dimensioni.'
+    en: 'Attractive; independent of the separation as long as $d$ is small compared with the size.'
+  derivation:
+    it: |-
+      Pressione elettrostatica $p=\tfrac12\varepsilon_0E^2$ sull'area $S$: $F=pS=\tfrac12\varepsilon_0E^2S$.
+
+      Con $E=Q/(\varepsilon_0S)$: $F=\dfrac{Q^2}{2\varepsilon_0S}$.
+
+      Verifica con i lavori virtuali: $U=\dfrac{Q^2d}{2\varepsilon_0S}$, $F=-\left(\dfrac{\partial U}{\partial d}\right)_Q=-\dfrac{Q^2}{2\varepsilon_0S}$ (il segno meno indica attrazione).
+    en: |-
+      Electrostatic pressure $p=\tfrac12\varepsilon_0E^2$ on the area $S$: $F=pS=\tfrac12\varepsilon_0E^2S$.
+
+      With $E=Q/(\varepsilon_0S)$: $F=\dfrac{Q^2}{2\varepsilon_0S}$.
+
+      Check with virtual work: $U=\dfrac{Q^2d}{2\varepsilon_0S}$, $F=-\left(\dfrac{\partial U}{\partial d}\right)_Q=-\dfrac{Q^2}{2\varepsilon_0S}$ (the minus sign means attraction).
+- id: immagine
+  topic: conduttori-capacita
+  latex: "q_{im}=-q\\ \\ (\\text{a distanza } d\\ \\text{oltre il piano}),\\qquad F=\\frac{q^2}{4\\pi\\varepsilon_0(2d)^2}=\\frac{q^2}{16\\pi\\varepsilon_0d^2}"
+  latexEn: "q_{im}=-q\\ \\ (\\text{at distance } d\\ \\text{beyond the plane}),\\qquad F=\\frac{q^2}{4\\pi\\varepsilon_0(2d)^2}=\\frac{q^2}{16\\pi\\varepsilon_0d^2}"
+  label:
+    it: 'Carica davanti a un piano conduttore a terra (cariche immagine)'
+    en: 'Charge in front of a grounded conducting plane (image charges)'
+  symbols:
+    it: '$q$ carica reale a distanza $d$ dal piano; la carica immagine $-q$ è simmetrica rispetto al piano.'
+    en: '$q$ real charge at distance $d$ from the plane; the image charge $-q$ is symmetric with respect to the plane.'
+  usage:
+    it: "Il metodo vale solo per il semispazio dove c'è la carica; la forza è attrattiva. L'energia vale metà di quella delle due cariche."
+    en: 'The method holds only in the half-space containing the charge; the force is attractive. The energy is half that of the two charges.'
+  pitfall:
+    it: "Non si può usare l'immagine per calcolare il campo dentro il conduttore (dove vale zero)."
+    en: 'The image cannot be used to compute the field inside the conductor (where it is zero).'
+  derivation:
+    it: |-
+      Il piano è equipotenziale ($V=0$). Il campo nel semispazio con la carica coincide con quello di $q$ più una carica $-q$ nel punto simmetrico: sul piano i potenziali si annullano e le condizioni al contorno sono soddisfatte (unicità).
+
+      La forza sulla carica reale è quella di Coulomb con l'immagine a distanza $2d$: $F=\dfrac{q^2}{4\pi\varepsilon_0(2d)^2}$, attrattiva.
+
+      La densità indotta è $\sigma=-\varepsilon_0E_n$, con carica totale indotta $-q$.
+    en: |-
+      The plane is equipotential ($V=0$). The field in the half-space containing the charge coincides with that of $q$ plus a charge $-q$ at the symmetric point: on the plane the potentials cancel and the boundary conditions hold (uniqueness).
+
+      The force on the real charge is Coulomb's with the image at distance $2d$: $F=\dfrac{q^2}{4\pi\varepsilon_0(2d)^2}$, attractive.
+
+      The induced density is $\sigma=-\varepsilon_0E_n$, with total induced charge $-q$.
 - id: eps-r
   topic: dielettrici
   latex: \varepsilon = \varepsilon_0\varepsilon_r,\qquad C = \varepsilon_r C_0
   label:
     it: Costante dielettrica relativa
     en: Relative dielectric constant
+  derivation:
+    it: |-
+      Riempiendo il condensatore con un dielettrico lineare, a parità di carica libera $Q$ il campo si riduce: $E=E_0/\varepsilon_r$ (le cariche di polarizzazione ne schermano una parte).
+
+      Quindi la tensione $V=Ed$ diventa $V_0/\varepsilon_r$.
+
+      $C=Q/V=\varepsilon_rQ/V_0=\varepsilon_rC_0$: la capacità aumenta di un fattore $\varepsilon_r>1$.
+    en: |-
+      Filling the capacitor with a linear dielectric, at the same free charge $Q$ the field is reduced: $E=E_0/\varepsilon_r$ (the polarisation charges screen part of it).
+
+      So the voltage $V=Ed$ becomes $V_0/\varepsilon_r$.
+
+      $C=Q/V=\varepsilon_rQ/V_0=\varepsilon_rC_0$: the capacitance grows by a factor $\varepsilon_r>1$.
 - id: p-vett
   topic: dielettrici
   latex: \vec P = n\,\langle\vec p\,\rangle,\qquad \vec P = \varepsilon_0(\varepsilon_r-1)\vec E = \varepsilon_0\chi\,\vec E
@@ -254,15 +913,43 @@
 - id: d-vett
   topic: dielettrici
   latex: \vec D = \varepsilon_0\vec E + \vec P = \varepsilon\,\vec E\ \ \text{(mezzo lineare)}
+  latexEn: "\\vec D = \\varepsilon_0\\vec E + \\vec P = \\varepsilon\\,\\vec E\\ \\ \\text{(linear medium)}"
   label:
     it: Induzione elettrica D
     en: Electric displacement D
+  derivation:
+    it: |-
+      Nel dielettrico Gauss per $\vec E$ conta tutte le cariche: $\varepsilon_0\nabla\cdot\vec E=\rho_{\text{lib}}+\rho_p$.
+
+      Con $\rho_p=-\nabla\cdot\vec P$: $\nabla\cdot(\varepsilon_0\vec E+\vec P)=\rho_{\text{lib}}$.
+
+      Si definisce $\vec D=\varepsilon_0\vec E+\vec P$: la sua divergenza dipende solo dalle cariche libere. In un mezzo lineare $\vec P=\varepsilon_0(\varepsilon_r-1)\vec E$, quindi $\vec D=\varepsilon_0\varepsilon_r\vec E=\varepsilon\vec E$.
+    en: |-
+      In the dielectric Gauss for $\vec E$ counts all charges: $\varepsilon_0\nabla\cdot\vec E=\rho_{\text{free}}+\rho_p$.
+
+      With $\rho_p=-\nabla\cdot\vec P$: $\nabla\cdot(\varepsilon_0\vec E+\vec P)=\rho_{\text{free}}$.
+
+      Define $\vec D=\varepsilon_0\vec E+\vec P$: its divergence depends only on free charges. In a linear medium $\vec P=\varepsilon_0(\varepsilon_r-1)\vec E$, so $\vec D=\varepsilon_0\varepsilon_r\vec E=\varepsilon\vec E$.
 - id: gauss-d
   topic: dielettrici
   latex: \oint_S \vec D\cdot\hat n\,dS = Q_{\text{lib}},\qquad \nabla\cdot\vec D = \rho_{\text{lib}}
+  latexEn: "\\oint_S \\vec D\\cdot\\hat n\\,dS = Q_{\\text{free}},\\qquad \\nabla\\cdot\\vec D = \\rho_{\\text{free}}"
   label:
     it: Gauss per D
     en: Gauss's law for D
+  derivation:
+    it: |-
+      La forma locale è quella ottenuta nella definizione di $\vec D$: $\nabla\cdot\vec D=\rho_{\text{lib}}$.
+
+      Integrando su un volume e usando il teorema della divergenza: $\oint_S\vec D\cdot\hat n\,dS=\int_V\rho_{\text{lib}}\,dV=Q_{\text{lib}}$.
+
+      Utile quando la simmetria permette di ricavare $\vec D$ dalle sole cariche libere, poi $\vec E=\vec D/\varepsilon$.
+    en: |-
+      The local form is the one obtained when defining $\vec D$: $\nabla\cdot\vec D=\rho_{\text{free}}$.
+
+      Integrating over a volume and using the divergence theorem: $\oint_S\vec D\cdot\hat n\,dS=\int_V\rho_{\text{free}}\,dV=Q_{\text{free}}$.
+
+      Useful when symmetry lets one find $\vec D$ from the free charges alone, then $\vec E=\vec D/\varepsilon$.
 - id: raccordo-diel
   topic: dielettrici
   latex: D_{1n} = D_{2n},\qquad E_{1t} = E_{2t},\qquad \frac{\tan\theta_1}{\tan\theta_2} = \frac{\varepsilon_1}{\varepsilon_2}
@@ -272,12 +959,160 @@
   note:
     it: In assenza di cariche libere sulla superficie; angoli misurati dalla normale.
     en: Without free charges on the surface; angles measured from the normal.
+  derivation:
+    it: |-
+      Senza cariche libere sulla superficie, un cilindretto a cavallo dell'interfaccia dà $D_{1n}=D_{2n}$ (Gauss per $\vec D$).
+
+      La circuitazione di $\vec E$ su un rettangolo sottile a cavallo ($\oint\vec E\cdot d\vec l=0$) dà $E_{1t}=E_{2t}$.
+
+      Con $\vec D=\varepsilon\vec E$ e angoli dalla normale: $\varepsilon_1E_1\cos\theta_1=\varepsilon_2E_2\cos\theta_2$ e $E_1\sin\theta_1=E_2\sin\theta_2$. Dividendo membro a membro: $\dfrac{\tan\theta_1}{\varepsilon_1}=\dfrac{\tan\theta_2}{\varepsilon_2}$, cioè $\dfrac{\tan\theta_1}{\tan\theta_2}=\dfrac{\varepsilon_1}{\varepsilon_2}$.
+    en: |-
+      With no free charges on the surface, a small cylinder straddling the interface gives $D_{1n}=D_{2n}$ (Gauss for $\vec D$).
+
+      The circulation of $\vec E$ around a thin rectangle straddling it ($\oint\vec E\cdot d\vec l=0$) gives $E_{1t}=E_{2t}$.
+
+      With $\vec D=\varepsilon\vec E$ and angles from the normal: $\varepsilon_1E_1\cos\theta_1=\varepsilon_2E_2\cos\theta_2$ and $E_1\sin\theta_1=E_2\sin\theta_2$. Dividing side by side: $\dfrac{\tan\theta_1}{\varepsilon_1}=\dfrac{\tan\theta_2}{\varepsilon_2}$, i.e. $\dfrac{\tan\theta_1}{\tan\theta_2}=\dfrac{\varepsilon_1}{\varepsilon_2}$.
 - id: u-diel
   topic: dielettrici
   latex: u = \frac{1}{2}\vec E\cdot\vec D
   label:
     it: Densità di energia con dielettrici
     en: Energy density with dielectrics
+  derivation:
+    it: |-
+      Il lavoro per far crescere l'induzione di $d\vec D$ in un volume $dV$ è $dW=\vec E\cdot d\vec D\,dV$.
+
+      In un mezzo lineare $\vec D=\varepsilon\vec E$ quindi $\vec E\cdot d\vec D=\varepsilon\vec E\cdot d\vec E=d\!\left(\tfrac12\varepsilon E^2\right)$.
+
+      Integrando da $0$: $u=\tfrac12\varepsilon E^2=\tfrac12\vec E\cdot\vec D$, che nel vuoto diventa $\tfrac12\varepsilon_0E^2$.
+    en: |-
+      The work needed to raise the induction by $d\vec D$ in a volume $dV$ is $dW=\vec E\cdot d\vec D\,dV$.
+
+      In a linear medium $\vec D=\varepsilon\vec E$ so $\vec E\cdot d\vec D=\varepsilon\vec E\cdot d\vec E=d\!\left(\tfrac12\varepsilon E^2\right)$.
+
+      Integrating from $0$: $u=\tfrac12\varepsilon E^2=\tfrac12\vec E\cdot\vec D$, which in vacuum becomes $\tfrac12\varepsilon_0E^2$.
+- id: pol-deform
+  topic: dielettrici
+  latex: "\\vec p=\\alpha\\,\\vec E,\\qquad \\alpha=4\\pi\\varepsilon_0R^3\\ \\text{(modello a sfera)},\\qquad \\vec P=n\\alpha\\vec E"
+  latexEn: "\\vec p=\\alpha\\,\\vec E,\\qquad \\alpha=4\\pi\\varepsilon_0R^3\\ \\text{(sphere model)},\\qquad \\vec P=n\\alpha\\vec E"
+  label:
+    it: 'Polarizzazione per deformazione'
+    en: 'Deformation polarisation'
+  symbols:
+    it: "$\\alpha$ polarizzabilità, $R$ raggio dell'atomo, $n$ atomi per unità di volume."
+    en: "$\\alpha$ polarisability, $R$ atomic radius, $n$ atoms per unit volume."
+  usage:
+    it: 'Non dipende dalla temperatura; vale per molecole non polari.'
+    en: 'It does not depend on temperature; valid for non-polar molecules.'
+  derivation:
+    it: |-
+      Modello: nucleo puntiforme $+q$ in una nuvola sferica uniforme di carica $-q$ e raggio $R$. Il campo esterno $E$ sposta il nucleo di $x$ dal centro.
+
+      La nuvola esercita sul nucleo la forza di richiamo $q\cdot\dfrac{q\,x}{4\pi\varepsilon_0R^3}$ (campo interno di una sfera uniforme), da bilanciare con $qE$.
+
+      $x=\dfrac{4\pi\varepsilon_0R^3}{q}E$ e $p=qx=4\pi\varepsilon_0R^3E$.
+    en: |-
+      Model: point nucleus $+q$ in a uniform spherical cloud of charge $-q$ and radius $R$. The external field $E$ displaces the nucleus by $x$ from the centre.
+
+      The cloud exerts on the nucleus the restoring force $q\cdot\dfrac{q\,x}{4\pi\varepsilon_0R^3}$ (inner field of a uniform sphere), to be balanced with $qE$.
+
+      $x=\dfrac{4\pi\varepsilon_0R^3}{q}E$ and $p=qx=4\pi\varepsilon_0R^3E$.
+- id: pol-orient
+  topic: dielettrici
+  latex: "\\langle p\\rangle=\\frac{p_0^2E}{3kT},\\qquad P=\\frac{n\\,p_0^2}{3kT}\\,E\\qquad(p_0E\\ll kT)"
+  label:
+    it: 'Polarizzazione per orientamento (Debye)'
+    en: 'Orientation polarisation (Debye)'
+  symbols:
+    it: '$p_0$ momento di dipolo permanente, $k$ costante di Boltzmann, $T$ temperatura assoluta.'
+    en: '$p_0$ permanent dipole moment, $k$ Boltzmann constant, $T$ absolute temperature.'
+  usage:
+    it: 'Diminuisce al crescere di $T$ (agitazione termica); vale per molecole polari in campi non troppo intensi.'
+    en: 'It decreases as $T$ increases (thermal agitation); valid for polar molecules in not too strong fields.'
+  derivation:
+    it: |-
+      Energia di un dipolo permanente: $U=-p_0E\cos\theta$; all'equilibrio termico gli orientamenti hanno peso di Boltzmann $e^{-U/kT}$.
+
+      Per $p_0E\ll kT$: $e^{p_0E\cos\theta/kT}\simeq1+\dfrac{p_0E\cos\theta}{kT}$ e il valor medio di $p_0\cos\theta$ (con $\langle\cos^2\theta\rangle=\tfrac13$) è $\dfrac{p_0^2E}{3kT}$.
+
+      Moltiplicando per $n$ dipoli per unità di volume si ottiene $P$.
+    en: |-
+      Energy of a permanent dipole: $U=-p_0E\cos\theta$; at thermal equilibrium the orientations have Boltzmann weight $e^{-U/kT}$.
+
+      For $p_0E\ll kT$: $e^{p_0E\cos\theta/kT}\simeq1+\dfrac{p_0E\cos\theta}{kT}$ and the average of $p_0\cos\theta$ (with $\langle\cos^2\theta\rangle=\tfrac13$) is $\dfrac{p_0^2E}{3kT}$.
+
+      Multiplying by $n$ dipoles per unit volume gives $P$.
+- id: cond-diel-comp
+  topic: dielettrici
+  latex: "\\text{strati in serie: } C=\\frac{\\varepsilon_0S}{\\sum_i d_i/\\varepsilon_{r,i}}\\qquad\\text{in parallelo: } C=\\frac{\\varepsilon_0}{d}\\sum_i\\varepsilon_{r,i}S_i"
+  latexEn: "\\text{layers in series: } C=\\frac{\\varepsilon_0S}{\\sum_i d_i/\\varepsilon_{r,i}}\\qquad\\text{in parallel: } C=\\frac{\\varepsilon_0}{d}\\sum_i\\varepsilon_{r,i}S_i"
+  label:
+    it: 'Condensatore piano con più dielettrici'
+    en: 'Parallel-plate capacitor with several dielectrics'
+  symbols:
+    it: '$d_i$ spessori (strati paralleli alle armature, serie), $S_i$ aree (strati perpendicolari alle armature, parallelo).'
+    en: '$d_i$ thicknesses (layers parallel to the plates, series), $S_i$ areas (layers perpendicular to the plates, parallel).'
+  derivation:
+    it: |-
+      Strati paralleli alle armature: $D=\sigma$ è lo stesso in tutti ($D_n$ continua), $E_i=\dfrac{\sigma}{\varepsilon_0\varepsilon_{r,i}}$.
+
+      $\Delta V=\sum_iE_id_i=\dfrac{\sigma}{\varepsilon_0}\sum_i\dfrac{d_i}{\varepsilon_{r,i}}$, quindi $C=\dfrac{\sigma S}{\Delta V}=\dfrac{\varepsilon_0S}{\sum d_i/\varepsilon_{r,i}}$.
+
+      Strati perpendicolari alle armature: $E_t$ continuo, stessa tensione; condensatori in parallelo $C_i=\varepsilon_0\varepsilon_{r,i}S_i/d$ che si sommano.
+    en: |-
+      Layers parallel to the plates: $D=\sigma$ is the same in all ($D_n$ continuous), $E_i=\dfrac{\sigma}{\varepsilon_0\varepsilon_{r,i}}$.
+
+      $\Delta V=\sum_iE_id_i=\dfrac{\sigma}{\varepsilon_0}\sum_i\dfrac{d_i}{\varepsilon_{r,i}}$, so $C=\dfrac{\sigma S}{\Delta V}=\dfrac{\varepsilon_0S}{\sum d_i/\varepsilon_{r,i}}$.
+
+      Layers perpendicular to the plates: $E_t$ continuous, same voltage; parallel capacitors $C_i=\varepsilon_0\varepsilon_{r,i}S_i/d$ that add up.
+- id: diel-campi
+  topic: dielettrici
+  latex: "E=\\frac{E_0}{\\varepsilon_r},\\qquad D=\\varepsilon_0E_0=\\sigma_{\\text{lib}},\\qquad \\sigma_p=\\sigma_{\\text{lib}}\\left(1-\\frac{1}{\\varepsilon_r}\\right)"
+  latexEn: "E=\\frac{E_0}{\\varepsilon_r},\\qquad D=\\varepsilon_0E_0=\\sigma_{\\text{free}},\\qquad \\sigma_p=\\sigma_{\\text{free}}\\left(1-\\frac{1}{\\varepsilon_r}\\right)"
+  label:
+    it: 'Condensatore piano riempito di dielettrico: campi e cariche di polarizzazione'
+    en: 'Dielectric-filled parallel-plate capacitor: fields and polarisation charges'
+  symbols:
+    it: "$E_0=\\sigma_{\\text{lib}}/\\varepsilon_0$ campo senza dielettrico (stessa carica libera)."
+    en: "$E_0=\\sigma_{\\text{free}}/\\varepsilon_0$ field without dielectric (same free charge)."
+  usage:
+    it: "A $Q$ costante: $E$, $V$ e $U$ diminuiscono di $\\varepsilon_r$. A $V$ costante: $E$ invariato, $Q$ e $U$ crescono di $\\varepsilon_r$."
+    en: "At constant $Q$: $E$, $V$ and $U$ decrease by $\\varepsilon_r$. At constant $V$: $E$ unchanged, $Q$ and $U$ grow by $\\varepsilon_r$."
+  derivation:
+    it: |-
+      Gauss per $\vec D$: $D\,S=\sigma_{\text{lib}}S$, quindi $D=\sigma_{\text{lib}}$ (indipendente dal dielettrico).
+
+      $E=D/(\varepsilon_0\varepsilon_r)=E_0/\varepsilon_r$.
+
+      Polarizzazione $P=D-\varepsilon_0E=\sigma_{\text{lib}}\left(1-\dfrac1{\varepsilon_r}\right)$ e $\sigma_p=\vec P\cdot\hat n=P$ (di segno opposto a $\sigma_{\text{lib}}$ sulla faccia vicina): schermo parziale del campo.
+    en: |-
+      Gauss for $\vec D$: $D\,S=\sigma_{\text{free}}S$, so $D=\sigma_{\text{free}}$ (independent of the dielectric).
+
+      $E=D/(\varepsilon_0\varepsilon_r)=E_0/\varepsilon_r$.
+
+      Polarisation $P=D-\varepsilon_0E=\sigma_{\text{free}}\left(1-\dfrac1{\varepsilon_r}\right)$ and $\sigma_p=\vec P\cdot\hat n=P$ (of opposite sign to $\sigma_{\text{free}}$ on the adjacent face): partial screening of the field.
+- id: rigidita
+  topic: dielettrici
+  latex: "V_{\\max}=E_{\\text{rig}}\\,d\\ \\ (\\text{piano}),\\qquad V_{\\max}=E_{\\text{rig}}\\,R\\ \\ (\\text{sfera isolata})"
+  latexEn: "V_{\\max}=E_{\\text{break}}\\,d\\ \\ (\\text{plane}),\\qquad V_{\\max}=E_{\\text{break}}\\,R\\ \\ (\\text{isolated sphere})"
+  label:
+    it: 'Rigidità dielettrica e tensione massima'
+    en: 'Dielectric strength and maximum voltage'
+  symbols:
+    it: "$E_{\\text{rig}}$ campo massimo sopportabile dal materiale (aria secca $\\simeq3\\ \\mathrm{MV/m}$)."
+    en: "$E_{\\text{rig}}$ maximum field the material withstands (dry air $\\simeq3\\ \\mathrm{MV/m}$)."
+  usage:
+    it: 'Limita la tensione di un condensatore o di una sfera (Van de Graaff): oltre si ha scarica.'
+    en: 'It limits the voltage of a capacitor or a sphere (Van de Graaff): beyond it there is a discharge.'
+  derivation:
+    it: |-
+      Condensatore piano: $E=V/d$ uniforme; la scarica avviene quando $E=E_{\text{rig}}$, quindi $V_{\max}=E_{\text{rig}}d$.
+
+      Sfera isolata: il campo massimo è sulla superficie, $E=\dfrac{Q}{4\pi\varepsilon_0R^2}=\dfrac VR$; con $E=E_{\text{rig}}$ si ha $V_{\max}=E_{\text{rig}}R$.
+    en: |-
+      Parallel-plate capacitor: $E=V/d$ is uniform; breakdown occurs when $E=E_{\text{rig}}$, so $V_{\max}=E_{\text{rig}}d$.
+
+      Isolated sphere: the maximum field is on the surface, $E=\dfrac{Q}{4\pi\varepsilon_0R^2}=\dfrac VR$; with $E=E_{\text{rig}}$ one gets $V_{\max}=E_{\text{rig}}R$.
 - id: corrente
   topic: corrente-stazionaria
   latex: I = \frac{dq}{dt} = \int_S \vec J\cdot\hat n\,dS
@@ -290,12 +1125,39 @@
   label:
     it: Densità di corrente
     en: Current density
+  derivation:
+    it: |-
+      Cariche $q$ con densità numerica $n$ e velocità di deriva $\vec v_d$: in un tempo $dt$ attraversano una superficie $dS$ perpendicolare le cariche contenute nel cilindro di volume $v_d\,dt\,dS$.
+
+      La carica è $dq=n\,q\,v_d\,dt\,dS$, quindi $dI=dq/dt=nqv_d\,dS$.
+
+      Per definizione $J=dI/dS$: $\vec J=nq\vec v_d$ (con più specie si sommano i contributi).
+    en: |-
+      Charges $q$ with number density $n$ and drift velocity $\vec v_d$: in a time $dt$ the charges contained in the cylinder of volume $v_d\,dt\,dS$ cross a perpendicular surface $dS$.
+
+      The charge is $dq=n\,q\,v_d\,dt\,dS$, so $dI=dq/dt=nqv_d\,dS$.
+
+      By definition $J=dI/dS$: $\vec J=nq\vec v_d$ (with several species the contributions add).
 - id: continuita
   topic: corrente-stazionaria
   latex: "\\nabla\\cdot\\vec J + \\frac{\\partial\\rho}{\\partial t} = 0 \\qquad\\text{(stazionario: } \\nabla\\cdot\\vec J = 0)"
+  latexEn: "\\nabla\\cdot\\vec J + \\frac{\\partial\\rho}{\\partial t} = 0 \\qquad\\text{(steady: } \\nabla\\cdot\\vec J = 0)"
   label:
     it: Equazione di continuità
     en: Continuity equation
+  derivation:
+    it: |-
+      La carica che esce da un volume $V$ nell'unità di tempo è $\oint_S\vec J\cdot\hat n\,dS$ e deve essere pari alla diminuzione della carica interna: $\oint_S\vec J\cdot\hat n\,dS=-\dfrac{d}{dt}\int_V\rho\,dV$.
+
+      Teorema della divergenza al primo membro e derivata sotto il segno di integrale: $\int_V\left(\nabla\cdot\vec J+\dfrac{\partial\rho}{\partial t}\right)dV=0$.
+
+      Vale per ogni volume, quindi $\nabla\cdot\vec J+\partial\rho/\partial t=0$; in regime stazionario $\partial\rho/\partial t=0$.
+    en: |-
+      The charge leaving a volume $V$ per unit time is $\oint_S\vec J\cdot\hat n\,dS$ and must equal the decrease of the internal charge: $\oint_S\vec J\cdot\hat n\,dS=-\dfrac{d}{dt}\int_V\rho\,dV$.
+
+      Divergence theorem on the left and derivative inside the integral: $\int_V\left(\nabla\cdot\vec J+\dfrac{\partial\rho}{\partial t}\right)dV=0$.
+
+      It holds for every volume, so $\nabla\cdot\vec J+\partial\rho/\partial t=0$; in steady state $\partial\rho/\partial t=0$.
 - id: ohm
   topic: corrente-stazionaria
   latex: V = R\,I
@@ -308,6 +1170,19 @@
   label:
     it: Legge di Ohm locale
     en: Local Ohm's law
+  derivation:
+    it: |-
+      In un conduttore ohmico omogeneo a sezione $S$ e lunghezza $l$ il campo è uniforme, $E=V/l$, e la corrente è distribuita uniformemente, $J=I/S$.
+
+      La legge di Ohm $V=RI$ con $R=\rho l/S$ diventa $El=\rho\dfrac lS\,JS$, cioè $E=\rho J$.
+
+      In forma vettoriale $\vec J=\vec E/\rho=\sigma\vec E$, con $\sigma=1/\rho$ conducibilità.
+    en: |-
+      In a homogeneous ohmic conductor of cross-section $S$ and length $l$ the field is uniform, $E=V/l$, and the current is uniformly distributed, $J=I/S$.
+
+      Ohm's law $V=RI$ with $R=\rho l/S$ becomes $El=\rho\dfrac lS\,JS$, i.e. $E=\rho J$.
+
+      In vector form $\vec J=\vec E/\rho=\sigma\vec E$, with $\sigma=1/\rho$ the conductivity.
 - id: resistenza
   topic: corrente-stazionaria
   latex: R = \rho\,\frac{l}{S}
@@ -317,6 +1192,19 @@
   note:
     it: In generale $R = \int \rho\,\frac{dl}{S(l)}$ lungo le linee di corrente.
     en: In general $R = \int \rho\,\frac{dl}{S(l)}$ along the current lines.
+  derivation:
+    it: |-
+      Per un filo di sezione costante $S$ e lunghezza $l$ percorso da $I$: $J=I/S$ uniforme, $E=\rho J$.
+
+      $V=El=\rho J\,l=\rho\dfrac{I}{S}\,l$.
+
+      $R=V/I=\rho\,\dfrac lS$. Se la sezione varia, si somma lungo le linee di corrente: $R=\int\rho\,dl/S(l)$.
+    en: |-
+      For a wire of constant cross-section $S$ and length $l$ carrying $I$: $J=I/S$ uniform, $E=\rho J$.
+
+      $V=El=\rho J\,l=\rho\dfrac{I}{S}\,l$.
+
+      $R=V/I=\rho\,\dfrac lS$. If the cross-section varies, add along the current lines: $R=\int\rho\,dl/S(l)$.
 - id: rho-t
   topic: corrente-stazionaria
   latex: \rho(T) \simeq \rho_0\,[1+\alpha\,(T-T_0)]
@@ -329,12 +1217,38 @@
   label:
     it: Effetto Joule
     en: Joule heating
+  derivation:
+    it: |-
+      Il campo sposta la carica $dq$ attraverso una differenza di potenziale $V$ compiendo il lavoro $dW=V\,dq$.
+
+      Potenza: $P=dW/dt=V\,\dfrac{dq}{dt}=VI$.
+
+      Con la legge di Ohm $V=RI$: $P=RI^2=V^2/R$ (tutta dissipata in calore).
+    en: |-
+      The field moves the charge $dq$ across a potential difference $V$, doing work $dW=V\,dq$.
+
+      Power: $P=dW/dt=V\,\dfrac{dq}{dt}=VI$.
+
+      With Ohm's law $V=RI$: $P=RI^2=V^2/R$ (all dissipated as heat).
 - id: joule-loc
   topic: corrente-stazionaria
   latex: \frac{dP}{d\tau} = \vec J\cdot\vec E = \rho J^2
   label:
     it: Legge di Joule locale
     en: Local Joule's law
+  derivation:
+    it: |-
+      Si prende un elemento di conduttore di lunghezza $dl$ e sezione $dS$ (volume $d\tau=dl\,dS$): tensione $E\,dl$, corrente $J\,dS$.
+
+      Potenza dissipata: $dP=(E\,dl)(J\,dS)=\vec J\cdot\vec E\,d\tau$.
+
+      Quindi la potenza per unità di volume è $\vec J\cdot\vec E=\rho J^2$ (con $\vec E=\rho\vec J$).
+    en: |-
+      Take a conductor element of length $dl$ and cross-section $dS$ (volume $d\tau=dl\,dS$): voltage $E\,dl$, current $J\,dS$.
+
+      Dissipated power: $dP=(E\,dl)(J\,dS)=\vec J\cdot\vec E\,d\tau$.
+
+      So the power per unit volume is $\vec J\cdot\vec E=\rho J^2$ (with $\vec E=\rho\vec J$).
 - id: r-serie-par
   topic: corrente-stazionaria
   latex: R_s = \sum_i R_i\qquad\qquad \frac{1}{R_p} = \sum_i\frac{1}{R_i}
@@ -359,6 +1273,19 @@
   note:
     it: r resistenza interna.
     en: r internal resistance.
+  derivation:
+    it: |-
+      Un generatore reale è una f.e.m. ideale $\mathcal E$ in serie con la resistenza interna $r$.
+
+      Attraversando il generatore dal polo $-$ al $+$ il potenziale cresce di $\mathcal E$ e cala di $rI$ sulla resistenza interna.
+
+      Quindi la tensione ai morsetti è $V_{AB}=\mathcal E-rI$: cala al crescere della corrente erogata.
+    en: |-
+      A real generator is an ideal emf $\mathcal E$ in series with the internal resistance $r$.
+
+      Going through the generator from the $-$ to the $+$ pole the potential rises by $\mathcal E$ and drops by $rI$ across the internal resistance.
+
+      Hence the terminal voltage is $V_{AB}=\mathcal E-rI$: it falls as the delivered current grows.
 - id: kirchhoff-nodi
   topic: corrente-stazionaria
   latex: \sum_k I_k = 0
@@ -377,9 +1304,23 @@
   label:
     it: Partitore di tensione e di corrente
     en: Voltage and current divider
+  derivation:
+    it: |-
+      Partitore di tensione: due resistenze in serie con tensione totale $V$: $I=V/(R_1+R_2)$, quindi $V_2=R_2I=V\dfrac{R_2}{R_1+R_2}$.
+
+      Partitore di corrente: due resistenze in parallelo con corrente totale $I$: la tensione comune è $V=I\dfrac{R_1R_2}{R_1+R_2}$.
+
+      Quindi $I_1=V/R_1=I\dfrac{R_2}{R_1+R_2}$: la corrente più grande passa nella resistenza più piccola.
+    en: |-
+      Voltage divider: two resistors in series with total voltage $V$: $I=V/(R_1+R_2)$, so $V_2=R_2I=V\dfrac{R_2}{R_1+R_2}$.
+
+      Current divider: two resistors in parallel with total current $I$: the common voltage is $V=I\dfrac{R_1R_2}{R_1+R_2}$.
+
+      So $I_1=V/R_1=I\dfrac{R_2}{R_1+R_2}$: the larger current flows in the smaller resistance.
 - id: thevenin
   topic: corrente-stazionaria
   latex: V_{Th} = V_{AB}\big|_{\text{circuito aperto}},\qquad R_{Th} = R_{AB}\big|_{\text{generatori spenti}}
+  latexEn: "V_{Th} = V_{AB}\\big|_{\\text{open circuit}},\\qquad R_{Th} = R_{AB}\\big|_{\\text{generators off}}"
   label:
     it: Teorema di Thevenin
     en: Thevenin's theorem
@@ -392,6 +1333,19 @@
   label:
     it: Massimo trasferimento di potenza
     en: Maximum power transfer
+  derivation:
+    it: |-
+      Il carico $R_L$ collegato al circuito equivalente di Thevenin assorbe $P=R_LI^2$ con $I=\dfrac{V_{Th}}{R_{Th}+R_L}$.
+
+      $P(R_L)=V_{Th}^2\dfrac{R_L}{(R_{Th}+R_L)^2}$.
+
+      $\dfrac{dP}{dR_L}=0\Rightarrow(R_{Th}+R_L)-2R_L=0\Rightarrow R_L=R_{Th}$; allora $P_{\max}=\dfrac{V_{Th}^2}{4R_{Th}}$ (rendimento $50\%$).
+    en: |-
+      The load $R_L$ connected to the Thevenin equivalent absorbs $P=R_LI^2$ with $I=\dfrac{V_{Th}}{R_{Th}+R_L}$.
+
+      $P(R_L)=V_{Th}^2\dfrac{R_L}{(R_{Th}+R_L)^2}$.
+
+      $\dfrac{dP}{dR_L}=0\Rightarrow(R_{Th}+R_L)-2R_L=0\Rightarrow R_L=R_{Th}$; then $P_{\max}=\dfrac{V_{Th}^2}{4R_{Th}}$ (efficiency $50\%$).
 - id: wheatstone
   topic: corrente-stazionaria
   latex: \frac{R_1}{R_2} = \frac{R_3}{R_4}
@@ -401,33 +1355,99 @@
   note:
     it: R1, R2 in serie su un ramo, R3, R4 sull'altro; il rivelatore collega i punti intermedi.
     en: R1, R2 in series on one branch, R3, R4 on the other; the detector connects the middle points.
+  derivation:
+    it: |-
+      Alimentando il ponte con $V$, i due rami sono partitori: il punto intermedio del primo ramo ($R_1$, $R_2$) ha potenziale $V\dfrac{R_2}{R_1+R_2}$, quello del secondo ($R_3$, $R_4$) $V\dfrac{R_4}{R_3+R_4}$.
+
+      All'equilibrio nel rivelatore non passa corrente: i due potenziali coincidono, $\dfrac{R_2}{R_1+R_2}=\dfrac{R_4}{R_3+R_4}$.
+
+      Incrociando: $R_2R_3=R_1R_4$, cioè $\dfrac{R_1}{R_2}=\dfrac{R_3}{R_4}$.
+    en: |-
+      Supplying the bridge with $V$, the two branches are dividers: the midpoint of the first branch ($R_1$, $R_2$) has potential $V\dfrac{R_2}{R_1+R_2}$, that of the second ($R_3$, $R_4$) $V\dfrac{R_4}{R_3+R_4}$.
+
+      At balance no current flows in the detector: the two potentials coincide, $\dfrac{R_2}{R_1+R_2}=\dfrac{R_4}{R_3+R_4}$.
+
+      Cross-multiplying: $R_2R_3=R_1R_4$, i.e. $\dfrac{R_1}{R_2}=\dfrac{R_3}{R_4}$.
 - id: inserzione
   topic: corrente-stazionaria
   latex: "\\text{voltmetro a valle: } R_{mis} = \\frac{R\\,R_V}{R+R_V}\\qquad \\text{voltmetro a monte: } R_{mis} = R + R_A"
+  latexEn: "\\text{voltmeter downstream: } R_{mis} = \\frac{R\\,R_V}{R+R_V}\\qquad \\text{voltmeter upstream: } R_{mis} = R + R_A"
   label:
     it: 'Misura voltamperometrica: errori di inserzione'
     en: 'Voltmeter-ammeter measurement: insertion errors'
   note:
     it: $R_A$ resistenza dell'amperometro, $R_V$ del voltmetro.
     en: $R_A$ resistance of the ammeter, $R_V$ of the voltmeter.
+  derivation:
+    it: |-
+      Voltmetro a valle (collegato solo ai capi di $R$, l'amperometro misura anche la corrente del voltmetro): $I=\dfrac VR+\dfrac V{R_V}$, quindi $R_{mis}=\dfrac VI=\dfrac{RR_V}{R+R_V}<R$.
+
+      Voltmetro a monte (collegato ai capi di $R$ più amperometro): la corrente è esattamente quella in $R$, ma la tensione misurata include $R_AI$: $R_{mis}=R+R_A>R$.
+
+      Scelta: a valle per $R$ piccola rispetto a $R_V$; a monte per $R$ grande rispetto a $R_A$.
+    en: |-
+      Voltmeter downstream (connected across $R$ only; the ammeter also reads the voltmeter current): $I=\dfrac VR+\dfrac V{R_V}$, so $R_{mis}=\dfrac VI=\dfrac{RR_V}{R+R_V}<R$.
+
+      Voltmeter upstream (connected across $R$ plus the ammeter): the current is exactly that in $R$, but the measured voltage includes $R_AI$: $R_{mis}=R+R_A>R$.
+
+      Choice: downstream when $R$ is small compared with $R_V$; upstream when $R$ is large compared with $R_A$.
 - id: rc-carica
   topic: corrente-stazionaria
   latex: q(t) = C\mathcal E\left(1-e^{-t/\tau}\right),\qquad I(t) = \frac{\mathcal E}{R}\,e^{-t/\tau},\qquad \tau = RC
   label:
     it: Carica di un condensatore
     en: Charging a capacitor
+  derivation:
+    it: |-
+      Maglia: $\mathcal E=RI+\dfrac qC$ con $I=\dfrac{dq}{dt}$, quindi $\dfrac{dq}{dt}=\dfrac{C\mathcal E-q}{RC}$.
+
+      Equazione a variabili separabili con $q(0)=0$: $\dfrac{dq}{C\mathcal E-q}=\dfrac{dt}{RC}\Rightarrow-\ln\dfrac{C\mathcal E-q}{C\mathcal E}=\dfrac t{RC}$.
+
+      $q(t)=C\mathcal E\left(1-e^{-t/\tau}\right)$ con $\tau=RC$; derivando $I=\dfrac{\mathcal E}{R}e^{-t/\tau}$.
+    en: |-
+      Loop: $\mathcal E=RI+\dfrac qC$ with $I=\dfrac{dq}{dt}$, so $\dfrac{dq}{dt}=\dfrac{C\mathcal E-q}{RC}$.
+
+      Separable equation with $q(0)=0$: $\dfrac{dq}{C\mathcal E-q}=\dfrac{dt}{RC}\Rightarrow-\ln\dfrac{C\mathcal E-q}{C\mathcal E}=\dfrac t{RC}$.
+
+      $q(t)=C\mathcal E\left(1-e^{-t/\tau}\right)$ with $\tau=RC$; differentiating $I=\dfrac{\mathcal E}{R}e^{-t/\tau}$.
 - id: rc-scarica
   topic: corrente-stazionaria
   latex: q(t) = Q_0\,e^{-t/\tau},\qquad V_C(t) = V_0\,e^{-t/\tau}
   label:
     it: Scarica di un condensatore
     en: Discharging a capacitor
+  derivation:
+    it: |-
+      Senza generatore: $0=RI+\dfrac qC$ con $I=\dfrac{dq}{dt}$, cioè $\dfrac{dq}{dt}=-\dfrac q{RC}$.
+
+      Soluzione: $q(t)=Q_0e^{-t/\tau}$ con $\tau=RC$.
+
+      Dividendo per $C$: $V_C(t)=V_0e^{-t/\tau}$; la corrente (in verso opposto a quello di carica) è $I=-\dfrac{Q_0}{\tau}e^{-t/\tau}$.
+    en: |-
+      With no generator: $0=RI+\dfrac qC$ with $I=\dfrac{dq}{dt}$, i.e. $\dfrac{dq}{dt}=-\dfrac q{RC}$.
+
+      Solution: $q(t)=Q_0e^{-t/\tau}$ with $\tau=RC$.
+
+      Dividing by $C$: $V_C(t)=V_0e^{-t/\tau}$; the current (opposite to the charging direction) is $I=-\dfrac{Q_0}{\tau}e^{-t/\tau}$.
 - id: rc-energia
   topic: corrente-stazionaria
   latex: W_{gen} = C\mathcal E^2,\qquad U_C = \tfrac{1}{2}C\mathcal E^2,\qquad W_{Joule} = \tfrac{1}{2}C\mathcal E^2
   label:
     it: Bilancio energetico della carica
     en: Energy balance of charging
+  derivation:
+    it: |-
+      Energia fornita dal generatore: $W_{gen}=\int\mathcal E\,I\,dt=\mathcal E\,q_\infty=C\mathcal E^2$.
+
+      Energia immagazzinata nel condensatore a fine carica: $U_C=\tfrac12C\mathcal E^2$.
+
+      Energia dissipata: $W_J=\int_0^\infty RI^2dt=R\dfrac{\mathcal E^2}{R^2}\dfrac\tau2=\tfrac12C\mathcal E^2$. Bilancio: $W_{gen}=U_C+W_J$; metà dell'energia va in calore, qualunque sia $R$.
+    en: |-
+      Energy supplied by the generator: $W_{gen}=\int\mathcal E\,I\,dt=\mathcal E\,q_\infty=C\mathcal E^2$.
+
+      Energy stored in the capacitor at the end of charging: $U_C=\tfrac12C\mathcal E^2$.
+
+      Dissipated energy: $W_J=\int_0^\infty RI^2dt=R\dfrac{\mathcal E^2}{R^2}\dfrac\tau2=\tfrac12C\mathcal E^2$. Balance: $W_{gen}=U_C+W_J$; half of the energy becomes heat, whatever $R$ is.
 - id: diel-perdita
   topic: corrente-stazionaria
   latex: \tau = RC = \varepsilon\,\rho = \frac{\varepsilon_0\varepsilon_r}{\sigma}
@@ -437,6 +1457,144 @@
   note:
     it: Indipendente dalla geometria (dielettrico omogeneo che riempie il condensatore).
     en: Independent of the geometry (homogeneous dielectric filling the capacitor).
+  derivation:
+    it: |-
+      Un condensatore con dielettrico omogeneo ha capacità $C=\varepsilon S/d$; lo stesso dielettrico, se conduce con resistività $\rho$, ha resistenza (di perdita) $R=\rho\,d/S$.
+
+      Costante di tempo di scarica: $\tau=RC=\rho\dfrac dS\cdot\dfrac{\varepsilon S}{d}=\varepsilon\rho$.
+
+      Geometria e dimensioni si semplificano: $\tau=\varepsilon_0\varepsilon_r/\sigma$ è una proprietà del materiale.
+    en: |-
+      A capacitor with a homogeneous dielectric has capacitance $C=\varepsilon S/d$; the same dielectric, if it conducts with resistivity $\rho$, has a leakage resistance $R=\rho\,d/S$.
+
+      Discharge time constant: $\tau=RC=\rho\dfrac dS\cdot\dfrac{\varepsilon S}{d}=\varepsilon\rho$.
+
+      Geometry and dimensions cancel: $\tau=\varepsilon_0\varepsilon_r/\sigma$ is a property of the material.
+- id: drude
+  topic: corrente-stazionaria
+  latex: "\\vec v_d=\\mu\\vec E,\\quad \\mu=\\frac{e\\tau}{m},\\qquad \\sigma=\\frac{n e^2\\tau}{m}=n e\\mu"
+  label:
+    it: 'Modello di Drude: mobilità e conducibilità'
+    en: 'Drude model: mobility and conductivity'
+  symbols:
+    it: "$\\tau$ tempo medio tra urti, $m$ massa e $e$ carica del portatore, $n$ densità dei portatori, $\\mu$ mobilità."
+    en: "$\\tau$ mean time between collisions, $m$ mass and $e$ charge of the carrier, $n$ carrier density, $\\mu$ mobility."
+  usage:
+    it: "Spiega la legge di Ohm: $\\vec J=\\sigma\\vec E$; $\\rho$ cresce con la temperatura perché $\\tau$ diminuisce."
+    en: "It explains Ohm's law: $\\vec J=\\sigma\\vec E$; $\\rho$ grows with temperature because $\\tau$ decreases."
+  derivation:
+    it: |-
+      Un portatore di carica $-e$ è accelerato da $\vec E$ e perde la velocità negli urti: in media $m\dfrac{d\vec v}{dt}=-e\vec E-\dfrac{m\vec v}{\tau}$.
+
+      A regime $\dfrac{d\vec v}{dt}=0$: $\vec v_d=-\dfrac{e\tau}{m}\vec E$, di modulo $v_d=\mu E$ con $\mu=\dfrac{e\tau}m$.
+
+      $\vec J=n(-e)\vec v_d=\dfrac{ne^2\tau}{m}\vec E=\sigma\vec E$.
+    en: |-
+      A carrier of charge $-e$ is accelerated by $\vec E$ and loses its velocity in collisions: on average $m\dfrac{d\vec v}{dt}=-e\vec E-\dfrac{m\vec v}{\tau}$.
+
+      At steady state $\dfrac{d\vec v}{dt}=0$: $\vec v_d=-\dfrac{e\tau}{m}\vec E$, of magnitude $v_d=\mu E$ with $\mu=\dfrac{e\tau}m$.
+
+      $\vec J=n(-e)\vec v_d=\dfrac{ne^2\tau}{m}\vec E=\sigma\vec E$.
+- id: r-geometrie
+  topic: corrente-stazionaria
+  latex: "R_{\\text{sfere}}=\\frac{\\rho}{4\\pi}\\left(\\frac1{R_1}-\\frac1{R_2}\\right),\\qquad R_{\\text{cil}}=\\frac{\\rho}{2\\pi L}\\ln\\frac{R_2}{R_1}"
+  latexEn: "R_{\\text{spheres}}=\\frac{\\rho}{4\\pi}\\left(\\frac1{R_1}-\\frac1{R_2}\\right),\\qquad R_{\\text{cyl}}=\\frac{\\rho}{2\\pi L}\\ln\\frac{R_2}{R_1}"
+  label:
+    it: 'Resistenza tra elettrodi sferici o cilindrici coassiali'
+    en: 'Resistance between spherical or coaxial cylindrical electrodes'
+  symbols:
+    it: "$\\rho$ resistività del mezzo che riempie lo spazio tra gli elettrodi; $R_1<R_2$; $L$ lunghezza del cilindro."
+    en: "$\\rho$ resistivity of the medium between the electrodes; $R_1<R_2$; $L$ cylinder length."
+  usage:
+    it: "La corrente è radiale e la sezione cresce con $r$: non vale $R=\\rho l/S$, si integra."
+    en: "The current is radial and the cross-section grows with $r$: $R=\\rho l/S$ does not apply, one integrates."
+  derivation:
+    it: |-
+      La corrente attraversa gusci di spessore $dr$ e sezione $S(r)$: $dR=\rho\,\dfrac{dr}{S(r)}$ (resistenze in serie).
+
+      Sfere: $S=4\pi r^2$, $R=\dfrac\rho{4\pi}\int_{R_1}^{R_2}\dfrac{dr}{r^2}=\dfrac{\rho}{4\pi}\left(\dfrac1{R_1}-\dfrac1{R_2}\right)$.
+
+      Cilindri: $S=2\pi rL$, $R=\dfrac{\rho}{2\pi L}\int_{R_1}^{R_2}\dfrac{dr}r=\dfrac{\rho}{2\pi L}\ln\dfrac{R_2}{R_1}$.
+    en: |-
+      The current crosses shells of thickness $dr$ and cross-section $S(r)$: $dR=\rho\,\dfrac{dr}{S(r)}$ (series resistances).
+
+      Spheres: $S=4\pi r^2$, $R=\dfrac\rho{4\pi}\int_{R_1}^{R_2}\dfrac{dr}{r^2}=\dfrac{\rho}{4\pi}\left(\dfrac1{R_1}-\dfrac1{R_2}\right)$.
+
+      Cylinders: $S=2\pi rL$, $R=\dfrac{\rho}{2\pi L}\int_{R_1}^{R_2}\dfrac{dr}r=\dfrac{\rho}{2\pi L}\ln\dfrac{R_2}{R_1}$.
+- id: ohm-gen
+  topic: corrente-stazionaria
+  latex: "V_A-V_B=R\\,I-\\mathcal E\\qquad(I\\ \\text{da } A\\ \\text{a } B,\\ \\mathcal E\\ \\text{orientata da } A\\ \\text{a } B)"
+  latexEn: "V_A-V_B=R\\,I-\\mathcal E\\qquad(I\\ \\text{from } A\\ \\text{to } B,\\ \\mathcal E\\ \\text{oriented from } A\\ \\text{to } B)"
+  label:
+    it: 'Legge di Ohm generalizzata (ramo con generatore)'
+    en: "Generalised Ohm's law (branch with a generator)"
+  symbols:
+    it: "$R$ resistenza totale del ramo (compresa quella interna del generatore), $\\mathcal E$ somma algebrica delle f.e.m. nel ramo."
+    en: "$R$ total branch resistance (including the generator's internal one), $\\mathcal E$ algebraic sum of the emfs in the branch."
+  usage:
+    it: 'Si fissa un verso positivo per $I$; la f.e.m. è positiva se spinge corrente nello stesso verso.'
+    en: 'Fix a positive direction for $I$; the emf is positive if it drives current in the same direction.'
+  derivation:
+    it: |-
+      Percorrendo il ramo da $A$ a $B$ nel verso di $I$: sulla resistenza il potenziale cala di $RI$; attraversando un generatore dal polo negativo al positivo (f.e.m. concorde) cresce di $\mathcal E$.
+
+      $V_B-V_A=-RI+\mathcal E$.
+
+      Quindi $V_A-V_B=RI-\mathcal E$. Con $\mathcal E=0$ si ritrova $V=RI$; con $I=0$, $V_A-V_B=-\mathcal E$.
+    en: |-
+      Going through the branch from $A$ to $B$ in the direction of $I$: across the resistance the potential drops by $RI$; across a generator from the negative to the positive pole (emf in the same direction) it rises by $\mathcal E$.
+
+      $V_B-V_A=-RI+\mathcal E$.
+
+      So $V_A-V_B=RI-\mathcal E$. With $\mathcal E=0$ one recovers $V=RI$; with $I=0$, $V_A-V_B=-\mathcal E$.
+- id: norton
+  topic: corrente-stazionaria
+  latex: "I_N=\\frac{V_{Th}}{R_{Th}},\\qquad R_N=R_{Th}"
+  label:
+    it: 'Teorema di Norton'
+    en: "Norton's theorem"
+  symbols:
+    it: '$I_N$ corrente di cortocircuito tra $A$ e $B$; $R_N$ resistenza equivalente a generatori spenti.'
+    en: '$I_N$ short-circuit current between $A$ and $B$; $R_N$ equivalent resistance with generators off.'
+  usage:
+    it: 'Equivalente di Thevenin con generatore di corrente $I_N$ in parallelo a $R_N$.'
+    en: 'Equivalent of Thevenin with a current generator $I_N$ in parallel with $R_N$.'
+  derivation:
+    it: |-
+      Il bipolo di Thevenin ($V_{Th}$ in serie con $R_{Th}$) in cortocircuito eroga $I_{cc}=V_{Th}/R_{Th}$.
+
+      Un generatore di corrente $I_N$ in parallelo a $R_N$ ha tensione a vuoto $I_NR_N$ e corrente di cortocircuito $I_N$.
+
+      I due bipoli sono equivalenti se hanno gli stessi valori a vuoto e in cortocircuito: $R_N=R_{Th}$ e $I_N=V_{Th}/R_{Th}$.
+    en: |-
+      The Thevenin two-terminal ($V_{Th}$ in series with $R_{Th}$) shorted delivers $I_{sc}=V_{Th}/R_{Th}$.
+
+      A current generator $I_N$ in parallel with $R_N$ has open-circuit voltage $I_NR_N$ and short-circuit current $I_N$.
+
+      The two are equivalent if they have the same open-circuit and short-circuit values: $R_N=R_{Th}$ and $I_N=V_{Th}/R_{Th}$.
+- id: p-gen
+  topic: corrente-stazionaria
+  latex: "P_{gen}=\\mathcal E\\,I,\\qquad P_{\\text{utile}}=V_{AB}I=\\mathcal E I-rI^2,\\qquad \\eta=\\frac{R_L}{R_L+r}"
+  latexEn: "P_{gen}=\\mathcal E\\,I,\\qquad P_{\\text{useful}}=V_{AB}I=\\mathcal E I-rI^2,\\qquad \\eta=\\frac{R_L}{R_L+r}"
+  label:
+    it: 'Potenza e rendimento di un generatore reale'
+    en: 'Power and efficiency of a real generator'
+  symbols:
+    it: "$r$ resistenza interna, $R_L$ carico, $I=\\mathcal E/(R_L+r)$."
+    en: "$r$ internal resistance, $R_L$ load, $I=\\mathcal E/(R_L+r)$."
+  derivation:
+    it: |-
+      Potenza fornita dalla f.e.m.: $P_{gen}=\mathcal EI$; quella dissipata nella resistenza interna è $rI^2$.
+
+      La potenza disponibile al carico è $P_{\text{utile}}=V_{AB}I=(\mathcal E-rI)I=\mathcal EI-rI^2$.
+
+      Rendimento: $\eta=\dfrac{V_{AB}I}{\mathcal EI}=\dfrac{V_{AB}}{\mathcal E}=\dfrac{R_LI}{(R_L+r)I}=\dfrac{R_L}{R_L+r}$; per $R_L=r$ (massima potenza) $\eta=50\%$.
+    en: |-
+      Power supplied by the emf: $P_{gen}=\mathcal EI$; that dissipated in the internal resistance is $rI^2$.
+
+      The power available to the load is $P_{\text{useful}}=V_{AB}I=(\mathcal E-rI)I=\mathcal EI-rI^2$.
+
+      Efficiency: $\eta=\dfrac{V_{AB}I}{\mathcal EI}=\dfrac{V_{AB}}{\mathcal E}=\dfrac{R_LI}{(R_L+r)I}=\dfrac{R_L}{R_L+r}$; for $R_L=r$ (maximum power) $\eta=50\%$.
 - id: lorentz
   topic: magnetostatica-nel-vuoto
   latex: \vec F = q\left(\vec E + \vec v\times\vec B\right)
@@ -449,12 +1607,38 @@
   label:
     it: Moto circolare in B uniforme
     en: Circular motion in uniform B
+  derivation:
+    it: |-
+      Con $\vec v\perp\vec B$ la forza di Lorentz $|q|vB$ è sempre perpendicolare alla velocità: cambia la direzione, non il modulo, e funge da forza centripeta.
+
+      $m\dfrac{v^2}{r}=|q|vB\Rightarrow r=\dfrac{mv}{|q|B}$.
+
+      Velocità angolare $\omega=\dfrac vr=\dfrac{|q|B}{m}$, indipendente da $v$; periodo $T=\dfrac{2\pi}\omega=\dfrac{2\pi m}{|q|B}$.
+    en: |-
+      With $\vec v\perp\vec B$ the Lorentz force $|q|vB$ is always perpendicular to the velocity: it changes direction, not magnitude, and acts as the centripetal force.
+
+      $m\dfrac{v^2}{r}=|q|vB\Rightarrow r=\dfrac{mv}{|q|B}$.
+
+      Angular velocity $\omega=\dfrac vr=\dfrac{|q|B}{m}$, independent of $v$; period $T=\dfrac{2\pi}\omega=\dfrac{2\pi m}{|q|B}$.
 - id: selettore
   topic: magnetostatica-nel-vuoto
   latex: v = \frac{E}{B}
   label:
     it: Selettore di velocità
     en: Velocity selector
+  derivation:
+    it: |-
+      Con $\vec E$ e $\vec B$ perpendicolari tra loro e alla velocità, le due forze sono opposte: $qE$ e $qvB$.
+
+      Passano indisturbate (traiettoria rettilinea) le particelle con forza totale nulla: $qE=qvB$.
+
+      Quindi $v=E/B$, indipendente da massa e carica.
+    en: |-
+      With $\vec E$ and $\vec B$ perpendicular to each other and to the velocity, the two forces are opposite: $qE$ and $qvB$.
+
+      Particles pass undeflected (straight path) when the total force is zero: $qE=qvB$.
+
+      Hence $v=E/B$, independent of mass and charge.
 - id: laplace2
   topic: magnetostatica-nel-vuoto
   latex: d\vec F = I\,d\vec l\times\vec B
@@ -473,6 +1657,19 @@
   label:
     it: Momento meccanico ed energia potenziale
     en: Torque and potential energy
+  derivation:
+    it: |-
+      Spira rettangolare di lati $a$ e $b$ in $\vec B$ uniforme; $\alpha$ angolo tra $\hat n$ e $\vec B$. I due lati lunghi $b$ perpendicolari a $\vec B$ ricevono forze $F=IbB$ uguali e opposte.
+
+      Le forze formano una coppia con braccio $a\sin\alpha$: $M=IbB\cdot a\sin\alpha=I\,ab\,B\sin\alpha=mB\sin\alpha$, con $m=IS$.
+
+      In forma vettoriale $\vec M=\vec m\times\vec B$. L'energia potenziale (scelta nulla per $\alpha=\pi/2$) è $U=-mB\cos\alpha=-\vec m\cdot\vec B$, minima con $\vec m\parallel\vec B$.
+    en: |-
+      Rectangular loop with sides $a$ and $b$ in a uniform $\vec B$; $\alpha$ is the angle between $\hat n$ and $\vec B$. The two long sides $b$ perpendicular to $\vec B$ feel equal and opposite forces $F=IbB$.
+
+      The forces form a couple with arm $a\sin\alpha$: $M=IbB\cdot a\sin\alpha=I\,ab\,B\sin\alpha=mB\sin\alpha$, with $m=IS$.
+
+      In vector form $\vec M=\vec m\times\vec B$. The potential energy (taken as zero at $\alpha=\pi/2$) is $U=-mB\cos\alpha=-\vec m\cdot\vec B$, minimum with $\vec m\parallel\vec B$.
 - id: hall
   topic: magnetostatica-nel-vuoto
   latex: E_H = v_d B,\qquad V_H = \frac{I\,B}{n\,q\,t}
@@ -482,6 +1679,19 @@
   note:
     it: t spessore della lamina nella direzione di B.
     en: t thickness of the strip along B.
+  derivation:
+    it: |-
+      In una lamina percorsa da $I$ immersa in $\vec B$ perpendicolare, la forza magnetica $qv_dB$ sposta i portatori su un lato: si accumula carica fino a creare un campo trasversale $E_H$ che la bilancia.
+
+      Equilibrio: $qE_H=qv_dB\Rightarrow E_H=v_dB$.
+
+      Con larghezza $w$ e spessore $t$ (lungo $\vec B$): $I=nqv_d\,wt$ e $V_H=E_Hw=v_dBw=\dfrac{IB}{nqt}$. Il segno di $V_H$ dà il segno dei portatori.
+    en: |-
+      In a strip carrying $I$ in a perpendicular field $\vec B$, the magnetic force $qv_dB$ pushes the carriers to one side: charge accumulates until a transverse field $E_H$ balances it.
+
+      Equilibrium: $qE_H=qv_dB\Rightarrow E_H=v_dB$.
+
+      With width $w$ and thickness $t$ (along $\vec B$): $I=nqv_d\,wt$ and $V_H=E_Hw=v_dBw=\dfrac{IB}{nqt}$. The sign of $V_H$ gives the sign of the carriers.
 - id: biot-savart
   topic: magnetostatica-nel-vuoto
   latex: d\vec B = \frac{\mu_0}{4\pi}\,\frac{I\,d\vec l\times\hat u_r}{r^2}
@@ -503,6 +1713,19 @@
   label:
     it: Filo rettilineo infinito
     en: Infinite straight wire
+  derivation:
+    it: |-
+      Per simmetria le linee di $\vec B$ sono circonferenze coassiali al filo e $B$ dipende solo da $r$.
+
+      Teorema di Ampère su una circonferenza di raggio $r$: $\oint\vec B\cdot d\vec l=B\,2\pi r=\mu_0I$.
+
+      $B=\dfrac{\mu_0I}{2\pi r}$; il verso è dato dalla regola della mano destra.
+    en: |-
+      By symmetry the field lines of $\vec B$ are circles coaxial with the wire and $B$ depends only on $r$.
+
+      Ampère's theorem on a circle of radius $r$: $\oint\vec B\cdot d\vec l=B\,2\pi r=\mu_0I$.
+
+      $B=\dfrac{\mu_0I}{2\pi r}$; the direction follows the right-hand rule.
 - id: b-spira
   topic: magnetostatica-nel-vuoto
   latex: B(z) = \frac{\mu_0 I R^2}{2\,(R^2+z^2)^{3/2}}
@@ -512,6 +1735,19 @@
   note:
     it: "Per $z\\gg R$: campo di dipolo con $m = I\\pi R^2$."
     en: "For $z\\gg R$: dipole field with $m = I\\pi R^2$."
+  derivation:
+    it: |-
+      Per l'elemento $d\vec l$ della spira, perpendicolare al vettore $\vec r$ verso il punto sull'asse, $|d\vec l\times\hat u_r|=dl$, con $r^2=R^2+z^2$: $dB=\dfrac{\mu_0}{4\pi}\dfrac{I\,dl}{R^2+z^2}$.
+
+      Per simmetria le componenti perpendicolari all'asse si annullano a coppie; resta quella assiale $dB_z=dB\,\dfrac{R}{\sqrt{R^2+z^2}}$.
+
+      Integrando su $\oint dl=2\pi R$: $B=\dfrac{\mu_0I}{4\pi}\dfrac{2\pi R\cdot R}{(R^2+z^2)^{3/2}}=\dfrac{\mu_0IR^2}{2(R^2+z^2)^{3/2}}$. Al centro ($z=0$): $B=\mu_0I/(2R)$.
+    en: |-
+      For the loop element $d\vec l$, perpendicular to the vector $\vec r$ towards the point on the axis, $|d\vec l\times\hat u_r|=dl$, with $r^2=R^2+z^2$: $dB=\dfrac{\mu_0}{4\pi}\dfrac{I\,dl}{R^2+z^2}$.
+
+      By symmetry the components perpendicular to the axis cancel in pairs; the axial one remains, $dB_z=dB\,\dfrac{R}{\sqrt{R^2+z^2}}$.
+
+      Integrating over $\oint dl=2\pi R$: $B=\dfrac{\mu_0I}{4\pi}\dfrac{2\pi R\cdot R}{(R^2+z^2)^{3/2}}=\dfrac{\mu_0IR^2}{2(R^2+z^2)^{3/2}}$. At the centre ($z=0$): $B=\mu_0I/(2R)$.
 - id: b-sol-inf
   topic: magnetostatica-nel-vuoto
   latex: B = \mu_0\, n\, I
@@ -521,6 +1757,19 @@
   note:
     it: n numero di spire per unità di lunghezza; campo nullo all'esterno.
     en: n number of turns per unit length; zero field outside.
+  derivation:
+    it: |-
+      Per un solenoide molto lungo il campo è assiale e uniforme all'interno, trascurabile all'esterno.
+
+      Ampère su un rettangolo con un lato $l$ dentro, parallelo all'asse, e il lato opposto fuori: solo il lato interno contribuisce, $\oint\vec B\cdot d\vec l=Bl$.
+
+      La corrente concatenata è $nl\,I$ (spire per unità di lunghezza per lunghezza): $Bl=\mu_0nlI$, cioè $B=\mu_0nI$.
+    en: |-
+      For a very long solenoid the field is axial and uniform inside, negligible outside.
+
+      Ampère on a rectangle with one side $l$ inside, parallel to the axis, and the opposite side outside: only the inner side contributes, $\oint\vec B\cdot d\vec l=Bl$.
+
+      The linked current is $nl\,I$ (turns per unit length times length): $Bl=\mu_0nlI$, i.e. $B=\mu_0nI$.
 - id: b-sol-fin
   topic: magnetostatica-nel-vuoto
   latex: B(z) = \frac{\mu_0 n I}{2}\left[\frac{z+L/2}{\sqrt{(z+L/2)^2+R^2}} - \frac{z-L/2}{\sqrt{(z-L/2)^2+R^2}}\right]
@@ -530,12 +1779,38 @@
   note:
     it: z misurato dal centro del solenoide.
     en: z measured from the centre of the solenoid.
+  derivation:
+    it: |-
+      Si divide il solenoide in spire elementari: tra $z'$ e $z'+dz'$ ci sono $n\,dz'$ spire, ciascuna di corrente $I$.
+
+      Ogni gruppo produce sull'asse, a distanza $z-z'$, il campo della spira: $dB=\dfrac{\mu_0nI\,R^2\,dz'}{2\left(R^2+(z-z')^2\right)^{3/2}}$.
+
+      Integrando da $-L/2$ a $L/2$ (con $\int\dfrac{du}{(R^2+u^2)^{3/2}}=\dfrac{u}{R^2\sqrt{R^2+u^2}}$) si ottiene la formula. Per $L\to\infty$ le due frazioni tendono a $\pm1$ e $B\to\mu_0nI$.
+    en: |-
+      Divide the solenoid into elementary turns: between $z'$ and $z'+dz'$ there are $n\,dz'$ turns, each carrying $I$.
+
+      Each group produces on the axis, at distance $z-z'$, the loop field: $dB=\dfrac{\mu_0nI\,R^2\,dz'}{2\left(R^2+(z-z')^2\right)^{3/2}}$.
+
+      Integrating from $-L/2$ to $L/2$ (with $\int\dfrac{du}{(R^2+u^2)^{3/2}}=\dfrac{u}{R^2\sqrt{R^2+u^2}}$) gives the formula. For $L\to\infty$ the two fractions tend to $\pm1$ and $B\to\mu_0nI$.
 - id: fili-paralleli
   topic: magnetostatica-nel-vuoto
   latex: \frac{F}{l} = \frac{\mu_0 I_1 I_2}{2\pi d}
   label:
     it: Forza tra due fili paralleli
     en: Force between two parallel wires
+  derivation:
+    it: |-
+      Il filo 1 genera alla distanza $d$ il campo $B_1=\dfrac{\mu_0I_1}{2\pi d}$, perpendicolare al piano dei fili.
+
+      Sul tratto $l$ del filo 2 agisce la forza di Laplace $F=I_2\,l\,B_1$ (filo e campo perpendicolari).
+
+      $\dfrac Fl=\dfrac{\mu_0I_1I_2}{2\pi d}$: attrattiva se le correnti sono concordi, repulsiva se discordi. Con $I_1=I_2=1\ \mathrm A$ e $d=1\ \mathrm m$ si ha $2\times10^{-7}\ \mathrm N/\mathrm m$.
+    en: |-
+      Wire 1 produces at distance $d$ the field $B_1=\dfrac{\mu_0I_1}{2\pi d}$, perpendicular to the plane of the wires.
+
+      On a length $l$ of wire 2 the Laplace force is $F=I_2\,l\,B_1$ (wire and field perpendicular).
+
+      $\dfrac Fl=\dfrac{\mu_0I_1I_2}{2\pi d}$: attractive for parallel currents, repulsive for antiparallel ones. With $I_1=I_2=1\ \mathrm A$ and $d=1\ \mathrm m$ this gives $2\times10^{-7}\ \mathrm N/\mathrm m$.
 - id: maxwell2
   topic: magnetostatica-nel-vuoto
   latex: \oint_S \vec B\cdot\hat n\,dS = 0\qquad\Longleftrightarrow\qquad \nabla\cdot\vec B = 0
@@ -545,21 +1820,225 @@
 - id: ampere
   topic: magnetostatica-nel-vuoto
   latex: \oint_\gamma \vec B\cdot d\vec l = \mu_0 I_{\text{conc}}\qquad\Longleftrightarrow\qquad \nabla\times\vec B = \mu_0\vec J
+  latexEn: "\\oint_\\gamma \\vec B\\cdot d\\vec l = \\mu_0 I_{\\text{enc}}\\qquad\\Longleftrightarrow\\qquad \\nabla\\times\\vec B = \\mu_0\\vec J"
   label:
     it: Teorema della circuitazione di Ampère (IV eq., caso stazionario)
     en: Ampère's circuital theorem (fourth equation, steady case)
+  derivation:
+    it: |-
+      Dalla legge di Biot–Savart si ricava che il campo magnetico generato da correnti stazionarie soddisfa $\nabla\times\vec B=\mu_0\vec J$ (con $\nabla\cdot\vec J=0$).
+
+      Per Stokes, su una superficie $S$ appoggiata alla linea chiusa $\gamma$: $\oint_\gamma\vec B\cdot d\vec l=\int_S(\nabla\times\vec B)\cdot\hat n\,dS$.
+
+      Sostituendo: $\oint_\gamma\vec B\cdot d\vec l=\mu_0\int_S\vec J\cdot\hat n\,dS=\mu_0I_{\text{conc}}$. Il caso del filo infinito ne è la verifica.
+    en: |-
+      From the Biot–Savart law one finds that the magnetic field of steady currents satisfies $\nabla\times\vec B=\mu_0\vec J$ (with $\nabla\cdot\vec J=0$).
+
+      By Stokes, on a surface $S$ bounded by the closed line $\gamma$: $\oint_\gamma\vec B\cdot d\vec l=\int_S(\nabla\times\vec B)\cdot\hat n\,dS$.
+
+      Substituting: $\oint_\gamma\vec B\cdot d\vec l=\mu_0\int_S\vec J\cdot\hat n\,dS=\mu_0I_{\text{conc}}$. The infinite wire is the check.
 - id: pot-vett
   topic: magnetostatica-nel-vuoto
   latex: \vec B = \nabla\times\vec A,\qquad \nabla^2\vec A = -\mu_0\vec J\ \ (\nabla\cdot\vec A = 0)
   label:
     it: Potenziale vettore
     en: Vector potential
+  derivation:
+    it: |-
+      Poiché $\nabla\cdot\vec B=0$ e la divergenza di un rotore è nulla, esiste $\vec A$ con $\vec B=\nabla\times\vec A$ (definito a meno di un gradiente: gauge).
+
+      Si sostituisce in $\nabla\times\vec B=\mu_0\vec J$: $\nabla\times(\nabla\times\vec A)=\nabla(\nabla\cdot\vec A)-\nabla^2\vec A=\mu_0\vec J$.
+
+      Scegliendo la gauge $\nabla\cdot\vec A=0$: $\nabla^2\vec A=-\mu_0\vec J$, tre equazioni di Poisson (una per componente).
+    en: |-
+      Since $\nabla\cdot\vec B=0$ and the divergence of a curl vanishes, there exists $\vec A$ with $\vec B=\nabla\times\vec A$ (defined up to a gradient: gauge).
+
+      Substitute in $\nabla\times\vec B=\mu_0\vec J$: $\nabla\times(\nabla\times\vec A)=\nabla(\nabla\cdot\vec A)-\nabla^2\vec A=\mu_0\vec J$.
+
+      Choosing the gauge $\nabla\cdot\vec A=0$: $\nabla^2\vec A=-\mu_0\vec J$, three Poisson equations (one per component).
 - id: pot-vett-sol
   topic: magnetostatica-nel-vuoto
   latex: \vec A(\vec r) = \frac{\mu_0}{4\pi}\int_V \frac{\vec J(\vec r\,')}{|\vec r-\vec r\,'|}\,dV'
   label:
     it: Soluzione per il potenziale vettore
     en: Solution for the vector potential
+  derivation:
+    it: |-
+      Ogni componente di $\vec A$ obbedisce a un'equazione di Poisson $\nabla^2A_i=-\mu_0J_i$, formalmente identica a $\nabla^2V=-\rho/\varepsilon_0$.
+
+      La soluzione di Poisson è $V=\dfrac1{4\pi\varepsilon_0}\int\dfrac{\rho\,dV'}{|\vec r-\vec r\,'|}$: basta sostituire $\rho/\varepsilon_0\to\mu_0J_i$.
+
+      Si ottiene $\vec A(\vec r)=\dfrac{\mu_0}{4\pi}\int_V\dfrac{\vec J(\vec r\,')}{|\vec r-\vec r\,'|}dV'$.
+    en: |-
+      Each component of $\vec A$ obeys a Poisson equation $\nabla^2A_i=-\mu_0J_i$, formally identical to $\nabla^2V=-\rho/\varepsilon_0$.
+
+      The Poisson solution is $V=\dfrac1{4\pi\varepsilon_0}\int\dfrac{\rho\,dV'}{|\vec r-\vec r\,'|}$: just replace $\rho/\varepsilon_0\to\mu_0J_i$.
+
+      One gets $\vec A(\vec r)=\dfrac{\mu_0}{4\pi}\int_V\dfrac{\vec J(\vec r\,')}{|\vec r-\vec r\,'|}dV'$.
+- id: spettrometro
+  topic: magnetostatica-nel-vuoto
+  latex: "\\frac{m}{q}=\\frac{B^2r^2}{2\\,\\Delta V}"
+  label:
+    it: 'Spettrometro di massa'
+    en: 'Mass spectrometer'
+  symbols:
+    it: "$\\Delta V$ tensione di accelerazione, $B$ campo (perpendicolare alla velocità), $r$ raggio della traiettoria."
+    en: "$\\Delta V$ accelerating voltage, $B$ field (perpendicular to the velocity), $r$ trajectory radius."
+  usage:
+    it: "Separa gli isotopi: stessa carica e $\\Delta V$, raggi diversi per masse diverse ($r\\propto\\sqrt m$)."
+    en: "It separates isotopes: same charge and $\\Delta V$, different radii for different masses ($r\\propto\\sqrt m$)."
+  derivation:
+    it: |-
+      Accelerazione da fermo: $q\,\Delta V=\tfrac12mv^2$, quindi $v=\sqrt{2q\Delta V/m}$.
+
+      Nel campo $B$ la traiettoria è circolare: $r=\dfrac{mv}{qB}$.
+
+      Eliminando $v$: $r^2=\dfrac{m^2v^2}{q^2B^2}=\dfrac{2m\,\Delta V}{qB^2}$, cioè $\dfrac mq=\dfrac{B^2r^2}{2\Delta V}$.
+    en: |-
+      Acceleration from rest: $q\,\Delta V=\tfrac12mv^2$, so $v=\sqrt{2q\Delta V/m}$.
+
+      In the field $B$ the path is circular: $r=\dfrac{mv}{qB}$.
+
+      Eliminating $v$: $r^2=\dfrac{m^2v^2}{q^2B^2}=\dfrac{2m\,\Delta V}{qB^2}$, i.e. $\dfrac mq=\dfrac{B^2r^2}{2\Delta V}$.
+- id: elica
+  topic: magnetostatica-nel-vuoto
+  latex: "r=\\frac{m v_\\perp}{|q|B},\\qquad p=v_\\parallel T=\\frac{2\\pi m\\,v_\\parallel}{|q|B}"
+  label:
+    it: 'Moto elicoidale in B uniforme'
+    en: 'Helical motion in uniform B'
+  symbols:
+    it: "$v_\\perp$, $v_\\parallel$ componenti della velocità perpendicolare e parallela a $\\vec B$; $p$ passo dell'elica."
+    en: "$v_\\perp$, $v_\\parallel$ velocity components perpendicular and parallel to $\\vec B$; $p$ pitch of the helix."
+  derivation:
+    it: |-
+      La componente parallela a $\vec B$ non subisce forza: $v_\parallel$ costante.
+
+      La componente perpendicolare ruota con $r=\dfrac{mv_\perp}{|q|B}$ e periodo $T=\dfrac{2\pi m}{|q|B}$.
+
+      In un periodo la carica avanza lungo $\vec B$ di $p=v_\parallel T$.
+    en: |-
+      The component parallel to $\vec B$ feels no force: $v_\parallel$ is constant.
+
+      The perpendicular component rotates with $r=\dfrac{mv_\perp}{|q|B}$ and period $T=\dfrac{2\pi m}{|q|B}$.
+
+      In one period the charge advances along $\vec B$ by $p=v_\parallel T$.
+- id: b-segmento
+  topic: magnetostatica-nel-vuoto
+  latex: "B=\\frac{\\mu_0 I}{4\\pi d}\\,\\left(\\sin\\alpha_2-\\sin\\alpha_1\\right)"
+  label:
+    it: 'Segmento rettilineo di filo'
+    en: 'Straight wire segment'
+  symbols:
+    it: "$d$ distanza del punto dal filo; $\\alpha_{1,2}$ angoli (con segno) tra la perpendicolare al filo da $P$ e le congiungenti con gli estremi."
+    en: "$d$ distance of the point from the wire; $\\alpha_{1,2}$ signed angles between the perpendicular from $P$ to the wire and the lines to the end points."
+  usage:
+    it: "Per $\\alpha_1=-90^\\circ$, $\\alpha_2=90^\\circ$ si ottiene il filo infinito $\\mu_0I/(2\\pi d)$."
+    en: "For $\\alpha_1=-90^\\circ$, $\\alpha_2=90^\\circ$ one gets the infinite wire $\\mu_0I/(2\\pi d)$."
+  derivation:
+    it: |-
+      Elemento $dl$ a distanza $r$ dal punto, con $r=d/\cos\alpha$ e $l=d\tan\alpha$, quindi $dl=\dfrac{d\,d\alpha}{\cos^2\alpha}$.
+
+      Biot–Savart: $dB=\dfrac{\mu_0I}{4\pi}\dfrac{dl\,\cos\alpha}{r^2}=\dfrac{\mu_0I}{4\pi d}\cos\alpha\,d\alpha$ (l'angolo tra $d\vec l$ e $\hat u_r$ ha seno $\cos\alpha$).
+
+      Integrando da $\alpha_1$ a $\alpha_2$: $B=\dfrac{\mu_0I}{4\pi d}(\sin\alpha_2-\sin\alpha_1)$.
+    en: |-
+      Element $dl$ at distance $r$ from the point, with $r=d/\cos\alpha$ and $l=d\tan\alpha$, so $dl=\dfrac{d\,d\alpha}{\cos^2\alpha}$.
+
+      Biot–Savart: $dB=\dfrac{\mu_0I}{4\pi}\dfrac{dl\,\cos\alpha}{r^2}=\dfrac{\mu_0I}{4\pi d}\cos\alpha\,d\alpha$ (the angle between $d\vec l$ and $\hat u_r$ has sine $\cos\alpha$).
+
+      Integrating from $\alpha_1$ to $\alpha_2$: $B=\dfrac{\mu_0I}{4\pi d}(\sin\alpha_2-\sin\alpha_1)$.
+- id: b-arco
+  topic: magnetostatica-nel-vuoto
+  latex: "B_{\\text{centro}}=\\frac{\\mu_0 I}{4\\pi R}\\,\\varphi"
+  latexEn: "B_{\\text{centre}}=\\frac{\\mu_0 I}{4\\pi R}\\,\\varphi"
+  label:
+    it: 'Arco di circonferenza: campo nel centro'
+    en: 'Circular arc: field at the centre'
+  symbols:
+    it: "$R$ raggio, $\\varphi$ ampiezza dell'arco in radianti."
+    en: "$R$ radius, $\\varphi$ arc angle in radians."
+  usage:
+    it: "Per $\\varphi=2\\pi$ si ritrova $\\mu_0I/(2R)$ (spira). I tratti rettilinei radiali non contribuiscono."
+    en: "For $\\varphi=2\\pi$ one recovers $\\mu_0I/(2R)$ (loop). Radial straight segments do not contribute."
+  derivation:
+    it: |-
+      Ogni elemento $dl=R\,d\theta$ è perpendicolare a $\hat u_r$ e dista $R$ dal centro: $dB=\dfrac{\mu_0}{4\pi}\dfrac{I\,R\,d\theta}{R^2}$, con tutti i contributi nello stesso verso.
+
+      $B=\dfrac{\mu_0I}{4\pi R}\int_0^\varphi d\theta=\dfrac{\mu_0I\varphi}{4\pi R}$.
+    en: |-
+      Each element $dl=R\,d\theta$ is perpendicular to $\hat u_r$ and at distance $R$ from the centre: $dB=\dfrac{\mu_0}{4\pi}\dfrac{I\,R\,d\theta}{R^2}$, with all contributions in the same direction.
+
+      $B=\dfrac{\mu_0I}{4\pi R}\int_0^\varphi d\theta=\dfrac{\mu_0I\varphi}{4\pi R}$.
+- id: b-toroide
+  topic: magnetostatica-nel-vuoto
+  latex: "B(r)=\\frac{\\mu_0 N I}{2\\pi r}\\quad(\\text{dentro}),\\qquad B=0\\quad(\\text{fuori})"
+  latexEn: "B(r)=\\frac{\\mu_0 N I}{2\\pi r}\\quad(\\text{inside}),\\qquad B=0\\quad(\\text{outside})"
+  label:
+    it: 'Solenoide toroidale'
+    en: 'Toroidal solenoid'
+  symbols:
+    it: "$N$ spire totali, $r$ distanza dall'asse del toro."
+    en: '$N$ total turns, $r$ distance from the torus axis.'
+  usage:
+    it: "Se la sezione è piccola, $B\\simeq\\mu_0nI$ con $n=N/(2\\pi r_m)$."
+    en: "If the cross-section is small, $B\\simeq\\mu_0nI$ with $n=N/(2\\pi r_m)$."
+  derivation:
+    it: |-
+      Per simmetria le linee di $\vec B$ sono circonferenze coassiali al toro.
+
+      Ampère su una circonferenza di raggio $r$ dentro il toro: $B\,2\pi r=\mu_0NI$ (la corrente concatenata è $NI$).
+
+      Fuori (circonferenze che concatenano zero o due volte le spire con versi opposti) $B=0$.
+    en: |-
+      By symmetry the field lines of $\vec B$ are circles coaxial with the torus.
+
+      Ampère on a circle of radius $r$ inside the torus: $B\,2\pi r=\mu_0NI$ (the linked current is $NI$).
+
+      Outside (circles linking zero, or twice with opposite directions) $B=0$.
+- id: b-cilindro
+  topic: magnetostatica-nel-vuoto
+  latex: "B(r)=\\begin{cases}\\dfrac{\\mu_0 I\\,r}{2\\pi R^2} & r<R\\\\[2mm] \\dfrac{\\mu_0 I}{2\\pi r} & r\\ge R\\end{cases}"
+  label:
+    it: 'Filo cilindrico con corrente uniforme'
+    en: 'Cylindrical wire with uniform current'
+  symbols:
+    it: '$I$ corrente totale, $R$ raggio del filo.'
+    en: '$I$ total current, $R$ wire radius.'
+  derivation:
+    it: |-
+      Densità di corrente uniforme $J=\dfrac{I}{\pi R^2}$; Ampère su una circonferenza di raggio $r$: $B\,2\pi r=\mu_0I_{\text{conc}}$.
+
+      Dentro ($r<R$): $I_{\text{conc}}=J\pi r^2=I\dfrac{r^2}{R^2}$, quindi $B=\dfrac{\mu_0Ir}{2\pi R^2}$.
+
+      Fuori ($r\ge R$): $I_{\text{conc}}=I$ e $B=\dfrac{\mu_0I}{2\pi r}$.
+    en: |-
+      Uniform current density $J=\dfrac{I}{\pi R^2}$; Ampère on a circle of radius $r$: $B\,2\pi r=\mu_0I_{\text{enc}}$.
+
+      Inside ($r<R$): $I_{\text{enc}}=J\pi r^2=I\dfrac{r^2}{R^2}$, so $B=\dfrac{\mu_0Ir}{2\pi R^2}$.
+
+      Outside ($r\ge R$): $I_{\text{enc}}=I$ and $B=\dfrac{\mu_0I}{2\pi r}$.
+- id: b-lastra
+  topic: magnetostatica-nel-vuoto
+  latex: "B=\\frac{\\mu_0 K}{2}"
+  label:
+    it: 'Lastra piana infinita con corrente superficiale'
+    en: 'Infinite plane sheet with surface current'
+  symbols:
+    it: "$K$ corrente per unità di larghezza (A/m); campo parallelo al piano e perpendicolare a $\\vec K$, uniforme e di verso opposto sui due lati."
+    en: "$K$ current per unit width (A/m); field parallel to the plane and perpendicular to $\\vec K$, uniform and opposite on the two sides."
+  derivation:
+    it: |-
+      Ampère su un rettangolo perpendicolare alla corrente, con due lati $l$ paralleli al piano e simmetrici rispetto ad esso: i lati perpendicolari non contribuiscono.
+
+      $\oint\vec B\cdot d\vec l=2Bl=\mu_0Kl$ (corrente concatenata $Kl$).
+
+      $B=\mu_0K/2$, indipendente dalla distanza (analogo magnetico di $\sigma/2\varepsilon_0$).
+    en: |-
+      Ampère on a rectangle perpendicular to the current, with two sides $l$ parallel to the plane and symmetric with respect to it: the perpendicular sides do not contribute.
+
+      $\oint\vec B\cdot d\vec l=2Bl=\mu_0Kl$ (linked current $Kl$).
+
+      $B=\mu_0K/2$, independent of the distance (magnetic analogue of $\sigma/2\varepsilon_0$).
 - id: m-vett
   topic: magnetismo-nella-materia
   latex: \vec M = n\,\langle\vec m\rangle
@@ -572,12 +2051,39 @@
   label:
     it: Correnti amperiane (di magnetizzazione)
     en: Amperian (magnetisation) currents
+  derivation:
+    it: |-
+      Una magnetizzazione $\vec M$ equivale a correnti amperiane: la corrente concatenata a una linea chiusa $\gamma$ è $I_m=\oint_\gamma\vec M\cdot d\vec l$ (i momenti $\vec m$ «tagliati» dalla linea).
+
+      Con Stokes $\oint_\gamma\vec M\cdot d\vec l=\int_S(\nabla\times\vec M)\cdot\hat n\,dS$; confrontando con $I_m=\int_S\vec J_m\cdot\hat n\,dS$ si ha $\vec J_m=\nabla\times\vec M$.
+
+      Sulla superficie del materiale la discontinuità di $\vec M$ dà una corrente superficiale $\vec j_{s,m}=\vec M\times\hat n$.
+    en: |-
+      A magnetisation $\vec M$ is equivalent to Amperian currents: the current linked with a closed line $\gamma$ is $I_m=\oint_\gamma\vec M\cdot d\vec l$ (the moments $\vec m$ «cut» by the line).
+
+      With Stokes $\oint_\gamma\vec M\cdot d\vec l=\int_S(\nabla\times\vec M)\cdot\hat n\,dS$; comparing with $I_m=\int_S\vec J_m\cdot\hat n\,dS$ one gets $\vec J_m=\nabla\times\vec M$.
+
+      On the surface of the material the discontinuity of $\vec M$ gives a surface current $\vec j_{s,m}=\vec M\times\hat n$.
 - id: h-vett
   topic: magnetismo-nella-materia
   latex: \vec H = \frac{\vec B}{\mu_0} - \vec M,\qquad \nabla\times\vec H = \vec J_{\text{lib}},\qquad \oint\vec H\cdot d\vec l = I_{\text{lib}}
+  latexEn: "\\vec H = \\frac{\\vec B}{\\mu_0} - \\vec M,\\qquad \\nabla\\times\\vec H = \\vec J_{\\text{free}},\\qquad \\oint\\vec H\\cdot d\\vec l = I_{\\text{free}}"
   label:
     it: Campo H
     en: The H field
+  derivation:
+    it: |-
+      Nella materia $\nabla\times\vec B=\mu_0(\vec J_{\text{lib}}+\vec J_m)$ con $\vec J_m=\nabla\times\vec M$.
+
+      Quindi $\nabla\times\left(\dfrac{\vec B}{\mu_0}-\vec M\right)=\vec J_{\text{lib}}$.
+
+      Si definisce $\vec H=\dfrac{\vec B}{\mu_0}-\vec M$: il suo rotore dipende solo dalle correnti libere. In forma integrale (Stokes) $\oint\vec H\cdot d\vec l=I_{\text{lib}}$.
+    en: |-
+      In matter $\nabla\times\vec B=\mu_0(\vec J_{\text{free}}+\vec J_m)$ with $\vec J_m=\nabla\times\vec M$.
+
+      So $\nabla\times\left(\dfrac{\vec B}{\mu_0}-\vec M\right)=\vec J_{\text{free}}$.
+
+      Define $\vec H=\dfrac{\vec B}{\mu_0}-\vec M$: its curl depends only on free currents. In integral form (Stokes) $\oint\vec H\cdot d\vec l=I_{\text{free}}$.
 - id: mezzi-lin
   topic: magnetismo-nella-materia
   latex: \vec M = \chi_m\vec H,\qquad \vec B = \mu_0\mu_r\vec H,\qquad \mu_r = 1+\chi_m
@@ -587,6 +2093,19 @@
   note:
     it: "Diamagneti: $\\chi_m<0$, $|\\chi_m|\\ll1$; paramagneti: $\\chi_m>0$, $\\chi_m\\ll1$ (legge di Curie $\\chi_m\\propto 1/T$); ferromagneti: $\\mu_r\\gg1$, non lineari, con isteresi."
     en: "Diamagnets: $\\chi_m<0$, $|\\chi_m|\\ll1$; paramagnets: $\\chi_m>0$, $\\chi_m\\ll1$ (Curie's law $\\chi_m\\propto 1/T$); ferromagnets: $\\mu_r\\gg1$, non-linear, with hysteresis."
+  derivation:
+    it: |-
+      In un mezzo lineare $\vec M=\chi_m\vec H$.
+
+      Da $\vec B=\mu_0(\vec H+\vec M)=\mu_0(1+\chi_m)\vec H$ si definisce $\mu_r=1+\chi_m$, quindi $\vec B=\mu_0\mu_r\vec H$.
+
+      I materiali si distinguono per $\chi_m$: diamagnetici $\chi_m<0$ (piccolo), paramagnetici $\chi_m>0$ (piccolo, $\propto1/T$), ferromagnetici $\mu_r\gg1$ e non lineari.
+    en: |-
+      In a linear medium $\vec M=\chi_m\vec H$.
+
+      From $\vec B=\mu_0(\vec H+\vec M)=\mu_0(1+\chi_m)\vec H$ define $\mu_r=1+\chi_m$, so $\vec B=\mu_0\mu_r\vec H$.
+
+      Materials differ by $\chi_m$: diamagnetic $\chi_m<0$ (small), paramagnetic $\chi_m>0$ (small, $\propto1/T$), ferromagnetic $\mu_r\gg1$ and non-linear.
 - id: raccordo-magn
   topic: magnetismo-nella-materia
   latex: B_{1n} = B_{2n},\qquad H_{1t} = H_{2t},\qquad \frac{\tan\theta_1}{\tan\theta_2} = \frac{\mu_1}{\mu_2}
@@ -596,12 +2115,38 @@
   note:
     it: In assenza di correnti libere superficiali; angoli misurati dalla normale.
     en: Without free surface currents; angles measured from the normal.
+  derivation:
+    it: |-
+      Da $\nabla\cdot\vec B=0$, un cilindretto a cavallo dell'interfaccia dà $B_{1n}=B_{2n}$.
+
+      Da $\nabla\times\vec H=\vec J_{\text{lib}}$, senza correnti libere superficiali, la circuitazione su un rettangolo sottile dà $H_{1t}=H_{2t}$.
+
+      Con $\vec B=\mu\vec H$ e angoli dalla normale: $B_1\cos\theta_1=B_2\cos\theta_2$ e $B_1\sin\theta_1/\mu_1=B_2\sin\theta_2/\mu_2$. Dividendo: $\dfrac{\tan\theta_1}{\mu_1}=\dfrac{\tan\theta_2}{\mu_2}$.
+    en: |-
+      From $\nabla\cdot\vec B=0$, a small cylinder straddling the interface gives $B_{1n}=B_{2n}$.
+
+      From $\nabla\times\vec H=\vec J_{\text{free}}$, with no free surface currents, the circulation around a thin rectangle gives $H_{1t}=H_{2t}$.
+
+      With $\vec B=\mu\vec H$ and angles from the normal: $B_1\cos\theta_1=B_2\cos\theta_2$ and $B_1\sin\theta_1/\mu_1=B_2\sin\theta_2/\mu_2$. Dividing: $\dfrac{\tan\theta_1}{\mu_1}=\dfrac{\tan\theta_2}{\mu_2}$.
 - id: hopkinson
   topic: magnetismo-nella-materia
   latex: N I = \mathcal R\,\Phi,\qquad \mathcal R = \sum_i \frac{l_i}{\mu_0\mu_{r,i} S_i}
   label:
     it: Legge di Hopkinson (circuiti magnetici)
     en: Hopkinson's law (magnetic circuits)
+  derivation:
+    it: |-
+      Si applica $\oint\vec H\cdot d\vec l=I_{\text{lib}}$ lungo la linea media del circuito: $\sum_iH_il_i=NI$.
+
+      Il flusso $\Phi$ si conserva lungo il circuito ($\nabla\cdot\vec B=0$): $B_i=\Phi/S_i$ e $H_i=\dfrac{B_i}{\mu_0\mu_{r,i}}=\dfrac{\Phi}{\mu_0\mu_{r,i}S_i}$.
+
+      Quindi $NI=\Phi\sum_i\dfrac{l_i}{\mu_0\mu_{r,i}S_i}=\mathcal R\Phi$: analogia con la legge di Ohm ($NI\leftrightarrow\mathcal E$, $\Phi\leftrightarrow I$, $\mathcal R\leftrightarrow R$).
+    en: |-
+      Apply $\oint\vec H\cdot d\vec l=I_{\text{free}}$ along the mean line of the circuit: $\sum_iH_il_i=NI$.
+
+      The flux $\Phi$ is conserved along the circuit ($\nabla\cdot\vec B=0$): $B_i=\Phi/S_i$ and $H_i=\dfrac{B_i}{\mu_0\mu_{r,i}}=\dfrac{\Phi}{\mu_0\mu_{r,i}S_i}$.
+
+      Hence $NI=\Phi\sum_i\dfrac{l_i}{\mu_0\mu_{r,i}S_i}=\mathcal R\Phi$: analogy with Ohm's law ($NI\leftrightarrow\mathcal E$, $\Phi\leftrightarrow I$, $\mathcal R\leftrightarrow R$).
 - id: elettromagnete
   topic: magnetismo-nella-materia
   latex: B \simeq \frac{\mu_0 N I}{l/\mu_r + h}
@@ -611,6 +2156,115 @@
   note:
     it: l lunghezza del ferro; si trascura la dispersione del flusso nel traferro.
     en: l length of the iron; flux leakage in the gap neglected.
+  derivation:
+    it: |-
+      Circuito con ferro (lunghezza $l$, permeabilità $\mu_r$) e un traferro d'aria di larghezza $h$, stessa sezione $S$ (dispersione trascurata).
+
+      Hopkinson: $NI=\Phi\left(\dfrac{l}{\mu_0\mu_rS}+\dfrac{h}{\mu_0S}\right)$.
+
+      Con $B=\Phi/S$: $B=\dfrac{\mu_0NI}{l/\mu_r+h}$. Anche con $\mu_r\sim10^3$ un traferro di pochi mm domina il denominatore.
+    en: |-
+      Circuit with iron (length $l$, permeability $\mu_r$) and an air gap of width $h$, same cross-section $S$ (leakage neglected).
+
+      Hopkinson: $NI=\Phi\left(\dfrac{l}{\mu_0\mu_rS}+\dfrac{h}{\mu_0S}\right)$.
+
+      With $B=\Phi/S$: $B=\dfrac{\mu_0NI}{l/\mu_r+h}$. Even with $\mu_r\sim10^3$ a gap of a few mm dominates the denominator.
+- id: giromagnetico
+  topic: magnetismo-nella-materia
+  latex: "\\vec m=-\\frac{e}{2m_e}\\vec L,\\qquad \\mu_B=\\frac{e\\hbar}{2m_e}\\simeq9{,}27\\times10^{-24}\\ \\mathrm{A\\,m^2}"
+  label:
+    it: 'Momento magnetico orbitale e magnetone di Bohr'
+    en: 'Orbital magnetic moment and Bohr magneton'
+  symbols:
+    it: "$\\vec L$ momento angolare dell'elettrone, $m_e$ massa, $e$ carica elementare, $\\hbar$ costante di Planck ridotta."
+    en: "$\\vec L$ electron angular momentum, $m_e$ mass, $e$ elementary charge, $\\hbar$ reduced Planck constant."
+  derivation:
+    it: |-
+      Elettrone su un'orbita circolare di raggio $r$ con velocità $v$: corrente $I=\dfrac{e\,v}{2\pi r}$ e area $\pi r^2$.
+
+      Momento magnetico $m=IS=\dfrac{evr}{2}$; il momento angolare è $L=m_evr$.
+
+      $m=\dfrac{e}{2m_e}L$ (verso opposto a $\vec L$ per la carica negativa). Con $L=\hbar$ si ha $\mu_B$.
+    en: |-
+      Electron on a circular orbit of radius $r$ with speed $v$: current $I=\dfrac{e\,v}{2\pi r}$ and area $\pi r^2$.
+
+      Magnetic moment $m=IS=\dfrac{evr}{2}$; the angular momentum is $L=m_evr$.
+
+      $m=\dfrac{e}{2m_e}L$ (opposite to $\vec L$ for the negative charge). With $L=\hbar$ one gets $\mu_B$.
+- id: curie
+  topic: magnetismo-nella-materia
+  latex: "\\chi_m=\\frac{\\mu_0\\,n\\,m^2}{3kT}=\\frac{C}{T}"
+  label:
+    it: 'Legge di Curie (paramagnetismo)'
+    en: "Curie's law (paramagnetism)"
+  symbols:
+    it: '$n$ momenti per unità di volume, $m$ momento magnetico di ciascuno, $C$ costante di Curie.'
+    en: '$n$ moments per unit volume, $m$ magnetic moment of each, $C$ Curie constant.'
+  usage:
+    it: "Vale per $mB\\ll kT$; lontano dalla saturazione."
+    en: "Valid for $mB\\ll kT$; far from saturation."
+  derivation:
+    it: |-
+      Un momento permanente $\vec m$ in $\vec B$ ha energia $U=-mB\cos\theta$; all'equilibrio termico si ha peso $e^{-U/kT}$.
+
+      Per $mB\ll kT$ il valor medio di $m\cos\theta$ è $\dfrac{m^2B}{3kT}$ (come per i dipoli elettrici).
+
+      $M=n\langle m\cos\theta\rangle=\dfrac{nm^2B}{3kT}$ e, con $B\simeq\mu_0H$, $\chi_m=\dfrac{M}{H}=\dfrac{\mu_0nm^2}{3kT}\propto\dfrac1T$.
+    en: |-
+      A permanent moment $\vec m$ in $\vec B$ has energy $U=-mB\cos\theta$; at thermal equilibrium the weight is $e^{-U/kT}$.
+
+      For $mB\ll kT$ the average of $m\cos\theta$ is $\dfrac{m^2B}{3kT}$ (as for electric dipoles).
+
+      $M=n\langle m\cos\theta\rangle=\dfrac{nm^2B}{3kT}$ and, with $B\simeq\mu_0H$, $\chi_m=\dfrac{M}{H}=\dfrac{\mu_0nm^2}{3kT}\propto\dfrac1T$.
+- id: sol-materia
+  topic: magnetismo-nella-materia
+  latex: "B=\\mu_0\\mu_r\\,n\\,I\\quad(\\text{solenoide}),\\qquad B=\\frac{\\mu_0\\mu_rNI}{2\\pi r}\\quad(\\text{toroide})"
+  latexEn: "B=\\mu_0\\mu_r\\,n\\,I\\quad(\\text{solenoid}),\\qquad B=\\frac{\\mu_0\\mu_rNI}{2\\pi r}\\quad(\\text{toroid})"
+  label:
+    it: 'Solenoide e toroide con materiale lineare'
+    en: 'Solenoid and toroid with a linear material'
+  symbols:
+    it: "$n$ spire per unità di lunghezza, $N$ spire totali, $\\mu_r$ permeabilità relativa del nucleo."
+    en: "$n$ turns per unit length, $N$ total turns, $\\mu_r$ relative permeability of the core."
+  usage:
+    it: "Il materiale amplifica il campo di $\\mu_r$ (a $I$ fissata); $H=nI$ non cambia."
+    en: "The material amplifies the field by $\\mu_r$ (at fixed $I$); $H=nI$ does not change."
+  derivation:
+    it: |-
+      Il teorema di Ampère per $\vec H$ coinvolge solo le correnti libere: $\oint\vec H\cdot d\vec l=NI$.
+
+      Solenoide: $H=nI$; toroide: $H=\dfrac{NI}{2\pi r}$.
+
+      Con $\vec B=\mu_0\mu_r\vec H$ si ottengono le due espressioni.
+    en: |-
+      Ampère's theorem for $\vec H$ involves only free currents: $\oint\vec H\cdot d\vec l=NI$.
+
+      Solenoid: $H=nI$; toroid: $H=\dfrac{NI}{2\pi r}$.
+
+      With $\vec B=\mu_0\mu_r\vec H$ the two expressions follow.
+- id: isteresi
+  topic: magnetismo-nella-materia
+  latex: "w=\\oint H\\,dB\\quad\\text{(energia dissipata per unità di volume e per ciclo)}"
+  latexEn: "w=\\oint H\\,dB\\quad\\text{(energy dissipated per unit volume per cycle)}"
+  label:
+    it: 'Perdite per isteresi'
+    en: 'Hysteresis losses'
+  usage:
+    it: "Pari all'area del ciclo $B$–$H$; un ferromagnete «dolce» ha ciclo stretto (trasformatori), uno «duro» largo (magneti permanenti)."
+    en: 'Equal to the area of the $B$–$H$ loop; a «soft» ferromagnet has a narrow loop (transformers), a «hard» one a wide loop (permanent magnets).'
+  derivation:
+    it: |-
+      Per portare $B$ da $B$ a $B+dB$ in un volume unitario di materiale il generatore compie il lavoro $dw=H\,dB$ (come $\vec E\cdot d\vec D$ nei dielettrici).
+
+      Nel ciclo di isteresi l'energia magnetica torna al valore iniziale, ma il lavoro totale $\oint H\,dB$ non è nullo.
+
+      La differenza è l'energia dissipata in calore a ogni ciclo (pari all'area racchiusa dal ciclo).
+    en: |-
+      To raise $B$ from $B$ to $B+dB$ in a unit volume of material the generator does work $dw=H\,dB$ (like $\vec E\cdot d\vec D$ in dielectrics).
+
+      Over a hysteresis cycle the magnetic energy returns to its initial value, but the total work $\oint H\,dB$ is not zero.
+
+      The difference is the energy dissipated as heat each cycle (equal to the area enclosed by the loop).
 - id: faraday
   topic: campi-variabili
   latex: \mathcal E_i = -\frac{d\Phi(\vec B)}{dt}
@@ -623,30 +2277,96 @@
   label:
     it: III equazione di Maxwell (caso non stazionario)
     en: Maxwell's third equation (non-steady case)
+  derivation:
+    it: |-
+      La legge di Faraday per un circuito fermo è $\oint_\gamma\vec E\cdot d\vec l=-\dfrac{d}{dt}\int_S\vec B\cdot\hat n\,dS$; la derivata entra nell'integrale perché $S$ non cambia.
+
+      Con Stokes il primo membro è $\int_S(\nabla\times\vec E)\cdot\hat n\,dS$.
+
+      Quindi $\int_S\left(\nabla\times\vec E+\dfrac{\partial\vec B}{\partial t}\right)\cdot\hat n\,dS=0$ per ogni $S$: $\nabla\times\vec E=-\dfrac{\partial\vec B}{\partial t}$. Il campo elettrico indotto non è conservativo.
+    en: |-
+      Faraday's law for a fixed circuit is $\oint_\gamma\vec E\cdot d\vec l=-\dfrac{d}{dt}\int_S\vec B\cdot\hat n\,dS$; the derivative enters the integral because $S$ does not change.
+
+      With Stokes the left side is $\int_S(\nabla\times\vec E)\cdot\hat n\,dS$.
+
+      So $\int_S\left(\nabla\times\vec E+\dfrac{\partial\vec B}{\partial t}\right)\cdot\hat n\,dS=0$ for every $S$: $\nabla\times\vec E=-\dfrac{\partial\vec B}{\partial t}$. The induced electric field is non-conservative.
 - id: fem-moto
   topic: campi-variabili
   latex: "\\mathcal E = \\oint (\\vec v\\times\\vec B)\\cdot d\\vec l,\\qquad \\text{sbarretta: } \\mathcal E = vBl"
+  latexEn: "\\mathcal E = \\oint (\\vec v\\times\\vec B)\\cdot d\\vec l,\\qquad \\text{bar: } \\mathcal E = vBl"
   label:
     it: F.e.m. di movimento (flusso tagliato)
     en: Motional emf (cut flux)
+  derivation:
+    it: |-
+      Un elemento di conduttore che si muove con velocità $\vec v$ in $\vec B$ vede sulle cariche la forza $q\vec v\times\vec B$, equivalente a un campo motore $\vec v\times\vec B$.
+
+      La f.e.m. è la circuitazione di questo campo: $\mathcal E=\oint(\vec v\times\vec B)\cdot d\vec l$.
+
+      Sbarretta di lunghezza $l$ con $\vec v\perp\vec B$ e $\vec l\perp$ entrambi: $\mathcal E=vBl$. Coincide con $-d\Phi/dt$: il flusso «tagliato» nell'unità di tempo è $B\,l\,v$.
+    en: |-
+      A conductor element moving with velocity $\vec v$ in $\vec B$ has on its charges the force $q\vec v\times\vec B$, equivalent to a motional field $\vec v\times\vec B$.
+
+      The emf is the circulation of this field: $\mathcal E=\oint(\vec v\times\vec B)\cdot d\vec l$.
+
+      Bar of length $l$ with $\vec v\perp\vec B$ and $\vec l\perp$ both: $\mathcal E=vBl$. It coincides with $-d\Phi/dt$: the flux «cut» per unit time is $B\,l\,v$.
 - id: sbarretta-rot
   topic: campi-variabili
   latex: \Delta V = \frac{1}{2}B\,\omega\,L^2
   label:
     it: Sbarretta che ruota in B uniforme (perpendicolare)
     en: Bar rotating in a uniform (perpendicular) B
+  derivation:
+    it: |-
+      Una sbarretta di lunghezza $L$ ruota con velocità angolare $\omega$ attorno a un estremo, in $\vec B$ uniforme perpendicolare al piano di rotazione.
+
+      Un tratto $dr$ a distanza $r$ dal perno ha velocità $v=\omega r$ perpendicolare a $\vec B$: $d\mathcal E=\omega rB\,dr$.
+
+      $\Delta V=\int_0^L\omega Br\,dr=\tfrac12B\omega L^2$.
+    en: |-
+      A bar of length $L$ rotates with angular velocity $\omega$ about one end, in a uniform $\vec B$ perpendicular to the plane of rotation.
+
+      A segment $dr$ at distance $r$ from the pivot has speed $v=\omega r$ perpendicular to $\vec B$: $d\mathcal E=\omega rB\,dr$.
+
+      $\Delta V=\int_0^L\omega Br\,dr=\tfrac12B\omega L^2$.
 - id: felici
   topic: campi-variabili
   latex: Q = \frac{\Phi_i - \Phi_f}{R}
   label:
     it: Legge di Felici
     en: Felici's law
+  derivation:
+    it: |-
+      La corrente indotta in un circuito di resistenza $R$ è $I=\dfrac{\mathcal E}R=-\dfrac1R\dfrac{d\Phi}{dt}$.
+
+      La carica che passa tra $t_i$ e $t_f$ è $q=\int I\,dt=-\dfrac1R\int_{\Phi_i}^{\Phi_f}d\Phi$.
+
+      $q=\dfrac{\Phi_i-\Phi_f}{R}$: dipende solo dal flusso iniziale e finale, non da quanto rapidamente varia.
+    en: |-
+      The induced current in a circuit of resistance $R$ is $I=\dfrac{\mathcal E}R=-\dfrac1R\dfrac{d\Phi}{dt}$.
+
+      The charge flowing between $t_i$ and $t_f$ is $q=\int I\,dt=-\dfrac1R\int_{\Phi_i}^{\Phi_f}d\Phi$.
+
+      $q=\dfrac{\Phi_i-\Phi_f}{R}$: it depends only on the initial and final flux, not on how fast it changes.
 - id: alternatore
   topic: campi-variabili
   latex: \mathcal E(t) = N B S\omega\,\sin\omega t
   label:
     it: Alternatore (N spire, area S)
     en: Alternator (N turns, area S)
+  derivation:
+    it: |-
+      Bobina di $N$ spire e area $S$ che ruota con velocità angolare $\omega$ in $\vec B$ uniforme; l'angolo tra $\hat n$ e $\vec B$ è $\omega t$.
+
+      Flusso concatenato: $\Phi=NBS\cos\omega t$.
+
+      $\mathcal E=-\dfrac{d\Phi}{dt}=NBS\omega\sin\omega t$: tensione alternata di ampiezza $NBS\omega$.
+    en: |-
+      A coil of $N$ turns and area $S$ rotating with angular velocity $\omega$ in a uniform $\vec B$; the angle between $\hat n$ and $\vec B$ is $\omega t$.
+
+      Linked flux: $\Phi=NBS\cos\omega t$.
+
+      $\mathcal E=-\dfrac{d\Phi}{dt}=NBS\omega\sin\omega t$: an alternating voltage of amplitude $NBS\omega$.
 - id: autoind
   topic: campi-variabili
   latex: \Phi = L\,I,\qquad \mathcal E_L = -L\frac{dI}{dt}
@@ -659,6 +2379,19 @@
   label:
     it: Induttanza di un solenoide
     en: Inductance of a solenoid
+  derivation:
+    it: |-
+      Solenoide di lunghezza $l$ con $N$ spire, $n=N/l$, sezione $S$, percorso da $I$: all'interno $B=\mu_0nI$.
+
+      Flusso concatenato: $\Phi=N\,BS=nl\cdot\mu_0nI\cdot S=\mu_0n^2Sl\,I$.
+
+      $L=\Phi/I=\mu_0n^2Sl=\dfrac{\mu_0N^2S}{l}$.
+    en: |-
+      Solenoid of length $l$ with $N$ turns, $n=N/l$, cross-section $S$, carrying $I$: inside $B=\mu_0nI$.
+
+      Linked flux: $\Phi=N\,BS=nl\cdot\mu_0nI\cdot S=\mu_0n^2Sl\,I$.
+
+      $L=\Phi/I=\mu_0n^2Sl=\dfrac{\mu_0N^2S}{l}$.
 - id: l-bifilare
   topic: campi-variabili
   latex: \frac{L}{l} \simeq \frac{\mu_0}{\pi}\ln\frac{d}{a}\qquad (d\gg a)
@@ -668,6 +2401,19 @@
   note:
     it: a raggio dei fili, d distanza tra gli assi; trascurato il flusso interno ai conduttori.
     en: a radius of the wires, d distance between the axes; flux inside the conductors neglected.
+  derivation:
+    it: |-
+      Due fili paralleli di raggio $a$, a distanza $d$ tra gli assi, percorsi da $I$ opposte. A distanza $x$ dal primo i due campi hanno lo stesso verso: $B(x)=\dfrac{\mu_0I}{2\pi}\left(\dfrac1x+\dfrac1{d-x}\right)$.
+
+      Flusso per unità di lunghezza tra i fili: $\dfrac\Phi l=\int_a^{d-a}B\,dx=\dfrac{\mu_0I}{2\pi}\cdot2\ln\dfrac{d-a}{a}$.
+
+      Per $d\gg a$: $\dfrac Ll=\dfrac{\mu_0}{\pi}\ln\dfrac da$.
+    en: |-
+      Two parallel wires of radius $a$, axes a distance $d$ apart, carrying opposite currents $I$. At distance $x$ from the first the two fields point the same way: $B(x)=\dfrac{\mu_0I}{2\pi}\left(\dfrac1x+\dfrac1{d-x}\right)$.
+
+      Flux per unit length between the wires: $\dfrac\Phi l=\int_a^{d-a}B\,dx=\dfrac{\mu_0I}{2\pi}\cdot2\ln\dfrac{d-a}{a}$.
+
+      For $d\gg a$: $\dfrac Ll=\dfrac{\mu_0}{\pi}\ln\dfrac da$.
 - id: l-coass
   topic: campi-variabili
   latex: \frac{L}{l} = \frac{\mu_0}{2\pi}\ln\frac{b}{a}\ \left(+\frac{\mu_0}{8\pi}\right)
@@ -677,6 +2423,19 @@
   note:
     it: Il termine tra parentesi si aggiunge se il conduttore interno è pieno con corrente uniforme.
     en: The term in brackets is added if the inner conductor is solid with uniform current.
+  derivation:
+    it: |-
+      Tra i conduttori ($a<r<b$) Ampère dà $B=\dfrac{\mu_0I}{2\pi r}$; fuori dal cavo il campo è nullo.
+
+      Flusso per unità di lunghezza nello spazio tra i conduttori: $\dfrac\Phi l=\int_a^b\dfrac{\mu_0I}{2\pi r}dr=\dfrac{\mu_0I}{2\pi}\ln\dfrac ba$.
+
+      Quindi $\dfrac Ll=\dfrac{\mu_0}{2\pi}\ln\dfrac ba$. Se il conduttore interno è pieno con corrente uniforme, il campo interno aggiunge $\dfrac{\mu_0}{8\pi}$ (contributo di $\tfrac12LI^2$ con $B=\mu_0Ir/2\pi a^2$).
+    en: |-
+      Between the conductors ($a<r<b$) Ampère gives $B=\dfrac{\mu_0I}{2\pi r}$; outside the cable the field is zero.
+
+      Flux per unit length in the space between the conductors: $\dfrac\Phi l=\int_a^b\dfrac{\mu_0I}{2\pi r}dr=\dfrac{\mu_0I}{2\pi}\ln\dfrac ba$.
+
+      So $\dfrac Ll=\dfrac{\mu_0}{2\pi}\ln\dfrac ba$. If the inner conductor is solid with uniform current, the internal field adds $\dfrac{\mu_0}{8\pi}$ (contribution to $\tfrac12LI^2$ with $B=\mu_0Ir/2\pi a^2$).
 - id: mutua
   topic: campi-variabili
   latex: \Phi_{21} = M\,I_1,\qquad M_{12} = M_{21} = M
@@ -692,54 +2451,174 @@
   note:
     it: S sezione del solenoide interno, stessa lunghezza l.
     en: S cross-section of the inner solenoid, same length l.
+  derivation:
+    it: |-
+      Solenoide interno (sezione $S$, $n_1$ spire/m) e solenoide esterno ($n_2$ spire/m), entrambi lunghi $l$; $I_1$ nel primo.
+
+      Il campo del primo è $B_1=\mu_0n_1I_1$ e attraversa $N_2=n_2l$ spire del secondo, ciascuna con flusso $B_1S$.
+
+      $\Phi_{21}=N_2B_1S=\mu_0n_1n_2Sl\,I_1$, quindi $M=\Phi_{21}/I_1=\mu_0n_1n_2Sl$ (e $M_{12}=M_{21}$).
+    en: |-
+      Inner solenoid (cross-section $S$, $n_1$ turns/m) and outer solenoid ($n_2$ turns/m), both of length $l$; $I_1$ in the first.
+
+      The field of the first is $B_1=\mu_0n_1I_1$ and it links $N_2=n_2l$ turns of the second, each with flux $B_1S$.
+
+      $\Phi_{21}=N_2B_1S=\mu_0n_1n_2Sl\,I_1$, so $M=\Phi_{21}/I_1=\mu_0n_1n_2Sl$ (and $M_{12}=M_{21}$).
 - id: rl-chiusura
   topic: campi-variabili
   latex: I(t) = \frac{\mathcal E}{R}\left(1-e^{-t/\tau}\right),\qquad \tau = \frac{L}{R}
   label:
     it: "Circuito RL: chiusura dell'interruttore"
     en: 'RL circuit: closing the switch'
+  derivation:
+    it: |-
+      Alla chiusura: $\mathcal E=RI+L\dfrac{dI}{dt}$, con $I(0)=0$ (l'induttore si oppone alle variazioni di corrente).
+
+      Equazione a variabili separabili: $\dfrac{dI}{\mathcal E/R-I}=\dfrac R L\,dt$.
+
+      $I(t)=\dfrac{\mathcal E}{R}\left(1-e^{-t/\tau}\right)$ con $\tau=L/R$; a regime l'induttore è un cortocircuito.
+    en: |-
+      On closing: $\mathcal E=RI+L\dfrac{dI}{dt}$, with $I(0)=0$ (the inductor opposes current changes).
+
+      Separable equation: $\dfrac{dI}{\mathcal E/R-I}=\dfrac R L\,dt$.
+
+      $I(t)=\dfrac{\mathcal E}{R}\left(1-e^{-t/\tau}\right)$ with $\tau=L/R$; at steady state the inductor is a short circuit.
 - id: rl-apertura
   topic: campi-variabili
   latex: I(t) = I_0\,e^{-t/\tau}
   label:
     it: 'Circuito RL: apertura (extracorrente)'
     en: 'RL circuit: opening (extra-current)'
+  derivation:
+    it: |-
+      Dopo aver tolto il generatore (percorso chiuso su $R$): $0=RI+L\dfrac{dI}{dt}$ con $I(0)=I_0$.
+
+      $\dfrac{dI}{I}=-\dfrac RL\,dt$, quindi $I(t)=I_0e^{-t/\tau}$ con $\tau=L/R$.
+
+      Se si interrompe bruscamente il circuito ($R$ molto grande) $\tau\to0$ e la f.e.m. autoindotta $-L\,dI/dt$ diventa grande (scintilla).
+    en: |-
+      After removing the generator (closed path through $R$): $0=RI+L\dfrac{dI}{dt}$ with $I(0)=I_0$.
+
+      $\dfrac{dI}{I}=-\dfrac RL\,dt$, so $I(t)=I_0e^{-t/\tau}$ with $\tau=L/R$.
+
+      If the circuit is broken abruptly ($R$ very large) $\tau\to0$ and the self-induced emf $-L\,dI/dt$ becomes large (spark).
 - id: u-l
   topic: campi-variabili
   latex: U = \frac{1}{2}L I^2
   label:
     it: Energia magnetica di un induttore
     en: Magnetic energy of an inductor
+  derivation:
+    it: |-
+      Mentre la corrente cresce, la f.e.m. autoindotta è $-L\,dI/dt$; il generatore deve compiere il lavoro $dW=-\mathcal E_L\,I\,dt=L\,I\,dI$.
+
+      Da $0$ a $I$: $U=\int_0^ILI'\,dI'=\tfrac12LI^2$.
+
+      Con $\Phi=LI$: $U=\tfrac12\Phi I=\dfrac{\Phi^2}{2L}$.
+    en: |-
+      While the current grows, the self-induced emf is $-L\,dI/dt$; the generator must do work $dW=-\mathcal E_L\,I\,dt=L\,I\,dI$.
+
+      From $0$ to $I$: $U=\int_0^ILI'\,dI'=\tfrac12LI^2$.
+
+      With $\Phi=LI$: $U=\tfrac12\Phi I=\dfrac{\Phi^2}{2L}$.
 - id: u-mutua
   topic: campi-variabili
   latex: U = \frac{1}{2}L_1 I_1^2 + \frac{1}{2}L_2 I_2^2 + M I_1 I_2
   label:
     it: Energia di due circuiti accoppiati
     en: Energy of two coupled circuits
+  derivation:
+    it: |-
+      Si porta prima il circuito 1 a $I_1$ con il circuito 2 aperto: lavoro $\tfrac12L_1I_1^2$.
+
+      Poi si porta il circuito 2 a $I_2$ tenendo $I_1$ costante: il lavoro per il circuito 2 è $\tfrac12L_2I_2^2$, più quello contro la f.e.m. mutua indotta in 1: $I_1\,\Phi_{12}=M\,I_1I_2$.
+
+      $U=\tfrac12L_1I_1^2+\tfrac12L_2I_2^2+MI_1I_2$ (il segno di $M$ dipende dai versi delle correnti).
+    en: |-
+      First bring circuit 1 to $I_1$ with circuit 2 open: work $\tfrac12L_1I_1^2$.
+
+      Then bring circuit 2 to $I_2$ keeping $I_1$ constant: the work for circuit 2 is $\tfrac12L_2I_2^2$, plus the work against the mutual emf induced in 1: $I_1\,\Phi_{12}=M\,I_1I_2$.
+
+      $U=\tfrac12L_1I_1^2+\tfrac12L_2I_2^2+MI_1I_2$ (the sign of $M$ depends on the current directions).
 - id: u-b
   topic: campi-variabili
   latex: u = \frac{B^2}{2\mu_0}\ \ \text{(vuoto)},\qquad u = \frac{1}{2}\vec H\cdot\vec B
+  latexEn: "u = \\frac{B^2}{2\\mu_0}\\ \\ \\text{(vacuum)},\\qquad u = \\frac{1}{2}\\vec H\\cdot\\vec B"
   label:
     it: Densità di energia magnetica
     en: Magnetic energy density
+  derivation:
+    it: |-
+      Solenoide ideale: $U=\tfrac12LI^2$ con $L=\mu_0n^2Sl$ e $B=\mu_0nI$, cioè $I=B/(\mu_0n)$.
+
+      $U=\tfrac12\mu_0n^2Sl\,\dfrac{B^2}{\mu_0^2n^2}=\dfrac{B^2}{2\mu_0}\,(Sl)$.
+
+      $Sl$ è il volume del campo: $u=\dfrac{B^2}{2\mu_0}$; nella materia $u=\tfrac12\vec H\cdot\vec B$.
+    en: |-
+      Ideal solenoid: $U=\tfrac12LI^2$ with $L=\mu_0n^2Sl$ and $B=\mu_0nI$, i.e. $I=B/(\mu_0n)$.
+
+      $U=\tfrac12\mu_0n^2Sl\,\dfrac{B^2}{\mu_0^2n^2}=\dfrac{B^2}{2\mu_0}\,(Sl)$.
+
+      $Sl$ is the volume of the field: $u=\dfrac{B^2}{2\mu_0}$; in matter $u=\tfrac12\vec H\cdot\vec B$.
 - id: forza-magn
   topic: campi-variabili
   latex: F_x = +\left(\frac{\partial U}{\partial x}\right)_{I} = -\left(\frac{\partial U}{\partial x}\right)_{\Phi}
   label:
     it: Forze magnetiche (lavori virtuali)
     en: Magnetic forces (virtual work)
+  derivation:
+    it: |-
+      Spostamento virtuale $dx$. A flusso costante ($\Phi=LI$ fisso, nessuna f.e.m. indotta, il generatore non lavora): $F_x\,dx=-dU$, quindi $F_x=-(\partial U/\partial x)_\Phi$.
+
+      A corrente costante la f.e.m. indotta fa lavorare il generatore: $dW_g=I\,d\Phi=2\,dU$ (con $U=\tfrac12LI^2$, $d\Phi=I\,dL$).
+
+      Bilancio $F_x\,dx+dU=dW_g$, cioè $F_x\,dx=dU$: $F_x=+(\partial U/\partial x)_I$.
+    en: |-
+      Virtual displacement $dx$. At constant flux ($\Phi=LI$ fixed, no induced emf, the generator does no work): $F_x\,dx=-dU$, so $F_x=-(\partial U/\partial x)_\Phi$.
+
+      At constant current the induced emf makes the generator work: $dW_g=I\,d\Phi=2\,dU$ (with $U=\tfrac12LI^2$, $d\Phi=I\,dL$).
+
+      Balance $F_x\,dx+dU=dW_g$, i.e. $F_x\,dx=dU$: $F_x=+(\partial U/\partial x)_I$.
 - id: spostamento
   topic: campi-variabili
   latex: \vec J_s = \varepsilon_0\frac{\partial\vec E}{\partial t}\ \ \left(\frac{\partial\vec D}{\partial t}\ \text{nei mezzi}\right)
+  latexEn: "\\vec J_s = \\varepsilon_0\\frac{\\partial\\vec E}{\\partial t}\\ \\ \\left(\\frac{\\partial\\vec D}{\\partial t}\\ \\text{in media}\\right)"
   label:
     it: Densità di corrente di spostamento
     en: Displacement current density
+  derivation:
+    it: |-
+      Dalla correzione di Maxwell il termine aggiunto a $\vec J$ è $\varepsilon_0\,\partial\vec E/\partial t$: ha le dimensioni di una densità di corrente ($\mathrm{A/m^2}$).
+
+      Nei mezzi lo spostamento si calcola con $\vec D=\varepsilon_0\vec E+\vec P$: $\vec J_s=\partial\vec D/\partial t$.
+
+      Nel condensatore in carica la corrente di spostamento tra le armature, $I_s=\varepsilon_0S\,dE/dt=dQ/dt$, eguaglia la corrente nei fili: la corrente totale è continua.
+    en: |-
+      From Maxwell's correction the term added to $\vec J$ is $\varepsilon_0\,\partial\vec E/\partial t$: it has the dimensions of a current density ($\mathrm{A/m^2}$).
+
+      In media the displacement is computed with $\vec D=\varepsilon_0\vec E+\vec P$: $\vec J_s=\partial\vec D/\partial t$.
+
+      In a charging capacitor the displacement current between the plates, $I_s=\varepsilon_0S\,dE/dt=dQ/dt$, equals the current in the wires: the total current is continuous.
 - id: maxwell4
   topic: campi-variabili
   latex: \oint_\gamma \vec B\cdot d\vec l = \mu_0 I_{\text{conc}} + \mu_0\varepsilon_0\frac{d}{dt}\int_S\vec E\cdot\hat n\,dS\qquad\Longleftrightarrow\qquad \nabla\times\vec B = \mu_0\vec J + \mu_0\varepsilon_0\frac{\partial\vec E}{\partial t}
+  latexEn: "\\oint_\\gamma \\vec B\\cdot d\\vec l = \\mu_0 I_{\\text{enc}} + \\mu_0\\varepsilon_0\\frac{d}{dt}\\int_S\\vec E\\cdot\\hat n\\,dS\\qquad\\Longleftrightarrow\\qquad \\nabla\\times\\vec B = \\mu_0\\vec J + \\mu_0\\varepsilon_0\\frac{\\partial\\vec E}{\\partial t}"
   label:
     it: IV equazione di Maxwell (caso non stazionario)
     en: Maxwell's fourth equation (non-steady case)
+  derivation:
+    it: |-
+      Il teorema di Ampère $\nabla\times\vec B=\mu_0\vec J$ è incompatibile con la non stazionarietà: la divergenza del primo membro è nulla ($\nabla\cdot(\nabla\times\vec B)=0$), quella del secondo è $\mu_0\nabla\cdot\vec J=-\mu_0\partial\rho/\partial t$.
+
+      Con la I equazione $\rho=\varepsilon_0\nabla\cdot\vec E$, quindi $\nabla\cdot\vec J=-\nabla\cdot\left(\varepsilon_0\dfrac{\partial\vec E}{\partial t}\right)$, cioè $\nabla\cdot\left(\vec J+\varepsilon_0\dfrac{\partial\vec E}{\partial t}\right)=0$.
+
+      Si aggiunge la corrente di spostamento: $\nabla\times\vec B=\mu_0\vec J+\mu_0\varepsilon_0\dfrac{\partial\vec E}{\partial t}$; in forma integrale con Stokes si ottiene l'altra espressione.
+    en: |-
+      Ampère's theorem $\nabla\times\vec B=\mu_0\vec J$ is incompatible with non-steady situations: the divergence of the left side is zero ($\nabla\cdot(\nabla\times\vec B)=0$), that of the right is $\mu_0\nabla\cdot\vec J=-\mu_0\partial\rho/\partial t$.
+
+      With the first equation $\rho=\varepsilon_0\nabla\cdot\vec E$, so $\nabla\cdot\vec J=-\nabla\cdot\left(\varepsilon_0\dfrac{\partial\vec E}{\partial t}\right)$, i.e. $\nabla\cdot\left(\vec J+\varepsilon_0\dfrac{\partial\vec E}{\partial t}\right)=0$.
+
+      Add the displacement current: $\nabla\times\vec B=\mu_0\vec J+\mu_0\varepsilon_0\dfrac{\partial\vec E}{\partial t}$; the integral form follows with Stokes.
 - id: maxwell-int
   topic: campi-variabili
   latex: \begin{aligned} &\text{I:} && \oint_S \vec E\cdot\hat n\,dS = \frac{Q}{\varepsilon_0} \\ &\text{II:} && \oint_S \vec B\cdot\hat n\,dS = 0 \\ &\text{III:} && \oint_\gamma \vec E\cdot d\vec l = -\frac{d}{dt}\int_S\vec B\cdot\hat n\,dS \\ &\text{IV:} && \oint_\gamma \vec B\cdot d\vec l = \mu_0 I + \mu_0\varepsilon_0\frac{d}{dt}\int_S\vec E\cdot\hat n\,dS \end{aligned}
@@ -755,21 +2634,168 @@
 - id: maxwell-mat
   topic: campi-variabili
   latex: \begin{aligned} &\nabla\cdot\vec D = \rho_{\text{lib}} && \nabla\cdot\vec B = 0 \\ &\nabla\times\vec E = -\frac{\partial\vec B}{\partial t} && \nabla\times\vec H = \vec J_{\text{lib}} + \frac{\partial\vec D}{\partial t} \end{aligned}
+  latexEn: "\\begin{aligned} &\\nabla\\cdot\\vec D = \\rho_{\\text{free}} && \\nabla\\cdot\\vec B = 0 \\\\ &\\nabla\\times\\vec E = -\\frac{\\partial\\vec B}{\\partial t} && \\nabla\\times\\vec H = \\vec J_{\\text{free}} + \\frac{\\partial\\vec D}{\\partial t} \\end{aligned}"
   label:
     it: Forma locale nella materia
     en: Local form in matter
+- id: e-indotto
+  topic: campi-variabili
+  latex: "E_\\varphi(r)=-\\frac{r}{2}\\frac{dB}{dt}\\ \\ (r<R),\\qquad E_\\varphi(r)=-\\frac{R^2}{2r}\\frac{dB}{dt}\\ \\ (r>R)"
+  label:
+    it: 'Campo elettrico indotto da un B uniforme variabile (solenoide)'
+    en: 'Electric field induced by a uniform time-varying B (solenoid)'
+  symbols:
+    it: "$R$ raggio della regione con campo $B(t)$ uniforme e parallelo all'asse, $r$ distanza dall'asse."
+    en: '$R$ radius of the region with uniform $B(t)$ parallel to the axis, $r$ distance from the axis.'
+  usage:
+    it: "Le linee di $\\vec E$ sono circonferenze coassiali: campo non conservativo, esiste anche fuori dal solenoide dove $B=0$."
+    en: "The lines of $\\vec E$ are coaxial circles: a non-conservative field, existing also outside the solenoid where $B=0$."
+  derivation:
+    it: |-
+      Per simmetria $\vec E$ è tangente alle circonferenze coassiali e $E_\varphi$ dipende solo da $r$.
+
+      Faraday su una circonferenza di raggio $r<R$: $E_\varphi\,2\pi r=-\dfrac{d}{dt}(B\pi r^2)=-\pi r^2\dfrac{dB}{dt}$, quindi $E_\varphi=-\dfrac r2\dfrac{dB}{dt}$.
+
+      Per $r>R$ il flusso concatenato è $B\pi R^2$: $E_\varphi\,2\pi r=-\pi R^2\dfrac{dB}{dt}$, quindi $E_\varphi=-\dfrac{R^2}{2r}\dfrac{dB}{dt}$.
+    en: |-
+      By symmetry $\vec E$ is tangent to the coaxial circles and $E_\varphi$ depends only on $r$.
+
+      Faraday on a circle of radius $r<R$: $E_\varphi\,2\pi r=-\dfrac{d}{dt}(B\pi r^2)=-\pi r^2\dfrac{dB}{dt}$, so $E_\varphi=-\dfrac r2\dfrac{dB}{dt}$.
+
+      For $r>R$ the linked flux is $B\pi R^2$: $E_\varphi\,2\pi r=-\pi R^2\dfrac{dB}{dt}$, so $E_\varphi=-\dfrac{R^2}{2r}\dfrac{dB}{dt}$.
+- id: l-toroide
+  topic: campi-variabili
+  latex: "L=\\frac{\\mu_0\\,N^2\\,S}{2\\pi\\,r_m}\\qquad(\\text{sezione piccola})"
+  latexEn: "L=\\frac{\\mu_0\\,N^2\\,S}{2\\pi\\,r_m}\\qquad(\\text{small cross-section})"
+  label:
+    it: 'Induttanza di un toroide'
+    en: 'Inductance of a toroid'
+  symbols:
+    it: "$N$ spire, $S$ sezione, $r_m$ raggio medio; con nucleo di permeabilità $\\mu_r$ si moltiplica per $\\mu_r$."
+    en: "$N$ turns, $S$ cross-section, $r_m$ mean radius; with a core of permeability $\\mu_r$ multiply by $\\mu_r$."
+  derivation:
+    it: |-
+      Dentro il toro $B=\dfrac{\mu_0NI}{2\pi r}\simeq\dfrac{\mu_0NI}{2\pi r_m}$ se la sezione è piccola.
+
+      Flusso concatenato: $\Phi=N\,B\,S=\dfrac{\mu_0N^2S}{2\pi r_m}I$.
+
+      $L=\Phi/I=\dfrac{\mu_0N^2S}{2\pi r_m}$ (coincide con il solenoide di lunghezza $l=2\pi r_m$).
+    en: |-
+      Inside the torus $B=\dfrac{\mu_0NI}{2\pi r}\simeq\dfrac{\mu_0NI}{2\pi r_m}$ if the cross-section is small.
+
+      Linked flux: $\Phi=N\,B\,S=\dfrac{\mu_0N^2S}{2\pi r_m}I$.
+
+      $L=\Phi/I=\dfrac{\mu_0N^2S}{2\pi r_m}$ (it coincides with a solenoid of length $l=2\pi r_m$).
+- id: accoppiamento
+  topic: campi-variabili
+  latex: "M=k\\sqrt{L_1L_2},\\qquad 0\\le k\\le1"
+  label:
+    it: 'Coefficiente di accoppiamento'
+    en: 'Coupling coefficient'
+  usage:
+    it: "$k=1$: tutto il flusso di un circuito si concatena con l'altro (accoppiamento perfetto)."
+    en: '$k=1$: all the flux of one circuit links the other (perfect coupling).'
+  derivation:
+    it: |-
+      L'energia di due circuiti accoppiati $U=\tfrac12L_1I_1^2+\tfrac12L_2I_2^2+MI_1I_2$ è sempre $\ge0$ per ogni $I_1,I_2$.
+
+      Come forma quadratica in $I_1,I_2$ ciò richiede il discriminante non positivo: $M^2\le L_1L_2$.
+
+      Si definisce $k=M/\sqrt{L_1L_2}$, con $|k|\le1$.
+    en: |-
+      The energy of two coupled circuits $U=\tfrac12L_1I_1^2+\tfrac12L_2I_2^2+MI_1I_2$ is always $\ge0$ for any $I_1,I_2$.
+
+      As a quadratic form in $I_1,I_2$ this requires a non-positive discriminant: $M^2\le L_1L_2$.
+
+      Define $k=M/\sqrt{L_1L_2}$, with $|k|\le1$.
+- id: trasformatore
+  topic: campi-variabili
+  latex: "\\frac{V_2}{V_1}=\\frac{N_2}{N_1}=\\frac{I_1}{I_2}"
+  label:
+    it: 'Trasformatore ideale'
+    en: 'Ideal transformer'
+  symbols:
+    it: '$N_1,N_2$ spire di primario e secondario, $V_i$, $I_i$ tensioni e correnti efficaci o istantanee.'
+    en: '$N_1,N_2$ turns of primary and secondary, $V_i$, $I_i$ voltages and currents (rms or instantaneous).'
+  usage:
+    it: 'Nucleo ferromagnetico senza dispersione né perdite: conserva la potenza $V_1I_1=V_2I_2$.'
+    en: 'Ferromagnetic core with no leakage or losses: it conserves power $V_1I_1=V_2I_2$.'
+  derivation:
+    it: |-
+      Nel nucleo ideale il flusso $\Phi$ è lo stesso in ogni spira: $V_1=N_1\dfrac{d\Phi}{dt}$ e $V_2=N_2\dfrac{d\Phi}{dt}$.
+
+      Dividendo: $\dfrac{V_2}{V_1}=\dfrac{N_2}{N_1}$.
+
+      Senza perdite $V_1I_1=V_2I_2$, quindi $\dfrac{I_1}{I_2}=\dfrac{V_2}{V_1}=\dfrac{N_2}{N_1}$: se la tensione sale, la corrente scende.
+    en: |-
+      In the ideal core the flux $\Phi$ is the same in every turn: $V_1=N_1\dfrac{d\Phi}{dt}$ and $V_2=N_2\dfrac{d\Phi}{dt}$.
+
+      Dividing: $\dfrac{V_2}{V_1}=\dfrac{N_2}{N_1}$.
+
+      Without losses $V_1I_1=V_2I_2$, so $\dfrac{I_1}{I_2}=\dfrac{V_2}{V_1}=\dfrac{N_2}{N_1}$: if the voltage goes up, the current goes down.
+- id: b-condensatore
+  topic: campi-variabili
+  latex: "B(r)=\\frac{\\mu_0\\varepsilon_0\\,r}{2}\\frac{dE}{dt}=\\frac{\\mu_0\\,I\\,r}{2\\pi R^2}\\ (r<R),\\qquad B=\\frac{\\mu_0I}{2\\pi r}\\ (r>R)"
+  label:
+    it: 'Campo B tra le armature di un condensatore in carica'
+    en: 'B field between the plates of a charging capacitor'
+  symbols:
+    it: "$R$ raggio delle armature circolari, $I$ corrente nei fili, $r$ distanza dall'asse."
+    en: '$R$ radius of the circular plates, $I$ current in the wires, $r$ distance from the axis.'
+  usage:
+    it: 'Mostra che la corrente di spostamento genera campo magnetico come una corrente di conduzione.'
+    en: 'It shows that the displacement current generates a magnetic field like a conduction current.'
+  derivation:
+    it: |-
+      Ampère–Maxwell su una circonferenza di raggio $r<R$ (nessuna corrente di conduzione tra le armature): $B\,2\pi r=\mu_0\varepsilon_0\dfrac{d}{dt}\left(E\pi r^2\right)$.
+
+      $B=\dfrac{\mu_0\varepsilon_0r}{2}\dfrac{dE}{dt}$; con $E=\dfrac{Q}{\varepsilon_0\pi R^2}$ e $I=\dfrac{dQ}{dt}$: $B=\dfrac{\mu_0Ir}{2\pi R^2}$.
+
+      Per $r>R$ il flusso di $\vec E$ è $E\pi R^2$, quindi $B=\dfrac{\mu_0I}{2\pi r}$: identico al campo del filo.
+    en: |-
+      Ampère–Maxwell on a circle of radius $r<R$ (no conduction current between the plates): $B\,2\pi r=\mu_0\varepsilon_0\dfrac{d}{dt}\left(E\pi r^2\right)$.
+
+      $B=\dfrac{\mu_0\varepsilon_0r}{2}\dfrac{dE}{dt}$; with $E=\dfrac{Q}{\varepsilon_0\pi R^2}$ and $I=\dfrac{dQ}{dt}$: $B=\dfrac{\mu_0Ir}{2\pi R^2}$.
+
+      For $r>R$ the flux of $\vec E$ is $E\pi R^2$, so $B=\dfrac{\mu_0I}{2\pi r}$: identical to the field of the wire.
 - id: eq-onde
   topic: onde-elettromagnetiche
   latex: \nabla^2\vec E - \frac{1}{v^2}\frac{\partial^2\vec E}{\partial t^2} = 0,\qquad \nabla^2\vec B - \frac{1}{v^2}\frac{\partial^2\vec B}{\partial t^2} = 0
   label:
     it: Equazione delle onde elettromagnetiche
     en: Electromagnetic wave equation
+  derivation:
+    it: |-
+      Nel vuoto senza sorgenti ($\rho=0,\ \vec J=0$) si prende il rotore della III equazione: $\nabla\times(\nabla\times\vec E)=-\dfrac{\partial}{\partial t}(\nabla\times\vec B)$.
+
+      Dalla IV equazione $\nabla\times\vec B=\mu_0\varepsilon_0\dfrac{\partial\vec E}{\partial t}$, quindi il secondo membro è $-\mu_0\varepsilon_0\dfrac{\partial^2\vec E}{\partial t^2}$.
+
+      Per l'identità $\nabla\times(\nabla\times\vec E)=\nabla(\nabla\cdot\vec E)-\nabla^2\vec E=-\nabla^2\vec E$ (poiché $\nabla\cdot\vec E=0$): $\nabla^2\vec E-\mu_0\varepsilon_0\dfrac{\partial^2\vec E}{\partial t^2}=0$, con $v=1/\sqrt{\mu_0\varepsilon_0}$. Lo stesso per $\vec B$.
+    en: |-
+      In vacuum without sources ($\rho=0,\ \vec J=0$) take the curl of the third equation: $\nabla\times(\nabla\times\vec E)=-\dfrac{\partial}{\partial t}(\nabla\times\vec B)$.
+
+      From the fourth equation $\nabla\times\vec B=\mu_0\varepsilon_0\dfrac{\partial\vec E}{\partial t}$, so the right side is $-\mu_0\varepsilon_0\dfrac{\partial^2\vec E}{\partial t^2}$.
+
+      By the identity $\nabla\times(\nabla\times\vec E)=\nabla(\nabla\cdot\vec E)-\nabla^2\vec E=-\nabla^2\vec E$ (since $\nabla\cdot\vec E=0$): $\nabla^2\vec E-\mu_0\varepsilon_0\dfrac{\partial^2\vec E}{\partial t^2}=0$, with $v=1/\sqrt{\mu_0\varepsilon_0}$. The same for $\vec B$.
 - id: vel-luce
   topic: onde-elettromagnetiche
   latex: c = \frac{1}{\sqrt{\varepsilon_0\mu_0}},\qquad v = \frac{c}{n},\qquad n = \sqrt{\varepsilon_r\mu_r}
   label:
     it: Velocità di propagazione e indice di rifrazione
     en: Propagation speed and refractive index
+  derivation:
+    it: |-
+      Il coefficiente nell'equazione delle onde dà $v=\dfrac1{\sqrt{\mu_0\varepsilon_0}}$: numericamente $c\simeq3{,}00\times10^8\ \mathrm{m/s}$, la velocità della luce nel vuoto.
+
+      In un mezzo si usano $\varepsilon=\varepsilon_0\varepsilon_r$ e $\mu=\mu_0\mu_r$: $v=\dfrac1{\sqrt{\varepsilon\mu}}=\dfrac{c}{\sqrt{\varepsilon_r\mu_r}}$.
+
+      L'indice di rifrazione è $n=c/v=\sqrt{\varepsilon_r\mu_r}$ (per i mezzi non magnetici $n=\sqrt{\varepsilon_r}$).
+    en: |-
+      The coefficient in the wave equation gives $v=\dfrac1{\sqrt{\mu_0\varepsilon_0}}$: numerically $c\simeq3.00\times10^8\ \mathrm{m/s}$, the speed of light in vacuum.
+
+      In a medium use $\varepsilon=\varepsilon_0\varepsilon_r$ and $\mu=\mu_0\mu_r$: $v=\dfrac1{\sqrt{\varepsilon\mu}}=\dfrac{c}{\sqrt{\varepsilon_r\mu_r}}$.
+
+      The refractive index is $n=c/v=\sqrt{\varepsilon_r\mu_r}$ (for non-magnetic media $n=\sqrt{\varepsilon_r}$).
 - id: onda-piana
   topic: onde-elettromagnetiche
   latex: \vec E = \vec E_0\cos(\vec k\cdot\vec r-\omega t),\qquad k = \frac{\omega}{v} = \frac{2\pi}{\lambda},\qquad c = \lambda\nu
@@ -785,6 +2811,19 @@
   note:
     it: 'Onda trasversale: E, B e k formano una terna destrorsa.'
     en: 'Transverse wave: E, B and k form a right-handed triad.'
+  derivation:
+    it: |-
+      Onda piana che si propaga lungo $z$ con $\vec E=E_x(z,t)\hat x$ e $\vec B=B_y(z,t)\hat y$.
+
+      La III equazione di Maxwell, componente $y$, dà $\dfrac{\partial E_x}{\partial z}=-\dfrac{\partial B_y}{\partial t}$.
+
+      Per un'onda $f(z-vt)$ si ha $\partial_zE_x=E_x'$ e $\partial_tB_y=-vB_y'$: $E_x'=vB_y'$, quindi $E_x=vB_y$. $\vec E$, $\vec B$ e $\hat k$ formano una terna destrorsa: $\vec B=\dfrac1v\hat k\times\vec E$.
+    en: |-
+      Plane wave propagating along $z$ with $\vec E=E_x(z,t)\hat x$ and $\vec B=B_y(z,t)\hat y$.
+
+      The $y$ component of Maxwell's third equation gives $\dfrac{\partial E_x}{\partial z}=-\dfrac{\partial B_y}{\partial t}$.
+
+      For a wave $f(z-vt)$ one has $\partial_zE_x=E_x'$ and $\partial_tB_y=-vB_y'$: $E_x'=vB_y'$, so $E_x=vB_y$. $\vec E$, $\vec B$ and $\hat k$ form a right-handed triad: $\vec B=\dfrac1v\hat k\times\vec E$.
 - id: onda-sferica
   topic: onde-elettromagnetiche
   latex: E(r,t) = \frac{E_0\,r_0}{r}\cos(kr-\omega t)
@@ -794,15 +2833,42 @@
   note:
     it: Ampiezza ∝ 1/r, intensità ∝ 1/r².
     en: Amplitude ∝ 1/r, intensity ∝ 1/r².
+  derivation:
+    it: |-
+      Una sorgente puntiforme emette la potenza $P$ che si ripartisce su sfere di area $4\pi r^2$: l'intensità è $I=\dfrac{P}{4\pi r^2}\propto\dfrac1{r^2}$.
+
+      L'intensità è proporzionale al quadrato dell'ampiezza, $I\propto E^2$.
+
+      Quindi $E\propto1/r$: $E(r)=E_0r_0/r$ (con $E_0$ ampiezza alla distanza di riferimento $r_0$).
+    en: |-
+      A point source emits power $P$ spread over spheres of area $4\pi r^2$: the intensity is $I=\dfrac{P}{4\pi r^2}\propto\dfrac1{r^2}$.
+
+      The intensity is proportional to the square of the amplitude, $I\propto E^2$.
+
+      So $E\propto1/r$: $E(r)=E_0r_0/r$ (with $E_0$ the amplitude at the reference distance $r_0$).
 - id: skin
   topic: onde-elettromagnetiche
   latex: \delta = \sqrt{\frac{2}{\omega\mu\sigma}}
   label:
     it: Profondità di penetrazione in un buon conduttore
     en: Skin depth in a good conductor
+  derivation:
+    it: |-
+      In un buon conduttore domina la corrente di conduzione $\vec J=\sigma\vec E$ su quella di spostamento: dalle equazioni di Maxwell $\nabla^2\vec E=\mu\sigma\dfrac{\partial\vec E}{\partial t}$.
+
+      Per un campo armonico $\vec E\propto e^{-i\omega t}$ in direzione $z$: $\dfrac{d^2E}{dz^2}=-i\omega\mu\sigma E$, con soluzione $E\propto e^{-z/\delta}e^{iz/\delta}$ dove $\dfrac1{\delta^2}=\dfrac{\omega\mu\sigma}{2}$.
+
+      $\delta=\sqrt{\dfrac2{\omega\mu\sigma}}$: l'ampiezza cala di un fattore $e$ ogni $\delta$ (per il rame a $50\ \mathrm{Hz}$, $\delta\simeq9\ \mathrm{mm}$).
+    en: |-
+      In a good conductor the conduction current $\vec J=\sigma\vec E$ dominates over the displacement current: from Maxwell's equations $\nabla^2\vec E=\mu\sigma\dfrac{\partial\vec E}{\partial t}$.
+
+      For a harmonic field $\vec E\propto e^{-i\omega t}$ along $z$: $\dfrac{d^2E}{dz^2}=-i\omega\mu\sigma E$, with solution $E\propto e^{-z/\delta}e^{iz/\delta}$ where $\dfrac1{\delta^2}=\dfrac{\omega\mu\sigma}{2}$.
+
+      $\delta=\sqrt{\dfrac2{\omega\mu\sigma}}$: the amplitude falls by a factor $e$ every $\delta$ (for copper at $50\ \mathrm{Hz}$, $\delta\simeq9\ \mathrm{mm}$).
 - id: poynting
   topic: onde-elettromagnetiche
   latex: \vec S = \vec E\times\vec H = \frac{1}{\mu_0}\vec E\times\vec B\ \ \text{(vuoto)}
+  latexEn: "\\vec S = \\vec E\\times\\vec H = \\frac{1}{\\mu_0}\\vec E\\times\\vec B\\ \\ \\text{(vacuum)}"
   label:
     it: Vettore di Poynting
     en: Poynting vector
@@ -818,18 +2884,57 @@
   label:
     it: Teorema di Poynting (conservazione dell'energia)
     en: Poynting's theorem (energy conservation)
+  derivation:
+    it: |-
+      Densità di energia $u=\tfrac12\varepsilon_0E^2+\tfrac1{2\mu_0}B^2$: $\dfrac{\partial u}{\partial t}=\varepsilon_0\vec E\cdot\dfrac{\partial\vec E}{\partial t}+\dfrac1{\mu_0}\vec B\cdot\dfrac{\partial\vec B}{\partial t}$.
+
+      Si sostituiscono $\varepsilon_0\partial_t\vec E=\dfrac{\nabla\times\vec B}{\mu_0}-\vec J$ e $\partial_t\vec B=-\nabla\times\vec E$: $\dfrac{\partial u}{\partial t}=\dfrac1{\mu_0}\left[\vec E\cdot(\nabla\times\vec B)-\vec B\cdot(\nabla\times\vec E)\right]-\vec J\cdot\vec E$.
+
+      Per l'identità $\nabla\cdot(\vec E\times\vec B)=\vec B\cdot(\nabla\times\vec E)-\vec E\cdot(\nabla\times\vec B)$ la parentesi vale $-\nabla\cdot(\vec E\times\vec B)$: $-\dfrac{\partial u}{\partial t}=\nabla\cdot\vec S+\vec J\cdot\vec E$, con $\vec S=\dfrac{\vec E\times\vec B}{\mu_0}$.
+    en: |-
+      Energy density $u=\tfrac12\varepsilon_0E^2+\tfrac1{2\mu_0}B^2$: $\dfrac{\partial u}{\partial t}=\varepsilon_0\vec E\cdot\dfrac{\partial\vec E}{\partial t}+\dfrac1{\mu_0}\vec B\cdot\dfrac{\partial\vec B}{\partial t}$.
+
+      Substitute $\varepsilon_0\partial_t\vec E=\dfrac{\nabla\times\vec B}{\mu_0}-\vec J$ and $\partial_t\vec B=-\nabla\times\vec E$: $\dfrac{\partial u}{\partial t}=\dfrac1{\mu_0}\left[\vec E\cdot(\nabla\times\vec B)-\vec B\cdot(\nabla\times\vec E)\right]-\vec J\cdot\vec E$.
+
+      By the identity $\nabla\cdot(\vec E\times\vec B)=\vec B\cdot(\nabla\times\vec E)-\vec E\cdot(\nabla\times\vec B)$ the bracket equals $-\nabla\cdot(\vec E\times\vec B)$: $-\dfrac{\partial u}{\partial t}=\nabla\cdot\vec S+\vec J\cdot\vec E$, with $\vec S=\dfrac{\vec E\times\vec B}{\mu_0}$.
 - id: intensita
   topic: onde-elettromagnetiche
   latex: I = \langle S\rangle = \frac{1}{2}\varepsilon_0 c\,E_0^2 = \frac{E_0^2}{2Z_0},\qquad Z_0 = \sqrt{\frac{\mu_0}{\varepsilon_0}}\simeq 377\ \Omega
   label:
     it: Intensità media di un'onda piana armonica
     en: Average intensity of a harmonic plane wave
+  derivation:
+    it: |-
+      Onda piana: $E=E_0\cos(kz-\omega t)$ e $B=E/c$; il vettore di Poynting ha modulo $S=\dfrac{EB}{\mu_0}=\dfrac{E^2}{\mu_0c}$.
+
+      Il valor medio di $\cos^2$ è $\tfrac12$: $\langle S\rangle=\dfrac{E_0^2}{2\mu_0c}$.
+
+      Poiché $\dfrac1{\mu_0c}=\varepsilon_0c$ e $Z_0=\sqrt{\mu_0/\varepsilon_0}=\mu_0c\simeq377\ \Omega$: $I=\tfrac12\varepsilon_0cE_0^2=\dfrac{E_0^2}{2Z_0}$.
+    en: |-
+      Plane wave: $E=E_0\cos(kz-\omega t)$ and $B=E/c$; the Poynting vector has magnitude $S=\dfrac{EB}{\mu_0}=\dfrac{E^2}{\mu_0c}$.
+
+      The average of $\cos^2$ is $\tfrac12$: $\langle S\rangle=\dfrac{E_0^2}{2\mu_0c}$.
+
+      Since $\dfrac1{\mu_0c}=\varepsilon_0c$ and $Z_0=\sqrt{\mu_0/\varepsilon_0}=\mu_0c\simeq377\ \Omega$: $I=\tfrac12\varepsilon_0cE_0^2=\dfrac{E_0^2}{2Z_0}$.
 - id: potenziali-ed
   topic: onde-elettromagnetiche
   latex: \vec B = \nabla\times\vec A,\qquad \vec E = -\nabla V - \frac{\partial\vec A}{\partial t}
   label:
     it: Potenziali elettrodinamici
     en: Electrodynamic potentials
+  derivation:
+    it: |-
+      Da $\nabla\cdot\vec B=0$ segue che $\vec B=\nabla\times\vec A$.
+
+      La III equazione diventa $\nabla\times\vec E=-\dfrac{\partial}{\partial t}\nabla\times\vec A$, cioè $\nabla\times\left(\vec E+\dfrac{\partial\vec A}{\partial t}\right)=0$.
+
+      Un campo a rotore nullo è un gradiente: $\vec E+\dfrac{\partial\vec A}{\partial t}=-\nabla V$, cioè $\vec E=-\nabla V-\dfrac{\partial\vec A}{\partial t}$. In regime stazionario si ritrova $\vec E=-\nabla V$.
+    en: |-
+      From $\nabla\cdot\vec B=0$ it follows that $\vec B=\nabla\times\vec A$.
+
+      The third equation becomes $\nabla\times\vec E=-\dfrac{\partial}{\partial t}\nabla\times\vec A$, i.e. $\nabla\times\left(\vec E+\dfrac{\partial\vec A}{\partial t}\right)=0$.
+
+      A curl-free field is a gradient: $\vec E+\dfrac{\partial\vec A}{\partial t}=-\nabla V$, i.e. $\vec E=-\nabla V-\dfrac{\partial\vec A}{\partial t}$. In the steady case $\vec E=-\nabla V$ is recovered.
 - id: gauge-lorentz
   topic: onde-elettromagnetiche
   latex: \nabla\cdot\vec A + \frac{1}{c^2}\frac{\partial V}{\partial t} = 0
@@ -842,6 +2947,19 @@
   label:
     it: Equazioni per i potenziali (gauge di Lorentz)
     en: Equations for the potentials (Lorenz gauge)
+  derivation:
+    it: |-
+      Si sostituiscono i potenziali nella I equazione: $\nabla\cdot\vec E=-\nabla^2V-\dfrac{\partial}{\partial t}\nabla\cdot\vec A=\dfrac\rho{\varepsilon_0}$.
+
+      Con la gauge di Lorentz $\nabla\cdot\vec A=-\dfrac1{c^2}\dfrac{\partial V}{\partial t}$ diventa $-\nabla^2V+\dfrac1{c^2}\dfrac{\partial^2V}{\partial t^2}=\dfrac\rho{\varepsilon_0}$, cioè $\nabla^2V-\dfrac1{c^2}\dfrac{\partial^2V}{\partial t^2}=-\dfrac\rho{\varepsilon_0}$.
+
+      Analogamente, nella IV equazione i termini misti si cancellano e resta $\nabla^2\vec A-\dfrac1{c^2}\dfrac{\partial^2\vec A}{\partial t^2}=-\mu_0\vec J$: onde con sorgenti $\rho$ e $\vec J$.
+    en: |-
+      Substitute the potentials in the first equation: $\nabla\cdot\vec E=-\nabla^2V-\dfrac{\partial}{\partial t}\nabla\cdot\vec A=\dfrac\rho{\varepsilon_0}$.
+
+      With the Lorenz gauge $\nabla\cdot\vec A=-\dfrac1{c^2}\dfrac{\partial V}{\partial t}$ it becomes $-\nabla^2V+\dfrac1{c^2}\dfrac{\partial^2V}{\partial t^2}=\dfrac\rho{\varepsilon_0}$, i.e. $\nabla^2V-\dfrac1{c^2}\dfrac{\partial^2V}{\partial t^2}=-\dfrac\rho{\varepsilon_0}$.
+
+      Likewise, in the fourth equation the mixed terms cancel and what remains is $\nabla^2\vec A-\dfrac1{c^2}\dfrac{\partial^2\vec A}{\partial t^2}=-\mu_0\vec J$: waves with sources $\rho$ and $\vec J$.
 - id: dipolo-osc
   topic: onde-elettromagnetiche
   latex: E_\theta = -\frac{\mu_0\, p_0\,\omega^2}{4\pi}\,\frac{\sin\theta}{r}\cos\!\left[\omega\left(t-\frac{r}{c}\right)\right],\qquad B_\phi = \frac{E_\theta}{c}
@@ -857,6 +2975,109 @@
   label:
     it: 'Dipolo oscillante: Poynting medio e potenza irraggiata'
     en: 'Oscillating dipole: average Poynting vector and radiated power'
+  derivation:
+    it: |-
+      Nella zona di radiazione $B_\phi=E_\theta/c$, quindi $S=\dfrac{E_\theta B_\phi}{\mu_0}=\dfrac{E_\theta^2}{\mu_0c}$ radiale.
+
+      Con $E_\theta$ della formula precedente e $\langle\cos^2\rangle=\tfrac12$: $\langle S\rangle=\dfrac{\mu_0p_0^2\omega^4}{32\pi^2c}\dfrac{\sin^2\theta}{r^2}$.
+
+      La potenza è il flusso su una sfera: $\langle P\rangle=\int\langle S\rangle r^2d\Omega$ con $\int\sin^2\theta\,d\Omega=\dfrac{8\pi}3$, da cui $\langle P\rangle=\dfrac{\mu_0p_0^2\omega^4}{12\pi c}$: cresce come $\omega^4$.
+    en: |-
+      In the radiation zone $B_\phi=E_\theta/c$, so $S=\dfrac{E_\theta B_\phi}{\mu_0}=\dfrac{E_\theta^2}{\mu_0c}$ radial.
+
+      With $E_\theta$ from the previous formula and $\langle\cos^2\rangle=\tfrac12$: $\langle S\rangle=\dfrac{\mu_0p_0^2\omega^4}{32\pi^2c}\dfrac{\sin^2\theta}{r^2}$.
+
+      The power is the flux through a sphere: $\langle P\rangle=\int\langle S\rangle r^2d\Omega$ with $\int\sin^2\theta\,d\Omega=\dfrac{8\pi}3$, giving $\langle P\rangle=\dfrac{\mu_0p_0^2\omega^4}{12\pi c}$: it grows as $\omega^4$.
+- id: pressione-rad
+  topic: onde-elettromagnetiche
+  latex: "p_{\\text{rad}}=\\frac{I}{c}\\ \\ (\\text{assorbimento}),\\qquad p_{\\text{rad}}=\\frac{2I}{c}\\ \\ (\\text{riflessione totale}),\\qquad p=\\frac{U}{c}"
+  latexEn: "p_{\\text{rad}}=\\frac{I}{c}\\ \\ (\\text{absorption}),\\qquad p_{\\text{rad}}=\\frac{2I}{c}\\ \\ (\\text{total reflection}),\\qquad p=\\frac{U}{c}"
+  label:
+    it: 'Pressione di radiazione e quantità di moto'
+    en: 'Radiation pressure and momentum'
+  symbols:
+    it: '$I$ intensità (incidenza normale), $U$ energia trasportata, $p$ quantità di moto.'
+    en: '$I$ intensity (normal incidence), $U$ energy carried, $p$ momentum.'
+  usage:
+    it: "Per il Sole sulla Terra ($I\\simeq1{,}4\\ \\mathrm{kW/m^2}$) $p\\simeq4{,}7\\ \\mu\\mathrm{Pa}$."
+    en: "For sunlight at the Earth ($I\\simeq1.4\\ \\mathrm{kW/m^2}$) $p\\simeq4.7\\ \\mu\\mathrm{Pa}$."
+  derivation:
+    it: |-
+      Un'onda piana che incide su un conduttore ($\vec E$ lungo $x$) mette in moto le cariche con $\vec J=\sigma\vec E$; sulle cariche agisce la forza magnetica $\vec J\times\vec B$ per unità di volume.
+
+      In un tempo $dt$ l'onda trasferisce l'energia $dU=I\,S\,dt$ con quantità di moto $dp=dU/c$ (il campo ha densità di quantità di moto $\vec S/c^2$).
+
+      La forza per unità di area è $\dfrac{dp}{S\,dt}=\dfrac Ic$ per un assorbitore; per un riflettore perfetto il cambio di quantità di moto raddoppia: $2I/c$.
+    en: |-
+      A plane wave incident on a conductor ($\vec E$ along $x$) sets the charges moving with $\vec J=\sigma\vec E$; the magnetic force per unit volume $\vec J\times\vec B$ acts on the charges.
+
+      In a time $dt$ the wave transfers energy $dU=I\,S\,dt$ with momentum $dp=dU/c$ (the field has momentum density $\vec S/c^2$).
+
+      The force per unit area is $\dfrac{dp}{S\,dt}=\dfrac Ic$ for an absorber; for a perfect reflector the momentum change doubles: $2I/c$.
+- id: impedenza
+  topic: onde-elettromagnetiche
+  latex: "\\frac{E}{H}=Z=\\sqrt{\\frac{\\mu}{\\varepsilon}},\\qquad Z_0=\\sqrt{\\frac{\\mu_0}{\\varepsilon_0}}\\simeq377\\ \\Omega,\\qquad Z=\\frac{Z_0}{n}\\ (\\mu_r=1)"
+  label:
+    it: "Impedenza d'onda del mezzo"
+    en: 'Wave impedance of the medium'
+  derivation:
+    it: |-
+      Nell'onda piana $E=vB$ (vedi relazione tra $E$ e $B$) e $B=\mu H$.
+
+      $\dfrac EH=v\mu=\dfrac{\mu}{\sqrt{\varepsilon\mu}}=\sqrt{\dfrac\mu\varepsilon}$.
+
+      Nel vuoto $Z_0=\sqrt{\mu_0/\varepsilon_0}\simeq377\ \Omega$; in un mezzo non magnetico $Z=Z_0/\sqrt{\varepsilon_r}=Z_0/n$.
+    en: |-
+      In the plane wave $E=vB$ (see the relation between $E$ and $B$) and $B=\mu H$.
+
+      $\dfrac EH=v\mu=\dfrac{\mu}{\sqrt{\varepsilon\mu}}=\sqrt{\dfrac\mu\varepsilon}$.
+
+      In vacuum $Z_0=\sqrt{\mu_0/\varepsilon_0}\simeq377\ \Omega$; in a non-magnetic medium $Z=Z_0/\sqrt{\varepsilon_r}=Z_0/n$.
+- id: lambda-mezzo
+  topic: onde-elettromagnetiche
+  latex: "\\lambda=\\frac{\\lambda_0}{n},\\qquad k=n\\,k_0,\\qquad \\nu\\ \\text{invariata}"
+  latexEn: "\\lambda=\\frac{\\lambda_0}{n},\\qquad k=n\\,k_0,\\qquad \\nu\\ \\text{unchanged}"
+  label:
+    it: "Onda in un mezzo: lunghezza d'onda e numero d'onda"
+    en: 'Wave in a medium: wavelength and wave number'
+  derivation:
+    it: |-
+      La frequenza è fissata dalla sorgente e non cambia passando da un mezzo all'altro ($\omega$ continua all'interfaccia).
+
+      La velocità cambia: $v=c/n$, quindi $\lambda=\dfrac v\nu=\dfrac{c}{n\nu}=\dfrac{\lambda_0}{n}$.
+
+      Di conseguenza $k=\dfrac{2\pi}{\lambda}=nk_0$.
+    en: |-
+      The frequency is set by the source and does not change from one medium to another ($\omega$ is continuous at the interface).
+
+      The speed changes: $v=c/n$, so $\lambda=\dfrac v\nu=\dfrac{c}{n\nu}=\dfrac{\lambda_0}{n}$.
+
+      Consequently $k=\dfrac{2\pi}{\lambda}=nk_0$.
+- id: larmor
+  topic: onde-elettromagnetiche
+  latex: "P=\\frac{\\mu_0\\,q^2a^2}{6\\pi c}=\\frac{q^2a^2}{6\\pi\\varepsilon_0c^3}"
+  label:
+    it: 'Formula di Larmor (carica accelerata, non relativistica)'
+    en: 'Larmor formula (accelerated charge, non-relativistic)'
+  symbols:
+    it: '$q$ carica, $a$ accelerazione, $P$ potenza totale irraggiata.'
+    en: '$q$ charge, $a$ acceleration, $P$ total radiated power.'
+  usage:
+    it: 'Una carica a velocità costante non irradia; la potenza cresce come $a^2$.'
+    en: 'A charge at constant velocity does not radiate; the power grows as $a^2$.'
+  derivation:
+    it: |-
+      Una carica oscillante equivale a un dipolo $p(t)=q\,x(t)$: l'accelerazione dà $\ddot p=q\,a$.
+
+      Il dipolo oscillante irradia in media $\langle P\rangle=\dfrac{\mu_0p_0^2\omega^4}{12\pi c}$, e $\langle\ddot p^2\rangle=\tfrac12p_0^2\omega^4$.
+
+      Ne segue la potenza istantanea $P=\dfrac{\mu_0\ddot p^2}{6\pi c}=\dfrac{\mu_0q^2a^2}{6\pi c}$.
+    en: |-
+      An oscillating charge is equivalent to a dipole $p(t)=q\,x(t)$: the acceleration gives $\ddot p=q\,a$.
+
+      The oscillating dipole radiates on average $\langle P\rangle=\dfrac{\mu_0p_0^2\omega^4}{12\pi c}$, and $\langle\ddot p^2\rangle=\tfrac12p_0^2\omega^4$.
+
+      The instantaneous power follows: $P=\dfrac{\mu_0\ddot p^2}{6\pi c}=\dfrac{\mu_0q^2a^2}{6\pi c}$.
 - id: raccordo-em
   topic: radiazione-materia
   latex: E_{1t} = E_{2t},\quad H_{1t} = H_{2t},\quad D_{1n} = D_{2n},\quad B_{1n} = B_{2n}
@@ -872,18 +3093,57 @@
   label:
     it: Legge della riflessione
     en: Law of reflection
+  derivation:
+    it: |-
+      Principio di Fermat: tra $A$ e $B$ la luce segue il cammino ottico stazionario (minimo). Con riflessione su una superficie piana, il cammino è $L=\sqrt{a^2+x^2}+\sqrt{b^2+(d-x)^2}$ per un punto di riflessione a distanza $x$.
+
+      $\dfrac{dL}{dx}=0$ dà $\dfrac{x}{\sqrt{a^2+x^2}}=\dfrac{d-x}{\sqrt{b^2+(d-x)^2}}$, cioè $\sin\theta_i=\sin\theta_r$.
+
+      Quindi $\theta_r=\theta_i$; anche il raggio riflesso giace nel piano d'incidenza.
+    en: |-
+      Fermat's principle: between $A$ and $B$ light follows the stationary (minimum) optical path. For reflection on a plane surface the path is $L=\sqrt{a^2+x^2}+\sqrt{b^2+(d-x)^2}$ for a reflection point at distance $x$.
+
+      $\dfrac{dL}{dx}=0$ gives $\dfrac{x}{\sqrt{a^2+x^2}}=\dfrac{d-x}{\sqrt{b^2+(d-x)^2}}$, i.e. $\sin\theta_i=\sin\theta_r$.
+
+      Hence $\theta_r=\theta_i$; the reflected ray also lies in the plane of incidence.
 - id: snell
   topic: radiazione-materia
   latex: n_1\sin\theta_1 = n_2\sin\theta_2
   label:
     it: Legge di Snell
     en: Snell's law
+  derivation:
+    it: |-
+      Dal punto $A$ (nel mezzo 1) al punto $B$ (nel mezzo 2) con punto di passaggio a distanza $x$: tempo $T=\dfrac{\sqrt{a^2+x^2}}{v_1}+\dfrac{\sqrt{b^2+(d-x)^2}}{v_2}$.
+
+      Minimo ($dT/dx=0$): $\dfrac{\sin\theta_1}{v_1}=\dfrac{\sin\theta_2}{v_2}$.
+
+      Con $v=c/n$: $n_1\sin\theta_1=n_2\sin\theta_2$. Si ricava anche imponendo la continuità di $E_t$ e $H_t$ (stessa fase) all'interfaccia.
+    en: |-
+      From point $A$ (in medium 1) to point $B$ (in medium 2) with crossing point at distance $x$: time $T=\dfrac{\sqrt{a^2+x^2}}{v_1}+\dfrac{\sqrt{b^2+(d-x)^2}}{v_2}$.
+
+      Minimum ($dT/dx=0$): $\dfrac{\sin\theta_1}{v_1}=\dfrac{\sin\theta_2}{v_2}$.
+
+      With $v=c/n$: $n_1\sin\theta_1=n_2\sin\theta_2$. It also follows from the continuity of $E_t$ and $H_t$ (same phase) at the interface.
 - id: rifl-totale
   topic: radiazione-materia
   latex: \sin\theta_c = \frac{n_2}{n_1}
   label:
     it: Angolo limite (riflessione totale, n₁ > n₂)
     en: Critical angle (total internal reflection, n₁ > n₂)
+  derivation:
+    it: |-
+      Passando da $n_1$ a $n_2<n_1$ il raggio si allontana dalla normale: $\sin\theta_2=\dfrac{n_1}{n_2}\sin\theta_1>\sin\theta_1$.
+
+      L'angolo di rifrazione raggiunge $90^\circ$ per $\theta_1=\theta_c$: $n_1\sin\theta_c=n_2\sin90^\circ$.
+
+      $\sin\theta_c=\dfrac{n_2}{n_1}$; per $\theta_1>\theta_c$ non c'è onda trasmessa propagante (riflessione totale).
+    en: |-
+      Going from $n_1$ to $n_2<n_1$ the ray bends away from the normal: $\sin\theta_2=\dfrac{n_1}{n_2}\sin\theta_1>\sin\theta_1$.
+
+      The refraction angle reaches $90^\circ$ for $\theta_1=\theta_c$: $n_1\sin\theta_c=n_2\sin90^\circ$.
+
+      $\sin\theta_c=\dfrac{n_2}{n_1}$; for $\theta_1>\theta_c$ there is no propagating transmitted wave (total reflection).
 - id: fibra
   topic: radiazione-materia
   latex: \mathrm{NA} = \sin\theta_{\max} = \sqrt{n_{core}^2-n_{clad}^2}
@@ -893,6 +3153,19 @@
   note:
     it: Ingresso dall'aria.
     en: Light entering from air.
+  derivation:
+    it: |-
+      Nella fibra la luce resta guidata se sull'interfaccia nucleo–mantello l'angolo supera quello limite: $\sin\theta_c=\dfrac{n_{clad}}{n_{core}}$.
+
+      L'angolo di rifrazione all'ingresso $\theta_r$ è il complementare di $\theta_c$: $\sin\theta_r=\cos\theta_c=\sqrt{1-\dfrac{n_{clad}^2}{n_{core}^2}}$.
+
+      Snell all'ingresso dall'aria: $\sin\theta_{\max}=n_{core}\sin\theta_r=\sqrt{n_{core}^2-n_{clad}^2}=\mathrm{NA}$.
+    en: |-
+      In the fibre light stays guided if the angle at the core–cladding interface exceeds the critical one: $\sin\theta_c=\dfrac{n_{clad}}{n_{core}}$.
+
+      The refraction angle at the entrance $\theta_r$ is the complement of $\theta_c$: $\sin\theta_r=\cos\theta_c=\sqrt{1-\dfrac{n_{clad}^2}{n_{core}^2}}$.
+
+      Snell at the entrance from air: $\sin\theta_{\max}=n_{core}\sin\theta_r=\sqrt{n_{core}^2-n_{clad}^2}=\mathrm{NA}$.
 - id: fresnel-s
   topic: radiazione-materia
   latex: r_s = \frac{n_1\cos\theta_i - n_2\cos\theta_t}{n_1\cos\theta_i + n_2\cos\theta_t},\qquad t_s = \frac{2n_1\cos\theta_i}{n_1\cos\theta_i + n_2\cos\theta_t}
@@ -917,18 +3190,57 @@
   label:
     it: Incidenza normale
     en: Normal incidence
+  derivation:
+    it: |-
+      A incidenza normale $\theta_i=\theta_t=0$ e i coefficienti di Fresnel diventano $r=\dfrac{n_1-n_2}{n_1+n_2}$ (uguale per $s$ e $p$ a meno del segno) e $t=\dfrac{2n_1}{n_1+n_2}$.
+
+      La riflettanza è il rapporto delle intensità: $R=r^2=\left(\dfrac{n_1-n_2}{n_1+n_2}\right)^2$.
+
+      Conservazione dell'energia: $T=1-R=\dfrac{4n_1n_2}{(n_1+n_2)^2}$. Per aria–vetro ($n=1{,}5$) $R=4\%$.
+    en: |-
+      At normal incidence $\theta_i=\theta_t=0$ and the Fresnel coefficients become $r=\dfrac{n_1-n_2}{n_1+n_2}$ (equal for $s$ and $p$ up to sign) and $t=\dfrac{2n_1}{n_1+n_2}$.
+
+      The reflectance is the ratio of intensities: $R=r^2=\left(\dfrac{n_1-n_2}{n_1+n_2}\right)^2$.
+
+      Energy conservation: $T=1-R=\dfrac{4n_1n_2}{(n_1+n_2)^2}$. For air–glass ($n=1.5$) $R=4\%$.
 - id: brewster
   topic: radiazione-materia
   latex: \tan\theta_B = \frac{n_2}{n_1}
   label:
     it: Angolo di Brewster
     en: Brewster's angle
+  derivation:
+    it: |-
+      Per polarizzazione $p$ il coefficiente $r_p$ si annulla quando $n_2\cos\theta_i=n_1\cos\theta_t$.
+
+      Con Snell $n_1\sin\theta_i=n_2\sin\theta_t$ si ricava $\sin^2\theta_i=\dfrac{n_2^2}{n_1^2+n_2^2}$, quindi $\cos^2\theta_i=\dfrac{n_1^2}{n_1^2+n_2^2}$.
+
+      $\tan\theta_B=\dfrac{n_2}{n_1}$: a questo angolo il riflesso è solo $s$-polarizzato e i raggi riflesso e rifratto sono ortogonali ($\theta_B+\theta_t=90^\circ$).
+    en: |-
+      For $p$ polarisation the coefficient $r_p$ vanishes when $n_2\cos\theta_i=n_1\cos\theta_t$.
+
+      With Snell $n_1\sin\theta_i=n_2\sin\theta_t$ one finds $\sin^2\theta_i=\dfrac{n_2^2}{n_1^2+n_2^2}$, hence $\cos^2\theta_i=\dfrac{n_1^2}{n_1^2+n_2^2}$.
+
+      $\tan\theta_B=\dfrac{n_2}{n_1}$: at this angle the reflected light is $s$-polarised only and the reflected and refracted rays are orthogonal ($\theta_B+\theta_t=90^\circ$).
 - id: fermat
   topic: radiazione-materia
   latex: L = \int_\gamma n\,ds,\qquad \delta L = 0
   label:
     it: Cammino ottico e principio di Fermat
     en: Optical path and Fermat's principle
+  derivation:
+    it: |-
+      Il tempo di percorrenza di un raggio è $T=\int\dfrac{ds}{v}=\dfrac1c\int n\,ds$ perché $v=c/n$.
+
+      Il cammino ottico è quindi $L=\int_\gamma n\,ds=cT$.
+
+      La luce segue i cammini per cui $L$ è stazionario ($\delta L=0$): da qui seguono riflessione e rifrazione (vedi le due leggi).
+    en: |-
+      The travel time of a ray is $T=\int\dfrac{ds}{v}=\dfrac1c\int n\,ds$ because $v=c/n$.
+
+      The optical path is therefore $L=\int_\gamma n\,ds=cT$.
+
+      Light follows the paths for which $L$ is stationary ($\delta L=0$): reflection and refraction follow (see the two laws).
 - id: malus
   topic: radiazione-materia
   latex: I = I_0\cos^2\theta
@@ -938,30 +3250,146 @@
   note:
     it: 'Luce naturale attraverso un polarizzatore ideale: I = I₀/2.'
     en: 'Natural light through an ideal polariser: I = I₀/2.'
+  derivation:
+    it: |-
+      Luce polarizzata linearmente con ampiezza $E_0$ su un polarizzatore ideale il cui asse forma l'angolo $\theta$ con la polarizzazione.
+
+      Passa solo la componente parallela all'asse: $E=E_0\cos\theta$.
+
+      L'intensità è proporzionale a $E^2$: $I=I_0\cos^2\theta$. Per luce naturale (tutti gli angoli, $\langle\cos^2\theta\rangle=\tfrac12$) $I=I_0/2$.
+    en: |-
+      Linearly polarised light of amplitude $E_0$ on an ideal polariser whose axis makes angle $\theta$ with the polarisation.
+
+      Only the component along the axis passes: $E=E_0\cos\theta$.
+
+      The intensity is proportional to $E^2$: $I=I_0\cos^2\theta$. For natural light (all angles, $\langle\cos^2\theta\rangle=\tfrac12$) $I=I_0/2$.
 - id: interferenza
   topic: radiazione-materia
   latex: I = I_1 + I_2 + 2\sqrt{I_1 I_2}\cos\delta,\qquad \delta = \frac{2\pi}{\lambda_0}\,\Delta L
   label:
     it: Interferenza di due onde coerenti
     en: Interference of two coherent waves
+  derivation:
+    it: |-
+      Due onde coerenti nello stesso punto con differenza di fase $\delta$: $E=E_1\cos\omega t+E_2\cos(\omega t+\delta)$.
+
+      L'intensità media è proporzionale a $\langle E^2\rangle$: $\langle E^2\rangle\propto\tfrac12E_1^2+\tfrac12E_2^2+E_1E_2\cos\delta$.
+
+      Con $I_i\propto E_i^2$: $I=I_1+I_2+2\sqrt{I_1I_2}\cos\delta$. La differenza di fase vale $\delta=\dfrac{2\pi}{\lambda_0}\Delta L$ ($\Delta L$ differenza di cammino ottico).
+    en: |-
+      Two coherent waves at the same point with phase difference $\delta$: $E=E_1\cos\omega t+E_2\cos(\omega t+\delta)$.
+
+      The average intensity is proportional to $\langle E^2\rangle$: $\langle E^2\rangle\propto\tfrac12E_1^2+\tfrac12E_2^2+E_1E_2\cos\delta$.
+
+      With $I_i\propto E_i^2$: $I=I_1+I_2+2\sqrt{I_1I_2}\cos\delta$. The phase difference is $\delta=\dfrac{2\pi}{\lambda_0}\Delta L$ ($\Delta L$ optical path difference).
 - id: young
   topic: radiazione-materia
   latex: d\sin\theta = m\lambda\ \text{(max)},\qquad d\sin\theta = \left(m+\tfrac{1}{2}\right)\lambda\ \text{(min)},\qquad \Delta y = \frac{\lambda D}{d}
   label:
     it: Esperimento di Young (fenditure a distanza d, schermo a distanza D)
     en: Young's experiment (slits a distance d apart, screen at distance D)
+  derivation:
+    it: |-
+      Le due fenditure distano $d$; per un punto dello schermo a direzione $\theta$ ($D\gg d$) la differenza di cammino è $\Delta L=d\sin\theta$.
+
+      Massimi: $\Delta L=m\lambda$, cioè $d\sin\theta=m\lambda$; minimi: $\Delta L=(m+\tfrac12)\lambda$.
+
+      Sullo schermo $y=D\tan\theta\simeq D\theta$ per piccoli angoli: tra due massimi consecutivi $\Delta y=\dfrac{\lambda D}{d}$.
+    en: |-
+      The two slits are a distance $d$ apart; for a point on the screen in direction $\theta$ ($D\gg d$) the path difference is $\Delta L=d\sin\theta$.
+
+      Maxima: $\Delta L=m\lambda$, i.e. $d\sin\theta=m\lambda$; minima: $\Delta L=(m+\tfrac12)\lambda$.
+
+      On the screen $y=D\tan\theta\simeq D\theta$ for small angles: between two consecutive maxima $\Delta y=\dfrac{\lambda D}{d}$.
 - id: young-i
   topic: radiazione-materia
   latex: I(\theta) = 4I_0\cos^2\!\left(\frac{\pi d\sin\theta}{\lambda}\right)
   label:
     it: Intensità nell'esperimento di Young
     en: Intensity in Young's experiment
+  derivation:
+    it: |-
+      Le due onde hanno la stessa intensità $I_0$ e fase relativa $\delta=\dfrac{2\pi d\sin\theta}{\lambda}$.
+
+      Dalla formula dell'interferenza: $I=2I_0(1+\cos\delta)$.
+
+      Con $1+\cos\delta=2\cos^2\dfrac\delta2$: $I=4I_0\cos^2\left(\dfrac{\pi d\sin\theta}{\lambda}\right)$; massimo $4I_0$ (non $2I_0$) per l'interferenza costruttiva.
+    en: |-
+      The two waves have the same intensity $I_0$ and relative phase $\delta=\dfrac{2\pi d\sin\theta}{\lambda}$.
+
+      From the interference formula: $I=2I_0(1+\cos\delta)$.
+
+      With $1+\cos\delta=2\cos^2\dfrac\delta2$: $I=4I_0\cos^2\left(\dfrac{\pi d\sin\theta}{\lambda}\right)$; maximum $4I_0$ (not $2I_0$) for constructive interference.
 - id: fraunhofer
   topic: radiazione-materia
   latex: "I(\\theta) = I_0\\left(\\frac{\\sin\\beta}{\\beta}\\right)^2,\\quad \\beta = \\frac{\\pi a\\sin\\theta}{\\lambda};\\qquad \\text{minimi: } a\\sin\\theta = m\\lambda,\\ m\\neq0"
+  latexEn: "I(\\theta) = I_0\\left(\\frac{\\sin\\beta}{\\beta}\\right)^2,\\quad \\beta = \\frac{\\pi a\\sin\\theta}{\\lambda};\\qquad \\text{minima: } a\\sin\\theta = m\\lambda,\\ m\\neq0"
   label:
     it: Diffrazione di Fraunhofer da fenditura di larghezza a
     en: Fraunhofer diffraction by a slit of width a
+  derivation:
+    it: |-
+      Fenditura di larghezza $a$ divisa in sorgenti elementari (Huygens–Fresnel): la differenza di fase tra il punto $x$ e il centro è $kx\sin\theta$.
+
+      Ampiezza: $A\propto\int_{-a/2}^{a/2}e^{ikx\sin\theta}dx=a\,\dfrac{\sin\beta}{\beta}$ con $\beta=\dfrac{ka\sin\theta}{2}=\dfrac{\pi a\sin\theta}{\lambda}$.
+
+      Intensità: $I=I_0\left(\dfrac{\sin\beta}{\beta}\right)^2$; si annulla per $\beta=m\pi$ ($m\neq0$), cioè $a\sin\theta=m\lambda$; il massimo centrale è largo il doppio degli altri.
+    en: |-
+      A slit of width $a$ divided into elementary sources (Huygens–Fresnel): the phase difference between point $x$ and the centre is $kx\sin\theta$.
+
+      Amplitude: $A\propto\int_{-a/2}^{a/2}e^{ikx\sin\theta}dx=a\,\dfrac{\sin\beta}{\beta}$ with $\beta=\dfrac{ka\sin\theta}{2}=\dfrac{\pi a\sin\theta}{\lambda}$.
+
+      Intensity: $I=I_0\left(\dfrac{\sin\beta}{\beta}\right)^2$; it vanishes for $\beta=m\pi$ ($m\neq0$), i.e. $a\sin\theta=m\lambda$; the central maximum is twice as wide as the others.
+- id: reticolo
+  topic: radiazione-materia
+  latex: "d\\sin\\theta=m\\lambda\\quad(m=0,\\pm1,\\pm2,\\dots),\\qquad \\Delta\\theta\\simeq\\frac{\\lambda}{Nd\\cos\\theta}"
+  label:
+    it: 'Reticolo di diffrazione'
+    en: 'Diffraction grating'
+  symbols:
+    it: "$d$ passo del reticolo, $N$ fenditure illuminate, $m$ ordine, $\\Delta\\theta$ larghezza del massimo."
+    en: "$d$ grating pitch, $N$ illuminated slits, $m$ order, $\\Delta\\theta$ width of the maximum."
+  usage:
+    it: "I massimi sono più stretti con $N$ grande: il reticolo separa lunghezze d'onda vicine."
+    en: 'Maxima are narrower for large $N$: the grating separates close wavelengths.'
+  derivation:
+    it: |-
+      Fenditure a passo $d$: due vicine hanno differenza di cammino $d\sin\theta$.
+
+      Massimi principali quando tutte le onde sono in fase: $d\sin\theta=m\lambda$ (come in Young).
+
+      Le $N$ onde sommate annullano l'intensità al primo zero accanto a un massimo: $Nd\cos\theta\,\Delta\theta\simeq\lambda$, dove i massimi sono tanto più stretti quanto $N$ è grande.
+    en: |-
+      Slits with pitch $d$: two neighbouring ones have path difference $d\sin\theta$.
+
+      Principal maxima when all the waves are in phase: $d\sin\theta=m\lambda$ (as in Young).
+
+      The $N$ summed waves cancel at the first zero beside a maximum: $Nd\cos\theta\,\Delta\theta\simeq\lambda$, so maxima are narrower the larger $N$ is.
+- id: rayleigh
+  topic: radiazione-materia
+  latex: "\\theta_{\\min}=1{,}22\\,\\frac{\\lambda}{D}"
+  label:
+    it: "Potere risolutivo di un'apertura circolare (criterio di Rayleigh)"
+    en: 'Resolving power of a circular aperture (Rayleigh criterion)'
+  symbols:
+    it: "$D$ diametro dell'apertura, $\\lambda$ lunghezza d'onda, $\\theta_{\\min}$ separazione angolare minima di due sorgenti."
+    en: "$D$ aperture diameter, $\\lambda$ wavelength, $\\theta_{\\min}$ minimum angular separation of two sources."
+  usage:
+    it: "Per la fenditura rettangolare vale $\\theta_{\\min}=\\lambda/a$ (primo minimo)."
+    en: "For a rectangular slit $\\theta_{\\min}=\\lambda/a$ (first minimum)."
+  derivation:
+    it: |-
+      La diffrazione da apertura circolare dà un disco di Airy: il primo minimo è a $\sin\theta=1{,}22\,\lambda/D$ (zero di $J_1$ in $3{,}83/\pi$).
+
+      Due immagini sono risolte se il massimo di una cade sul primo minimo dell'altra: $\theta_{\min}=1{,}22\,\dfrac\lambda D$.
+
+      Per la fenditura il primo minimo è $a\sin\theta=\lambda$ (vedi diffrazione di Fraunhofer), da cui $\theta_{\min}\simeq\lambda/a$.
+    en: |-
+      Diffraction from a circular aperture gives an Airy disc: the first minimum is at $\sin\theta=1.22\,\lambda/D$ (zero of $J_1$ at $3.83/\pi$).
+
+      Two images are resolved if the maximum of one falls on the first minimum of the other: $\theta_{\min}=1.22\,\dfrac\lambda D$.
+
+      For the slit the first minimum is $a\sin\theta=\lambda$ (see Fraunhofer diffraction), giving $\theta_{\min}\simeq\lambda/a$.
 - id: gamma
   topic: fisica-moderna
   latex: \beta = \frac{v}{c},\qquad \gamma = \frac{1}{\sqrt{1-\beta^2}}
@@ -986,6 +3414,19 @@
   label:
     it: Invarianti del campo elettromagnetico
     en: Invariants of the electromagnetic field
+  derivation:
+    it: |-
+      Per un boost lungo $x$ le componenti parallele non cambiano, quelle perpendicolari si mescolano: $E'_\perp=\gamma(\vec E+\vec v\times\vec B)_\perp$ e $B'_\perp=\gamma\left(\vec B-\vec v\times\vec E/c^2\right)_\perp$.
+
+      Calcolando $\vec E'\cdot\vec B'$ e $E'^2-c^2B'^2$ i termini con $\gamma$ e $\beta$ si compensano ($\gamma^2(1-\beta^2)=1$).
+
+      Restano uguali a $\vec E\cdot\vec B$ ed $E^2-c^2B^2$: se $\vec E\perp\vec B$ in un riferimento, lo sono in tutti; un campo puramente elettrico non si trasforma mai in un campo puramente magnetico.
+    en: |-
+      For a boost along $x$ the parallel components do not change, the perpendicular ones mix: $E'_\perp=\gamma(\vec E+\vec v\times\vec B)_\perp$ and $B'_\perp=\gamma\left(\vec B-\vec v\times\vec E/c^2\right)_\perp$.
+
+      Computing $\vec E'\cdot\vec B'$ and $E'^2-c^2B'^2$ the terms with $\gamma$ and $\beta$ cancel ($\gamma^2(1-\beta^2)=1$).
+
+      They remain equal to $\vec E\cdot\vec B$ and $E^2-c^2B^2$: if $\vec E\perp\vec B$ in one frame, they are in all frames; a purely electric field never turns into a purely magnetic one.
 - id: meissner
   topic: fisica-moderna
   latex: \rho = 0\ \ (T<T_c),\qquad \vec B_{\text{int}} = 0\ \ (\chi_m = -1)
@@ -998,18 +3439,116 @@
   label:
     it: Campo critico (relazione empirica)
     en: Critical field (empirical relation)
+- id: dilatazione
+  topic: fisica-moderna
+  latex: "\\Delta t=\\gamma\\,\\Delta t_0,\\qquad L=\\frac{L_0}{\\gamma}"
+  label:
+    it: 'Dilatazione dei tempi e contrazione delle lunghezze'
+    en: 'Time dilation and length contraction'
+  symbols:
+    it: "$\\Delta t_0$ tempo proprio (misurato da un solo orologio nel suo riferimento), $L_0$ lunghezza propria (a riposo), $\\gamma$ fattore di Lorentz."
+    en: "$\\Delta t_0$ proper time (measured by one clock in its own frame), $L_0$ proper length (at rest), $\\gamma$ Lorentz factor."
+  pitfall:
+    it: "Il tempo proprio è l'intervallo tra due eventi nello stesso punto del riferimento: va identificato prima di applicare la formula."
+    en: 'The proper time is the interval between two events at the same point of the frame: identify it before applying the formula.'
+  derivation:
+    it: |-
+      Orologio a luce: un impulso fa $\Delta t_0=2h/c$ andata e ritorno tra due specchi a distanza $h$, perpendicolari al moto.
+
+      Nel riferimento in cui l'orologio si muove con $v$, il cammino è obliquo: $\left(\dfrac{c\Delta t}2\right)^2=h^2+\left(\dfrac{v\Delta t}2\right)^2$, da cui $\Delta t=\dfrac{2h/c}{\sqrt{1-\beta^2}}=\gamma\Delta t_0$.
+
+      Un'asta di lunghezza propria $L_0$ attraversa un osservatore in $\Delta t_0'=L_0/v$ (nel suo riferimento); nel riferimento dell'osservatore è $\Delta t_0=L/v$ il tempo proprio, quindi $L=L_0/\gamma$.
+    en: |-
+      Light clock: a pulse takes $\Delta t_0=2h/c$ for the round trip between two mirrors a distance $h$ apart, perpendicular to the motion.
+
+      In the frame where the clock moves with $v$, the path is oblique: $\left(\dfrac{c\Delta t}2\right)^2=h^2+\left(\dfrac{v\Delta t}2\right)^2$, giving $\Delta t=\dfrac{2h/c}{\sqrt{1-\beta^2}}=\gamma\Delta t_0$.
+
+      A rod of proper length $L_0$ passes an observer in $\Delta t_0'=L_0/v$ (in its own frame); in the observer's frame the proper time is $\Delta t_0=L/v$, so $L=L_0/\gamma$.
+- id: comp-vel
+  topic: fisica-moderna
+  latex: "u_x=\\frac{u_x'+v}{1+u_x'v/c^2},\\qquad u_x'=\\frac{u_x-v}{1-u_xv/c^2}"
+  label:
+    it: 'Composizione relativistica delle velocità'
+    en: 'Relativistic velocity addition'
+  usage:
+    it: "Con $u'_x=c$ si ottiene $u_x=c$: la velocità della luce è la stessa in tutti i riferimenti."
+    en: "With $u'_x=c$ one gets $u_x=c$: the speed of light is the same in all frames."
+  derivation:
+    it: |-
+      Dalle trasformazioni di Lorentz $dx=\gamma(dx'+v\,dt')$ e $dt=\gamma(dt'+v\,dx'/c^2)$.
+
+      $u_x=\dfrac{dx}{dt}=\dfrac{dx'+v\,dt'}{dt'+v\,dx'/c^2}=\dfrac{u_x'+v}{1+u_x'v/c^2}$ (dividendo numeratore e denominatore per $dt'$).
+
+      L'inversa si ottiene scambiando i ruoli dei riferimenti ($v\to-v$).
+    en: |-
+      From the Lorentz transformations $dx=\gamma(dx'+v\,dt')$ and $dt=\gamma(dt'+v\,dx'/c^2)$.
+
+      $u_x=\dfrac{dx}{dt}=\dfrac{dx'+v\,dt'}{dt'+v\,dx'/c^2}=\dfrac{u_x'+v}{1+u_x'v/c^2}$ (dividing numerator and denominator by $dt'$).
+
+      The inverse follows by exchanging the roles of the frames ($v\to-v$).
+- id: energia-rel
+  topic: fisica-moderna
+  latex: "E=\\gamma mc^2,\\quad \\vec p=\\gamma m\\vec v,\\quad E^2=(pc)^2+(mc^2)^2,\\quad K=(\\gamma-1)mc^2"
+  label:
+    it: 'Energia e quantità di moto relativistiche'
+    en: 'Relativistic energy and momentum'
+  symbols:
+    it: '$m$ massa a riposo, $mc^2$ energia a riposo, $K$ energia cinetica.'
+    en: '$m$ rest mass, $mc^2$ rest energy, $K$ kinetic energy.'
+  usage:
+    it: "Per particelle senza massa $E=pc$ (fotone: $p=E/c$). Per $v\\ll c$, $K\\simeq\\tfrac12mv^2$."
+    en: "For massless particles $E=pc$ (photon: $p=E/c$). For $v\\ll c$, $K\\simeq\\tfrac12mv^2$."
+  derivation:
+    it: |-
+      Con $\vec p=\gamma m\vec v$ e $E=\gamma mc^2$: $E^2-(pc)^2=\gamma^2m^2c^4\left(1-\dfrac{v^2}{c^2}\right)=m^2c^4$.
+
+      Energia cinetica: $K=E-mc^2=(\gamma-1)mc^2$.
+
+      Per $\beta\ll1$: $\gamma\simeq1+\tfrac12\beta^2$, quindi $K\simeq\tfrac12mv^2$ (limite classico).
+    en: |-
+      With $\vec p=\gamma m\vec v$ and $E=\gamma mc^2$: $E^2-(pc)^2=\gamma^2m^2c^4\left(1-\dfrac{v^2}{c^2}\right)=m^2c^4$.
+
+      Kinetic energy: $K=E-mc^2=(\gamma-1)mc^2$.
+
+      For $\beta\ll1$: $\gamma\simeq1+\tfrac12\beta^2$, so $K\simeq\tfrac12mv^2$ (classical limit).
 - id: media
   topic: laboratorio-misura
   latex: \bar x = \frac{1}{N}\sum_{i=1}^N x_i
   label:
     it: Valor medio
     en: Mean value
+  derivation:
+    it: |-
+      Si cerca il valore $\bar x$ che minimizza $S(\bar x)=\sum_i(x_i-\bar x)^2$.
+
+      $\dfrac{dS}{d\bar x}=-2\sum_i(x_i-\bar x)=0$.
+
+      $\bar x=\dfrac1N\sum_{i=1}^Nx_i$: la media aritmetica è la stima di minimi quadrati del valore vero.
+    en: |-
+      Look for the value $\bar x$ that minimises $S(\bar x)=\sum_i(x_i-\bar x)^2$.
+
+      $\dfrac{dS}{d\bar x}=-2\sum_i(x_i-\bar x)=0$.
+
+      $\bar x=\dfrac1N\sum_{i=1}^Nx_i$: the arithmetic mean is the least-squares estimate of the true value.
 - id: dev-std
   topic: laboratorio-misura
   latex: \sigma_x = \sqrt{\frac{1}{N-1}\sum_{i=1}^N (x_i-\bar x)^2},\qquad \sigma_{\bar x} = \frac{\sigma_x}{\sqrt N}
   label:
     it: Deviazione standard campionaria ed errore sulla media
     en: Sample standard deviation and error on the mean
+  derivation:
+    it: |-
+      Le deviazioni dalla media $x_i-\bar x$ sono $N$ ma vincolate ($\sum(x_i-\bar x)=0$): solo $N-1$ sono indipendenti, perciò si divide per $N-1$ (correzione di Bessel) per avere una stima non distorta di $\sigma^2$.
+
+      La media è somma di $N$ misure indipendenti divisa per $N$: $\sigma_{\bar x}^2=\dfrac{N\sigma_x^2}{N^2}=\dfrac{\sigma_x^2}{N}$.
+
+      Quindi $\sigma_{\bar x}=\sigma_x/\sqrt N$: per dimezzare l'incertezza servono quattro volte più misure.
+    en: |-
+      The deviations from the mean $x_i-\bar x$ are $N$ but constrained ($\sum(x_i-\bar x)=0$): only $N-1$ are independent, so one divides by $N-1$ (Bessel's correction) to get an unbiased estimate of $\sigma^2$.
+
+      The mean is a sum of $N$ independent measurements divided by $N$: $\sigma_{\bar x}^2=\dfrac{N\sigma_x^2}{N^2}=\dfrac{\sigma_x^2}{N}$.
+
+      Hence $\sigma_{\bar x}=\sigma_x/\sqrt N$: to halve the uncertainty you need four times as many measurements.
 - id: chebyshev
   topic: laboratorio-misura
   latex: P\left(|x-\mu|\ge k\sigma\right)\le\frac{1}{k^2}
@@ -1025,21 +3564,130 @@
   note:
     it: "Stima dell'errore massimo: $\\Delta f = \\sum_i\\left|\\frac{\\partial f}{\\partial x_i}\\right|\\Delta x_i$."
     en: "Maximum-error estimate: $\\Delta f = \\sum_i\\left|\\frac{\\partial f}{\\partial x_i}\\right|\\Delta x_i$."
+  derivation:
+    it: |-
+      Per una grandezza $f(x_1,\dots,x_n)$ con piccoli scarti $\delta x_i$ si sviluppa al primo ordine: $\delta f\simeq\sum_i\dfrac{\partial f}{\partial x_i}\delta x_i$.
+
+      Elevando al quadrato e mediando, per grandezze indipendenti i termini misti hanno media nulla: $\langle\delta f^2\rangle=\sum_i\left(\dfrac{\partial f}{\partial x_i}\right)^2\langle\delta x_i^2\rangle$.
+
+      Cioè $\sigma_f^2=\sum_i\left(\dfrac{\partial f}{\partial x_i}\right)^2\sigma_i^2$. Se $f=x^ay^b$, $\left(\dfrac{\sigma_f}{f}\right)^2=a^2\left(\dfrac{\sigma_x}x\right)^2+b^2\left(\dfrac{\sigma_y}y\right)^2$.
+    en: |-
+      For a quantity $f(x_1,\dots,x_n)$ with small deviations $\delta x_i$ expand to first order: $\delta f\simeq\sum_i\dfrac{\partial f}{\partial x_i}\delta x_i$.
+
+      Squaring and averaging, for independent quantities the cross terms average to zero: $\langle\delta f^2\rangle=\sum_i\left(\dfrac{\partial f}{\partial x_i}\right)^2\langle\delta x_i^2\rangle$.
+
+      That is, $\sigma_f^2=\sum_i\left(\dfrac{\partial f}{\partial x_i}\right)^2\sigma_i^2$. If $f=x^ay^b$, $\left(\dfrac{\sigma_f}{f}\right)^2=a^2\left(\dfrac{\sigma_x}x\right)^2+b^2\left(\dfrac{\sigma_y}y\right)^2$.
 - id: media-pesata
   topic: laboratorio-misura
   latex: \bar x = \frac{\sum_i x_i/\sigma_i^2}{\sum_i 1/\sigma_i^2},\qquad \sigma_{\bar x} = \frac{1}{\sqrt{\sum_i 1/\sigma_i^2}}
   label:
     it: Media pesata
     en: Weighted mean
+  derivation:
+    it: |-
+      Misure indipendenti $x_i$ con incertezze $\sigma_i$: si minimizza $\chi^2(\bar x)=\sum_i\dfrac{(x_i-\bar x)^2}{\sigma_i^2}$.
+
+      $\dfrac{d\chi^2}{d\bar x}=0$ dà $\sum_i\dfrac{x_i-\bar x}{\sigma_i^2}=0$, quindi $\bar x=\dfrac{\sum x_i/\sigma_i^2}{\sum1/\sigma_i^2}$: peso $w_i=1/\sigma_i^2$.
+
+      Per la propagazione, $\sigma_{\bar x}^2=\sum_i\left(\dfrac{w_i}{\sum w}\right)^2\sigma_i^2=\dfrac1{\sum w}$, cioè $\sigma_{\bar x}=1/\sqrt{\sum1/\sigma_i^2}$.
+    en: |-
+      Independent measurements $x_i$ with uncertainties $\sigma_i$: minimise $\chi^2(\bar x)=\sum_i\dfrac{(x_i-\bar x)^2}{\sigma_i^2}$.
+
+      $\dfrac{d\chi^2}{d\bar x}=0$ gives $\sum_i\dfrac{x_i-\bar x}{\sigma_i^2}=0$, so $\bar x=\dfrac{\sum x_i/\sigma_i^2}{\sum1/\sigma_i^2}$: weight $w_i=1/\sigma_i^2$.
+
+      By propagation, $\sigma_{\bar x}^2=\sum_i\left(\dfrac{w_i}{\sum w}\right)^2\sigma_i^2=\dfrac1{\sum w}$, i.e. $\sigma_{\bar x}=1/\sqrt{\sum1/\sigma_i^2}$.
 - id: minimi-quadrati
   topic: laboratorio-misura
   latex: b = \frac{N\sum x_iy_i - \sum x_i\sum y_i}{\Delta},\quad a = \frac{\sum x_i^2\sum y_i - \sum x_i\sum x_iy_i}{\Delta},\quad \Delta = N\sum x_i^2-\left(\sum x_i\right)^2
   label:
     it: 'Minimi quadrati: retta y = a + b x (incertezze uguali su y)'
     en: 'Least squares: line y = a + b x (equal uncertainties on y)'
+  derivation:
+    it: |-
+      Si minimizza $S(a,b)=\sum_i(y_i-a-bx_i)^2$.
+
+      Le condizioni $\partial S/\partial a=0$ e $\partial S/\partial b=0$ danno le equazioni normali: $\sum y_i=Na+b\sum x_i$ e $\sum x_iy_i=a\sum x_i+b\sum x_i^2$.
+
+      Risolvendo il sistema $2\times2$ (determinante $\Delta=N\sum x_i^2-(\sum x_i)^2$) si ottengono $b=\dfrac{N\sum x_iy_i-\sum x_i\sum y_i}{\Delta}$ e $a=\dfrac{\sum x_i^2\sum y_i-\sum x_i\sum x_iy_i}{\Delta}$.
+    en: |-
+      Minimise $S(a,b)=\sum_i(y_i-a-bx_i)^2$.
+
+      The conditions $\partial S/\partial a=0$ and $\partial S/\partial b=0$ give the normal equations: $\sum y_i=Na+b\sum x_i$ and $\sum x_iy_i=a\sum x_i+b\sum x_i^2$.
+
+      Solving the $2\times2$ system (determinant $\Delta=N\sum x_i^2-(\sum x_i)^2$) one obtains $b=\dfrac{N\sum x_iy_i-\sum x_i\sum y_i}{\Delta}$ and $a=\dfrac{\sum x_i^2\sum y_i-\sum x_i\sum x_iy_i}{\Delta}$.
 - id: confronto
   topic: laboratorio-misura
   latex: \text{scarto relativo} = \frac{|x_{mis}-x_{rif}|}{|x_{rif}|},\qquad t = \frac{|x_1-x_2|}{\sqrt{\sigma_1^2+\sigma_2^2}}
+  latexEn: "\\text{relative deviation} = \\frac{|x_{mis}-x_{rif}|}{|x_{rif}|},\\qquad t = \\frac{|x_1-x_2|}{\\sqrt{\\sigma_1^2+\\sigma_2^2}}"
   label:
     it: Confronto tra misure
     en: Comparison of measurements
+- id: gauss
+  topic: laboratorio-misura
+  latex: "p(x)=\\frac{1}{\\sigma\\sqrt{2\\pi}}\\,e^{-(x-\\mu)^2/(2\\sigma^2)},\\qquad P(|x-\\mu|<k\\sigma)=68{,}3\\%,\\ 95{,}4\\%,\\ 99{,}7\\%\\ \\ (k=1,2,3)"
+  label:
+    it: 'Distribuzione normale (gaussiana)'
+    en: 'Normal (Gaussian) distribution'
+  symbols:
+    it: "$\\mu$ valor medio, $\\sigma$ deviazione standard, $p(x)\\,dx$ probabilità di trovare un valore in $dx$."
+    en: "$\\mu$ mean, $\\sigma$ standard deviation, $p(x)\\,dx$ probability of finding a value in $dx$."
+  usage:
+    it: "Gli errori casuali di molte misure sono ben descritti da questa distribuzione: l'intervallo $\\pm\\sigma$ contiene il 68% delle misure."
+    en: "Random errors of many measurements are well described by this distribution: the interval $\\pm\\sigma$ contains 68% of the measurements."
+- id: chi2
+  topic: laboratorio-misura
+  latex: "\\chi^2=\\sum_{i=1}^N\\left(\\frac{y_i-f(x_i)}{\\sigma_i}\\right)^2,\\qquad \\nu=N-p,\\qquad \\chi^2_{\\text{rid}}=\\frac{\\chi^2}{\\nu}\\simeq1"
+  latexEn: "\\chi^2=\\sum_{i=1}^N\\left(\\frac{y_i-f(x_i)}{\\sigma_i}\\right)^2,\\qquad \\nu=N-p,\\qquad \\chi^2_{\\text{red}}=\\frac{\\chi^2}{\\nu}\\simeq1"
+  label:
+    it: "Chi quadro e bontà dell'adattamento"
+    en: 'Chi-squared and goodness of fit'
+  symbols:
+    it: "$f$ funzione del modello con $p$ parametri liberi, $\\sigma_i$ incertezze, $\\nu$ gradi di libertà."
+    en: "$f$ model function with $p$ free parameters, $\\sigma_i$ uncertainties, $\\nu$ degrees of freedom."
+  usage:
+    it: "$\\chi^2_{\\text{rid}}\\simeq1$: modello compatibile con i dati; $\\gg1$: modello sbagliato o errori sottostimati; $\\ll1$: errori sovrastimati."
+    en: "$\\chi^2_{\\text{red}}\\simeq1$: model compatible with the data; $\\gg1$: wrong model or underestimated errors; $\\ll1$: overestimated errors."
+- id: risoluzione
+  topic: laboratorio-misura
+  latex: "\\sigma=\\frac{\\Delta}{\\sqrt{12}}\\simeq0{,}29\\,\\Delta"
+  label:
+    it: "Incertezza di lettura (risoluzione $\\Delta$)"
+    en: "Reading uncertainty (resolution $\\Delta$)"
+  symbols:
+    it: "$\\Delta$ ampiezza dell'intervallo entro cui la lettura è indistinguibile (ultima cifra, tacca)."
+    en: "$\\Delta$ width of the interval within which the reading is indistinguishable (last digit, scale division)."
+  derivation:
+    it: |-
+      Il valore vero cade con uguale probabilità in un intervallo di larghezza $\Delta$: distribuzione uniforme con densità $1/\Delta$ attorno al valore letto.
+
+      $\sigma^2=\int_{-\Delta/2}^{\Delta/2}x^2\dfrac{dx}{\Delta}=\dfrac{\Delta^2}{12}$.
+
+      $\sigma=\Delta/\sqrt{12}\simeq0{,}29\,\Delta$ (spesso si usa semplicemente $\Delta/2$ come incertezza massima).
+    en: |-
+      The true value falls with equal probability in an interval of width $\Delta$: a uniform distribution with density $1/\Delta$ around the reading.
+
+      $\sigma^2=\int_{-\Delta/2}^{\Delta/2}x^2\dfrac{dx}{\Delta}=\dfrac{\Delta^2}{12}$.
+
+      $\sigma=\Delta/\sqrt{12}\simeq0.29\,\Delta$ (often $\Delta/2$ is simply used as the maximum uncertainty).
+- id: incertezze-retta
+  topic: laboratorio-misura
+  latex: "\\sigma_b=\\sigma_y\\sqrt{\\frac{N}{\\Delta}},\\qquad \\sigma_a=\\sigma_y\\sqrt{\\frac{\\sum x_i^2}{\\Delta}},\\qquad \\sigma_y^2=\\frac{1}{N-2}\\sum_i(y_i-a-bx_i)^2"
+  label:
+    it: 'Incertezze sui parametri della retta ai minimi quadrati'
+    en: 'Uncertainties on the least-squares line parameters'
+  symbols:
+    it: "$\\Delta=N\\sum x_i^2-(\\sum x_i)^2$ come nella formula dei minimi quadrati; $\\sigma_y$ incertezza (uguale) sui $y_i$, stimata dai residui se ignota."
+    en: "$\\Delta=N\\sum x_i^2-(\\sum x_i)^2$ as in the least-squares formula; $\\sigma_y$ (equal) uncertainty on the $y_i$, estimated from the residuals if unknown."
+  derivation:
+    it: |-
+      $b=\dfrac{N\sum x_iy_i-\sum x_i\sum y_i}{\Delta}$ è lineare nei $y_i$: $b=\sum_ic_iy_i$ con $c_i=\dfrac{Nx_i-\sum x_j}{\Delta}$.
+
+      Per propagazione (indipendenti) $\sigma_b^2=\sigma_y^2\sum c_i^2$, con $\sum c_i^2=\dfrac{N\Delta}{\Delta^2}=\dfrac N\Delta$.
+
+      Analogamente per $a$ si ottiene $\sum x_i^2/\Delta$. Si divide per $N-2$ nei residui perché due gradi di libertà servono per $a$ e $b$.
+    en: |-
+      $b=\dfrac{N\sum x_iy_i-\sum x_i\sum y_i}{\Delta}$ is linear in the $y_i$: $b=\sum_ic_iy_i$ with $c_i=\dfrac{Nx_i-\sum x_j}{\Delta}$.
+
+      By propagation (independent) $\sigma_b^2=\sigma_y^2\sum c_i^2$, with $\sum c_i^2=\dfrac{N\Delta}{\Delta^2}=\dfrac N\Delta$.
+
+      Likewise for $a$ one gets $\sum x_i^2/\Delta$. The residuals are divided by $N-2$ because two degrees of freedom are used for $a$ and $b$.
