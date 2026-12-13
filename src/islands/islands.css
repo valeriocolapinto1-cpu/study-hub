@@ -544,6 +544,9 @@ textarea.sh-input {
 .ex-status--risolto {
   color: var(--success);
 }
+.ex-status--inprogress {
+  color: var(--accent-strong);
+}
 .ex-kind::before,
 .ex-status::before {
   content: '·';

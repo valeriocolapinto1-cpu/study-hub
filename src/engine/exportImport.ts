@@ -29,6 +29,8 @@ import {
 } from './storage';
 import { MIGRATIONS_AREA } from './migrate';
 import { STUDIED_AREA, loadStudied, mergeStudied, sanitizeStudied } from './studied';
+import { EXSTATE_AREA } from './exstate';
+import { mergeExstate, sanitizeExstate } from './exstate-data';
 
 export const EXPORT_FORMAT = 'study-hub';
 export const EXPORT_VERSION = 1;
@@ -104,6 +106,8 @@ function sanitizeArea(area: string, value: unknown): unknown {
       return sanitizeExamState(value);
     case STUDIED_AREA:
       return sanitizeStudied(value);
+    case EXSTATE_AREA:
+      return sanitizeExstate(value);
     default:
       return value;
   }
@@ -172,6 +176,8 @@ export function mergeArea(area: string, local: unknown, incoming: unknown): unkn
       return mergeExam(sanitizeExamState(local), sanitizeExamState(incoming));
     case STUDIED_AREA:
       return mergeStudied(sanitizeStudied(local), sanitizeStudied(incoming));
+    case EXSTATE_AREA:
+      return mergeExstate(sanitizeExstate(local), sanitizeExstate(incoming));
     case 'examDates':
       return typeof local === 'object' && typeof incoming === 'object'
         ? { ...(incoming as object), ...(local as object) }
