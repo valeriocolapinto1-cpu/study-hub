@@ -102,3 +102,108 @@ describe('stato dell’esercizio in corso', () => {
     expect(Object.keys(X.buildExport().data)).toContain('sh:v1:c:exstate');
   });
 });
+
+describe('lettura leggera del lettore di esercizi', () => {
+  it('valori corrotti nel file diventano quelli iniziali, senza lanciare', () => {
+    for (const bad of [
+      'x',
+      5,
+      null,
+      [],
+      { items: 3 },
+      { items: [] },
+      { items: { a: 4 } },
+      { items: { a: [] } },
+    ]) {
+      S.write('c', 'exstate', bad);
+      expect(E.loadExerciseState('c', 'a')).toBeNull();
+    }
+    S.write('c', 'exstate', {
+      v: 1,
+      items: {
+        a: {
+          at: 'ieri',
+          fields: 'x',
+          picked: 'y',
+          hints: -3,
+          revealed: 'sei',
+          checked: 1,
+          seed: 1.5,
+          self: 3,
+        },
+      },
+    });
+    expect(E.loadExerciseState('c', 'a')).toEqual({
+      at: 1,
+      fields: [],
+      picked: [],
+      hints: 0,
+      revealed: 0,
+      checked: false,
+    });
+    S.write('c', 'exstate', {
+      v: 1,
+      items: {
+        a: {
+          at: 9,
+          fields: ['1', 2, '3'],
+          picked: [0, 2.5, -1, 'z', 3],
+          hints: 99,
+          revealed: 4,
+          checked: true,
+          seed: 0,
+          self: 0.5,
+        },
+      },
+    });
+    expect(E.loadExerciseState('c', 'a')).toEqual({
+      at: 9,
+      fields: ['1', '', '3'],
+      picked: [0, 3],
+      hints: 50,
+      revealed: 4,
+      checked: true,
+      seed: 0,
+      self: 0.5,
+    });
+  });
+
+  it('salvare su un file corrotto riparte da zero; esercizi con valori fuori misura', () => {
+    S.write('c', 'exstate', 'rotto');
+    E.saveExerciseState('c', 'a', st(), 5);
+    expect(Object.keys(D.loadExstate('c').items)).toEqual(['a']);
+    S.write('c', 'exstate', { v: 1, items: [] });
+    E.saveExerciseState('c', 'b', st(), 6);
+    expect(Object.keys(D.loadExstate('c').items)).toEqual(['b']);
+    E.saveExerciseState('c', 'inesistente', null);
+    expect(Object.keys(D.loadExstate('c').items)).toEqual(['b']);
+  });
+
+  it('versione rigorosa: campi, scelte e semi fuori misura', () => {
+    expect(D.sanitizeExerciseState({ at: 1, fields: 'x', picked: 'y', seed: 2 ** 33, self: 1 })).toEqual({
+      at: 1,
+      fields: [],
+      picked: [],
+      hints: 0,
+      revealed: 0,
+      checked: false,
+      self: 1,
+    });
+    expect(D.sanitizeExerciseState({ at: 1, seed: 7, hints: 3.9, revealed: NaN })).toMatchObject({
+      seed: 7,
+      hints: 3,
+      revealed: 0,
+    });
+    expect(D.sanitizeExerciseState([])).toBeNull();
+    // un id vuoto non è un esercizio
+    expect(Object.keys(D.sanitizeExstate({ items: { '': { at: 1 }, ok: { at: 2 } } }).items)).toEqual(['ok']);
+  });
+
+  it('fusione: nessun esercizio in comune e uno più recente da entrambe le parti', () => {
+    const a = D.sanitizeExstate({ items: { x: { at: 5, hints: 1 } } });
+    const b = D.sanitizeExstate({ items: { x: { at: 2, hints: 2 }, y: { at: 1 } } });
+    const m = D.mergeExstate(a, b);
+    expect(m.items['x']!.hints).toBe(1);
+    expect(Object.keys(m.items).sort()).toEqual(['x', 'y']);
+  });
+});
