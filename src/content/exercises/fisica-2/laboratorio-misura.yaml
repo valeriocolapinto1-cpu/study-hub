@@ -218,3 +218,128 @@
       value: 9.954596
       unit: 'ms'
   origin: originale
+# Livello 3 (revisione di dicembre 2026): più passaggi, scelta del metodo, casi limite; valori verificati in tests/unit/fisica-2/livello-3.test.ts
+- id: f2-l3-lm-1
+  topic: laboratorio-misura
+  objectives:
+    - laboratorio-misura.3
+    - laboratorio-misura.4
+  difficulty: 3
+  kind: static
+  statement:
+    it: 'Si misura la resistenza di un resistore con il metodo volt-amperometrico: $V=(12{,}00\pm0{,}05)\,\mathrm{V}$ e $I=(2{,}50\pm0{,}02)\,\mathrm{A}$ (errori indipendenti). Calcola $R_1=V/I$ e la sua incertezza. Un secondo metodo (ponte) dà $R_2=(4{,}95\pm0{,}04)\,\Omega$. Calcola: l''incertezza $\sigma_{R_1}$; la media pesata $\bar R$ delle due misure e la sua incertezza; il parametro di compatibilità $t=|R_1-R_2|/\sqrt{\sigma_1^2+\sigma_2^2}$, e dì se le misure sono compatibili (criterio $t<2$).'
+    en: 'The resistance of a resistor is measured by the voltmeter-ammeter method: $V=(12.00\pm0.05)\,\mathrm{V}$ and $I=(2.50\pm0.02)\,\mathrm{A}$ (independent errors). Compute $R_1=V/I$ and its uncertainty. A second method (bridge) gives $R_2=(4.95\pm0.04)\,\Omega$. Find: the uncertainty $\sigma_{R_1}$; the weighted mean $\bar R$ of the two measurements and its uncertainty; the compatibility parameter $t=|R_1-R_2|/\sqrt{\sigma_1^2+\sigma_2^2}$, and say whether the measurements are compatible (criterion $t<2$).'
+  steps:
+    - title:
+        it: Valore e propagazione
+        en: Value and propagation
+      body:
+        it: '$R_1=\dfrac{V}{I}=4{,}800\,\Omega$. Per un quoziente di grandezze indipendenti si sommano in quadratura le incertezze relative: $\dfrac{\sigma_R}{R}=\sqrt{\Big(\dfrac{0{,}05}{12}\Big)^2+\Big(\dfrac{0{,}02}{2{,}5}\Big)^2}=\sqrt{1{,}736\cdot10^{-5}+6{,}4\cdot10^{-5}}\approx9{,}02\cdot10^{-3}$, quindi $\sigma_{R_1}\approx0{,}0433\,\Omega$. Domina la misura di corrente (0,8 % contro 0,4 %).'
+        en: '$R_1=\dfrac{V}{I}=4.800\,\Omega$. For a quotient of independent quantities the relative uncertainties add in quadrature: $\dfrac{\sigma_R}{R}=\sqrt{\Big(\dfrac{0.05}{12}\Big)^2+\Big(\dfrac{0.02}{2.5}\Big)^2}=\sqrt{1.736\cdot10^{-5}+6.4\cdot10^{-5}}\approx9.02\cdot10^{-3}$, so $\sigma_{R_1}\approx0.0433\,\Omega$. The current measurement dominates (0.8 % against 0.4 %).'
+    - title:
+        it: Compatibilità
+        en: Compatibility
+      body:
+        it: '$t=\dfrac{|4{,}800-4{,}950|}{\sqrt{0{,}0433^2+0{,}04^2}}=\dfrac{0{,}150}{0{,}0589}\approx2{,}54$. Con il criterio $t<2$ le due misure **non sono compatibili**: la differenza è $2{,}5$ volte la sua incertezza, evento che per errori solo casuali avrebbe probabilità $\approx1\,\%$. Si sospetta un errore sistematico (per es. resistenza degli strumenti nel metodo V-I): fare la media pesata sarebbe formalmente possibile, ma non è fisicamente giustificato.'
+        en: '$t=\dfrac{|4.800-4.950|}{\sqrt{0.0433^2+0.04^2}}=\dfrac{0.150}{0.0589}\approx2.54$. With the criterion $t<2$ the two measurements are **not compatible**: the difference is $2.5$ times its uncertainty, an event that for purely random errors would have probability $\approx1\,\%$. A systematic error is suspected (e.g. instrument resistance in the V–I method): the weighted mean is formally possible, but not physically justified.'
+    - title:
+        it: Media pesata
+        en: Weighted mean
+      body:
+        it: 'Pesi $w_i=1/\sigma_i^2$: $w_1=533{,}4\,\Omega^{-2}$, $w_2=625\,\Omega^{-2}$. $\bar R=\dfrac{w_1R_1+w_2R_2}{w_1+w_2}=\dfrac{2560{,}3+3093{,}8}{1158{,}4}\approx4{,}880\,\Omega$ e $\sigma_{\bar R}=\dfrac{1}{\sqrt{w_1+w_2}}\approx0{,}0294\,\Omega$. Il risultato cade fra i due valori, più vicino a quello con incertezza minore.'
+        en: 'Weights $w_i=1/\sigma_i^2$: $w_1=533.4\,\Omega^{-2}$, $w_2=625\,\Omega^{-2}$. $\bar R=\dfrac{w_1R_1+w_2R_2}{w_1+w_2}=\dfrac{2560.3+3093.8}{1158.4}\approx4.880\,\Omega$ and $\sigma_{\bar R}=\dfrac{1}{\sqrt{w_1+w_2}}\approx0.0294\,\Omega$. The result falls between the two values, closer to the one with smaller uncertainty.'
+    - title:
+        it: Come scriverlo
+        en: How to write it
+      body:
+        it: Poiché le misure sono incompatibili, la media pesata $4{,}88\pm0{,}03\,\Omega$ non va riportata come risultato finale senza prima cercare l'errore sistematico; l'incertezza $0{,}03$ è inferiore a ciascuna delle due e darebbe una fiducia ingiustificata.
+        en: Since the measurements are incompatible, the weighted mean $4.88\pm0.03\,\Omega$ must not be reported as a final result without first looking for the systematic error; the uncertainty $0.03$ is smaller than each of the two and would give unjustified confidence.
+    - title:
+        it: Controllo
+        en: Check
+      body:
+        it: 'Controllo: la media pesata cade tra i due valori ($4{,}88$ tra $4{,}80$ e $4{,}95$), più vicina a quello più preciso, e la sua incertezza è minore di entrambe, come deve essere per una media di misure indipendenti.'
+        en: 'Check: the weighted mean lies between the two values, closer to the more precise one, and its uncertainty is smaller than both, as it must for independent measurements.'
+  answer:
+    - label:
+        it: $\sigma_{R_1}$
+        en: $\sigma_{R_1}$
+      value: 0.043296
+      unit: Ω
+    - label:
+        it: $\bar R$
+        en: $\bar R$
+      value: 4.8809
+      unit: Ω
+    - label:
+        it: $\sigma_{\bar R}$
+        en: $\sigma_{\bar R}$
+      value: 0.029381
+      unit: Ω
+    - label:
+        it: $t$
+        en: $t$
+      value: 2.5447
+  origin: originale
+- id: f2-l3-lm-2
+  topic: laboratorio-misura
+  objectives:
+    - laboratorio-misura.5
+    - laboratorio-misura.3
+  difficulty: 3
+  kind: static
+  statement:
+    it: 'Cinque misure di una grandezza $y$ in funzione di $x$ danno: $(x,y)=(1;\,2{,}1),\ (2;\,3{,}9),\ (3;\,6{,}2),\ (4;\,7{,}8),\ (5;\,10{,}1)$ (unità arbitrarie, incertezza su $x$ trascurabile e uguale su tutte le $y$, ignota). Esegui il fit lineare $y=mx+q$ con i minimi quadrati e calcola: la pendenza $m$ e l''intercetta $q$; la stima $\sigma_y$ dell''incertezza sulle $y$ dai residui; le incertezze $\sigma_m$ e $\sigma_q$.'
+    en: 'Five measurements of a quantity $y$ versus $x$ give: $(x,y)=(1;\,2.1),\ (2;\,3.9),\ (3;\,6.2),\ (4;\,7.8),\ (5;\,10.1)$ (arbitrary units, negligible uncertainty on $x$ and equal, unknown uncertainty on all $y$). Perform the linear fit $y=mx+q$ by least squares and find: the slope $m$ and intercept $q$; the estimate $\sigma_y$ of the uncertainty on $y$ from the residuals; the uncertainties $\sigma_m$ and $\sigma_q$.'
+  steps:
+    - title:
+        it: Somme necessarie
+        en: Required sums
+      body:
+        it: $n=5$, $\sum x=15$, $\sum y=30{,}1$, $\sum x^2=55$, $\sum xy=2{,}1+7{,}8+18{,}6+31{,}2+50{,}5=110{,}2$. Il determinante è $\Delta=n\sum x^2-(\sum x)^2=275-225=50$.
+        en: $n=5$, $\sum x=15$, $\sum y=30.1$, $\sum x^2=55$, $\sum xy=2.1+7.8+18.6+31.2+50.5=110.2$. The determinant is $\Delta=n\sum x^2-(\sum x)^2=275-225=50$.
+    - title:
+        it: Pendenza e intercetta
+        en: Slope and intercept
+      body:
+        it: 'Minimizzando $\sum(y_i-mx_i-q)^2$ si ottiene $m=\dfrac{n\sum xy-\sum x\sum y}{\Delta}=\dfrac{551-451{,}5}{50}=1{,}990$ e $q=\dfrac{\sum x^2\sum y-\sum x\sum xy}{\Delta}=\dfrac{1655{,}5-1653{,}0}{50}=0{,}050$. La retta passa per il baricentro $(\bar x,\bar y)=(3;\,6{,}02)$: $0{,}05+1{,}99\cdot3=6{,}02$ ✓.'
+        en: 'Minimising $\sum(y_i-mx_i-q)^2$ gives $m=\dfrac{n\sum xy-\sum x\sum y}{\Delta}=\dfrac{551-451.5}{50}=1.990$ and $q=\dfrac{\sum x^2\sum y-\sum x\sum xy}{\Delta}=\dfrac{1655.5-1653.0}{50}=0.050$. The line goes through the centroid $(\bar x,\bar y)=(3;\,6.02)$: $0.05+1.99\cdot3=6.02$ ✓.'
+    - title:
+        it: Incertezza sulle y dai residui
+        en: Uncertainty on y from residuals
+      body:
+        it: 'Valori della retta: $2{,}04;\ 4{,}03;\ 6{,}02;\ 8{,}01;\ 10{,}00$. Residui: $+0{,}06;\ -0{,}13;\ +0{,}18;\ -0{,}21;\ +0{,}10$, con $\sum e^2=0{,}1070$. I gradi di libertà sono $n-2=3$ (due parametri stimati): $\sigma_y=\sqrt{\dfrac{\sum e^2}{n-2}}=\sqrt{0{,}03567}\approx0{,}1889$.'
+        en: 'Line values: $2.04;\ 4.03;\ 6.02;\ 8.01;\ 10.00$. Residuals: $+0.06;\ -0.13;\ +0.18;\ -0.21;\ +0.10$, with $\sum e^2=0.1070$. The degrees of freedom are $n-2=3$ (two fitted parameters): $\sigma_y=\sqrt{\dfrac{\sum e^2}{n-2}}=\sqrt{0.03567}\approx0.1889$.'
+    - title:
+        it: Incertezze dei parametri
+        en: Parameter uncertainties
+      body:
+        it: 'Propagando dagli $y_i$: $\sigma_m=\sigma_y\sqrt{\dfrac{n}{\Delta}}=0{,}1889\cdot\sqrt{0{,}1}\approx0{,}0597$ e $\sigma_q=\sigma_y\sqrt{\dfrac{\sum x^2}{\Delta}}=0{,}1889\cdot\sqrt{1{,}1}\approx0{,}198$. Risultato: $m=1{,}99\pm0{,}06$, $q=0{,}05\pm0{,}20$: l''intercetta è compatibile con zero (a $0{,}25\,\sigma$) e la pendenza con $2$ (a $0{,}17\,\sigma$).'
+        en: 'Propagating from the $y_i$: $\sigma_m=\sigma_y\sqrt{\dfrac{n}{\Delta}}=0.1889\cdot\sqrt{0.1}\approx0.0597$ and $\sigma_q=\sigma_y\sqrt{\dfrac{\sum x^2}{\Delta}}=0.1889\cdot\sqrt{1.1}\approx0.198$. Result: $m=1.99\pm0.06$, $q=0.05\pm0.20$: the intercept is compatible with zero (at $0.25\,\sigma$) and the slope with $2$ (at $0.17\,\sigma$).'
+    - title:
+        it: Controllo
+        en: Check
+      body:
+        it: 'Controllo: la retta passa vicino ai punti ($m\approx2$, $q\approx0$) e i residui hanno somma nulla; $\sigma_m$ e $\sigma_q$ sono piccole rispetto ai valori e dello stesso ordine di $\sigma_y$ diviso la dispersione delle $x$.'
+        en: 'Check: the line passes close to the points ($m\approx2$, $q\approx0$) and the residuals sum to zero; $\sigma_m$ and $\sigma_q$ are small compared with the values and of the order of $\sigma_y$ divided by the spread of the $x$.'
+  answer:
+    - label:
+        it: $m$
+        en: $m$
+      value: 1.99
+    - label:
+        it: $q$
+        en: $q$
+      value: 0.05
+      tol: 0.05
+    - label:
+        it: $\sigma_m$
+        en: $\sigma_m$
+      value: 0.059722
+      tol: 0.03
+    - label:
+        it: $\sigma_q$
+        en: $\sigma_q$
+      value: 0.19807
+      tol: 0.03
+  origin: originale

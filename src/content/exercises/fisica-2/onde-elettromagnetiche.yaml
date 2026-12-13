@@ -314,3 +314,125 @@
         en: 'It changes the measurable fields $\vec E$ and $\vec B$'
       correct: false
   origin: originale
+# Livello 3 (revisione di dicembre 2026): più passaggi, scelta del metodo, casi limite; valori verificati in tests/unit/fisica-2/livello-3.test.ts
+- id: f2-l3-on-1
+  topic: onde-elettromagnetiche
+  objectives:
+    - onde-elettromagnetiche.2
+    - onde-elettromagnetiche.4
+  difficulty: 3
+  kind: static
+  statement:
+    it: 'Una sorgente puntiforme isotropa irradia nel vuoto la potenza $P=1\,\mathrm{kW}$ con onde sinusoidali. A distanza $d=10\,\mathrm{m}$ (campo lontano, onda localmente piana) calcola: l''intensità $I$ (valore medio); l''ampiezza $E_0$ del campo elettrico; l''ampiezza $B_0$ del campo magnetico; la forza media esercitata su una lastra piana di area $0{,}5\,\mathrm{m^2}$ perpendicolare ai raggi e perfettamente riflettente.'
+    en: 'A point isotropic source radiates a power $P=1\,\mathrm{kW}$ of sinusoidal waves in vacuum. At distance $d=10\,\mathrm{m}$ (far field, locally plane wave) find: the intensity $I$ (average); the amplitude $E_0$ of the electric field; the amplitude $B_0$ of the magnetic field; the average force on a flat plate of area $0.5\,\mathrm{m^2}$ perpendicular to the rays and perfectly reflecting.'
+  steps:
+    - title:
+        it: Intensità
+        en: Intensity
+      body:
+        it: 'La potenza si conserva e si distribuisce su una sfera di raggio $d$: $I=\dfrac{P}{4\pi d^2}=\dfrac{1000}{4\pi\cdot100}\approx0{,}796\,\mathrm{W/m^2}$ (valore medio del vettore di Poynting).'
+        en: 'Power is conserved and spreads over a sphere of radius $d$: $I=\dfrac{P}{4\pi d^2}=\dfrac{1000}{4\pi\cdot100}\approx0.796\,\mathrm{W/m^2}$ (time-averaged Poynting vector).'
+    - title:
+        it: Ampiezza di E
+        en: Amplitude of E
+      body:
+        it: Per un'onda piana $\vec S=\vec E\times\vec B/\mu_0$ con $B=E/c$, quindi $S=\dfrac{E^2}{\mu_0c}=\varepsilon_0cE^2$ e la media su un periodo ($\langle\sin^2\rangle=\tfrac12$) è $I=\tfrac12\varepsilon_0cE_0^2$. Allora $E_0=\sqrt{\dfrac{2I}{\varepsilon_0c}}=\sqrt{\dfrac{2\cdot0{,}796}{8{,}854\cdot10^{-12}\cdot2{,}998\cdot10^{8}}}\approx24{,}5\,\mathrm{V/m}$.
+        en: For a plane wave $\vec S=\vec E\times\vec B/\mu_0$ with $B=E/c$, so $S=\dfrac{E^2}{\mu_0c}=\varepsilon_0cE^2$ and the average over a period ($\langle\sin^2\rangle=\tfrac12$) is $I=\tfrac12\varepsilon_0cE_0^2$. Then $E_0=\sqrt{\dfrac{2I}{\varepsilon_0c}}=\sqrt{\dfrac{2\cdot0.796}{8.854\cdot10^{-12}\cdot2.998\cdot10^{8}}}\approx24.5\,\mathrm{V/m}$.
+    - title:
+        it: Ampiezza di B
+        en: Amplitude of B
+      body:
+        it: '$B_0=\dfrac{E_0}{c}\approx\dfrac{24{,}5}{2{,}998\cdot10^{8}}\approx81{,}7\,\mathrm{nT}$: molto minore del campo terrestre ($\sim50\,\mu\mathrm T$), ma il rapporto $E/B=c$ è fissato dalla propagazione.'
+        en: '$B_0=\dfrac{E_0}{c}\approx\dfrac{24.5}{2.998\cdot10^{8}}\approx81.7\,\mathrm{nT}$: much smaller than the Earth''s field ($\sim50\,\mu\mathrm T$), but the ratio $E/B=c$ is fixed by propagation.'
+    - title:
+        it: Pressione e forza di radiazione
+        en: Radiation pressure and force
+      body:
+        it: 'Una radiazione totalmente assorbita cede quantità di moto $I/c$ per unità di superficie e tempo: $p_{ass}=I/c\approx2{,}65\cdot10^{-9}\,\mathrm{Pa}$. Se è riflessa (incidenza normale) l''impulso raddoppia: $p=2I/c$. Quindi $F=\dfrac{2IA}{c}=\dfrac{2\cdot0{,}796\cdot0{,}5}{2{,}998\cdot10^{8}}\approx2{,}65\,\mathrm{nN}$ (metà, $1{,}33\,\mathrm{nN}$, se assorbente). È piccolissima: per questo la pressione di radiazione si nota solo con intensità enormi o corpi leggeri (vele solari, code delle comete).'
+        en: 'Fully absorbed radiation transfers momentum $I/c$ per unit area and time: $p_{abs}=I/c\approx2.65\cdot10^{-9}\,\mathrm{Pa}$. If it is reflected (normal incidence) the impulse doubles: $p=2I/c$. So $F=\dfrac{2IA}{c}=\dfrac{2\cdot0.796\cdot0.5}{2.998\cdot10^{8}}\approx2.65\,\mathrm{nN}$ (half, $1.33\,\mathrm{nN}$, if absorbing). It is tiny: that is why radiation pressure is noticeable only with huge intensities or very light bodies (solar sails, comet tails).'
+    - title:
+        it: Controllo
+        en: Check
+      body:
+        it: 'Controllo: $E_0/B_0=c$ e $I=E_0^2/(2\mu_0c)$ riproduce $0{,}796\,\mathrm{W/m^2}$; la pressione $I/c\approx2{,}7\,\mathrm{nPa}$ è piccolissima (per questo la forza di radiazione è osservabile solo su corpi leggeri).'
+        en: 'Check: $E_0/B_0=c$ and $I=E_0^2/(2\mu_0c)$ reproduces $0.796\,\mathrm{W/m^2}$; the pressure $I/c\approx2.7\,\mathrm{nPa}$ is tiny (which is why radiation force is observable only on light bodies).'
+  answer:
+    - label:
+        it: $I$
+        en: $I$
+      value: 0.79577
+      unit: W/m²
+    - label:
+        it: $E_0$
+        en: $E_0$
+      value: 24.486
+      unit: V/m
+    - label:
+        it: $B_0$
+        en: $B_0$
+      value: 81.678
+      unit: nT
+    - label:
+        it: $F$ (riflettente)
+        en: $F$ (reflecting)
+      value: 2.6544
+      unit: nN
+  origin: originale
+- id: f2-l3-on-2
+  topic: onde-elettromagnetiche
+  objectives:
+    - onde-elettromagnetiche.4
+  difficulty: 3
+  kind: static
+  figure:
+    diagram: { type: magnetic-field, params: { source: wire-section, currentLabel: I, radiusLabel: a } }
+  statement:
+    it: 'Un tratto di filo di rame (cilindro di raggio $a=1\,\mathrm{mm}$ e lunghezza $\ell=1\,\mathrm{m}$, resistenza $R=0{,}020\,\Omega$) è percorso da una corrente continua $I=20\,\mathrm{A}$ distribuita uniformemente. Sulla superficie laterale calcola: il campo elettrico $E$ (parallelo all''asse); l''induzione $B$; il modulo del vettore di Poynting $S$ e la sua direzione; la potenza totale che entra nel filo attraverso la superficie laterale, confrontandola con $RI^2$.'
+    en: 'A section of copper wire (cylinder of radius $a=1\,\mathrm{mm}$ and length $\ell=1\,\mathrm{m}$, resistance $R=0.020\,\Omega$) carries a direct current $I=20\,\mathrm{A}$ uniformly distributed. On the lateral surface find: the electric field $E$ (parallel to the axis); the induction $B$; the magnitude of the Poynting vector $S$ and its direction; the total power entering the wire through the lateral surface, comparing it with $RI^2$.'
+  steps:
+    - title:
+        it: Campo elettrico nel filo
+        en: Electric field in the wire
+      body:
+        it: 'In regime stazionario $E_t$ è continuo attraverso la superficie, quindi fuori dal filo, sulla superficie, vale lo stesso campo che c''è dentro: $E=\dfrac{V}{\ell}=\dfrac{RI}{\ell}=\dfrac{0{,}02\cdot20}{1}=0{,}40\,\mathrm{V/m}$, diretto come la corrente (legge di Ohm locale $\vec E=\rho\vec J$).'
+        en: 'In steady state $E_t$ is continuous across the surface, so just outside the wire the field is the same as inside: $E=\dfrac{V}{\ell}=\dfrac{RI}{\ell}=\dfrac{0.02\cdot20}{1}=0.40\,\mathrm{V/m}$, directed like the current (local Ohm''s law $\vec E=\rho\vec J$).'
+    - title:
+        it: Induzione sulla superficie
+        en: Induction on the surface
+      body:
+        it: 'Ampère su una circonferenza di raggio $a$ attorno al filo: $B=\dfrac{\mu_0I}{2\pi a}=\dfrac{2\cdot10^{-7}\cdot20}{10^{-3}}=4{,}0\,\mathrm{mT}$, tangente alla superficie (circolare attorno all''asse).'
+        en: 'Ampère on a circle of radius $a$ around the wire: $B=\dfrac{\mu_0I}{2\pi a}=\dfrac{2\cdot10^{-7}\cdot20}{10^{-3}}=4.0\,\mathrm{mT}$, tangent to the surface (circular around the axis).'
+    - title:
+        it: Vettore di Poynting
+        en: Poynting vector
+      body:
+        it: '$\vec S=\dfrac{\vec E\times\vec B}{\mu_0}$ con $\vec E$ assiale e $\vec B$ azimutale (perpendicolari): $S=\dfrac{EB}{\mu_0}=\dfrac{0{,}40\cdot4{,}0\cdot10^{-3}}{1{,}2566\cdot10^{-6}}\approx1273\,\mathrm{W/m^2}$. La direzione di $\vec E\times\vec B$ è **radiale entrante** (si verifica con la regola della mano destra: asse $\hat z$ per $E$ e $\hat\varphi$ per $B$ danno $-\hat r$): l''energia arriva al filo dall''esterno, attraverso il campo che lo circonda, non scorre «dentro» il metallo.'
+        en: '$\vec S=\dfrac{\vec E\times\vec B}{\mu_0}$ with axial $\vec E$ and azimuthal $\vec B$ (perpendicular): $S=\dfrac{EB}{\mu_0}=\dfrac{0.40\cdot4.0\cdot10^{-3}}{1.2566\cdot10^{-6}}\approx1273\,\mathrm{W/m^2}$. The direction of $\vec E\times\vec B$ is **radially inward** (check with the right-hand rule: axis $\hat z$ for $E$ and $\hat\varphi$ for $B$ give $-\hat r$): energy reaches the wire from outside, through the field around it; it does not flow «inside» the metal.'
+    - title:
+        it: Potenza entrante e teorema di Poynting
+        en: Incoming power and Poynting theorem
+      body:
+        it: 'Flusso attraverso la superficie laterale ($2\pi a\ell=6{,}283\cdot10^{-3}\,\mathrm{m^2}$): $P=S\cdot2\pi a\ell\approx8{,}0\,\mathrm{W}$. Coincide con $RI^2=0{,}02\cdot400=8{,}0\,\mathrm{W}$: è il teorema di Poynting in regime stazionario (energia del campo costante), dove la potenza entrante è tutta dissipata per effetto Joule: $P=\oint\vec S\cdot d\vec A=\int\vec J\cdot\vec E\,dV$. In forma analitica $S\cdot2\pi a\ell=\dfrac{EB}{\mu_0}2\pi a\ell=\dfrac{RI}{\ell}\dfrac{I}{2\pi a}2\pi a\ell=RI^2$ ✓.'
+        en: 'Flux through the lateral surface ($2\pi a\ell=6.283\cdot10^{-3}\,\mathrm{m^2}$): $P=S\cdot2\pi a\ell\approx8.0\,\mathrm{W}$. It equals $RI^2=0.02\cdot400=8.0\,\mathrm{W}$: this is Poynting''s theorem in steady state (constant field energy), where the incoming power is all dissipated by the Joule effect: $P=\oint\vec S\cdot d\vec A=\int\vec J\cdot\vec E\,dV$. Analytically $S\cdot2\pi a\ell=\dfrac{EB}{\mu_0}2\pi a\ell=\dfrac{RI}{\ell}\dfrac{I}{2\pi a}2\pi a\ell=RI^2$ ✓.'
+  answer:
+    - label:
+        it: $E$
+        en: $E$
+      value: 0.4
+      unit: V/m
+    - label:
+        it: $B$
+        en: $B$
+      value: 4.0
+      unit: mT
+    - label:
+        it: $S$
+        en: $S$
+      value: 1273.2
+      unit: W/m²
+    - label:
+        it: $P$ entrante
+        en: Incoming $P$
+      value: 8.0
+      unit: W
+  origin: originale

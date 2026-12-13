@@ -164,3 +164,123 @@
       value: 15.59539
       unit: 'μs'
   origin: originale
+# Livello 3 (revisione di dicembre 2026): più passaggi, scelta del metodo, casi limite; valori verificati in tests/unit/fisica-2/livello-3.test.ts
+- id: f2-l3-fm-1
+  topic: fisica-moderna
+  objectives:
+    - fisica-moderna.2
+  difficulty: 3
+  kind: static
+  statement:
+    it: 'I muoni prodotti nell''alta atmosfera hanno vita media propria $\tau_0=2{,}197\,\mu\mathrm{s}$ e energia a riposo $m_\mu c^2=105{,}66\,\mathrm{MeV}$. Un muone viaggia verso il suolo con velocità $v=0{,}98\,c$. Calcola: il fattore di Lorentz $\gamma$; la distanza media percorsa prima di decadere nel sistema del laboratorio; l''energia cinetica; la frazione di muoni che sopravvive dopo $5{,}0\,\mathrm{km}$ (e confrontala con il valore che si avrebbe senza dilatazione dei tempi).'
+    en: 'Muons produced in the upper atmosphere have proper mean lifetime $\tau_0=2.197\,\mu\mathrm{s}$ and rest energy $m_\mu c^2=105.66\,\mathrm{MeV}$. A muon travels towards the ground with speed $v=0.98\,c$. Find: the Lorentz factor $\gamma$; the mean distance travelled before decay in the laboratory frame; the kinetic energy; the fraction of muons surviving after $5.0\,\mathrm{km}$ (and compare it with the value without time dilation).'
+  steps:
+    - title:
+        it: Fattore di Lorentz
+        en: Lorentz factor
+      body:
+        it: $\gamma=\dfrac{1}{\sqrt{1-v^2/c^2}}=\dfrac{1}{\sqrt{1-0{,}9604}}=\dfrac{1}{0{,}19900}\approx5{,}025$.
+        en: $\gamma=\dfrac{1}{\sqrt{1-v^2/c^2}}=\dfrac{1}{\sqrt{1-0.9604}}=\dfrac{1}{0.19900}\approx5.025$.
+    - title:
+        it: Dilatazione dei tempi e distanza
+        en: Time dilation and distance
+      body:
+        it: La vita media nel laboratorio è $\gamma\tau_0\approx11{,}04\,\mu\mathrm{s}$ (il tempo proprio $\tau_0$ è quello misurato dal muone, dove nasce e decade nello stesso punto). La distanza media è $d=v\gamma\tau_0\approx0{,}98\cdot2{,}998\cdot10^{8}\cdot11{,}04\cdot10^{-6}\approx3{,}24\,\mathrm{km}$, contro $v\tau_0\approx645\,\mathrm{m}$ che si avrebbe senza relatività.
+        en: The mean lifetime in the laboratory is $\gamma\tau_0\approx11.04\,\mu\mathrm{s}$ (the proper time $\tau_0$ is the one measured by the muon, where it is born and decays at the same point). The mean distance is $d=v\gamma\tau_0\approx0.98\cdot2.998\cdot10^{8}\cdot11.04\cdot10^{-6}\approx3.24\,\mathrm{km}$, against $v\tau_0\approx645\,\mathrm{m}$ without relativity.
+    - title:
+        it: Energia cinetica
+        en: Kinetic energy
+      body:
+        it: '$K=(\gamma-1)m_\mu c^2\approx4{,}025\cdot105{,}66\,\mathrm{MeV}\approx425\,\mathrm{MeV}$. Non si usa $\tfrac12mv^2$ ($\approx50\,\mathrm{MeV}$): a $0{,}98\,c$ è molto sbagliata.'
+        en: '$K=(\gamma-1)m_\mu c^2\approx4.025\cdot105.66\,\mathrm{MeV}\approx425\,\mathrm{MeV}$. $\tfrac12mv^2$ ($\approx50\,\mathrm{MeV}$) must not be used: at $0.98\,c$ it is badly wrong.'
+    - title:
+        it: Sopravvivenza
+        en: Survival
+      body:
+        it: 'Nel laboratorio la probabilità di non essere decaduti dopo il tratto $x$ è $N/N_0=e^{-x/d}$ con $d=v\gamma\tau_0$: $e^{-5000/3243}\approx0{,}214$. Senza dilatazione sarebbe $e^{-5000/645{,}5}\approx4{,}3\cdot10^{-4}$: per questo i muoni cosmici si osservano al suolo (stesso risultato nel sistema del muone, dove è lo spazio ad essere contratto: $5\,\mathrm{km}\to5\,\mathrm{km}/\gamma\approx995\,\mathrm{m}$ percorsi in $\approx3{,}4\,\mu\mathrm{s}$).'
+        en: 'In the laboratory the probability of not having decayed after the path $x$ is $N/N_0=e^{-x/d}$ with $d=v\gamma\tau_0$: $e^{-5000/3243}\approx0.214$. Without dilation it would be $e^{-5000/645.5}\approx4.3\cdot10^{-4}$: this is why cosmic muons are observed at ground level (same result in the muon frame, where space is contracted: $5\,\mathrm{km}\to5\,\mathrm{km}/\gamma\approx995\,\mathrm{m}$ covered in $\approx3.4\,\mu\mathrm{s}$).'
+    - title:
+        it: Controllo
+        en: Check
+      body:
+        it: 'Controllo: $\gamma>1$, $d>v\tau_0$ (distanza maggiore di quella senza dilatazione, $645\,\mathrm m$) e per $v\to0$ si ritrova $\gamma\to1$, $K\to0$. L''energia cinetica $K=(\gamma-1)mc^2$ coincide con $\sqrt{(pc)^2+(mc^2)^2}-mc^2$.'
+        en: 'Check: $\gamma>1$, $d>v\tau_0$ (longer than the $645\,\mathrm m$ without dilation) and for $v\to0$ one recovers $\gamma\to1$, $K\to0$. The kinetic energy $K=(\gamma-1)mc^2$ equals $\sqrt{(pc)^2+(mc^2)^2}-mc^2$.'
+  answer:
+    - label:
+        it: $\gamma$
+        en: $\gamma$
+      value: 5.0252
+    - label:
+        it: $d$
+        en: $d$
+      value: 3243.6
+      unit: m
+    - label:
+        it: $K$
+        en: $K$
+      value: 425.29
+      unit: MeV
+    - label:
+        it: $N/N_0$
+        en: $N/N_0$
+      value: 0.21406
+  origin: originale
+- id: f2-l3-fm-2
+  topic: fisica-moderna
+  objectives:
+    - fisica-moderna.3
+    - fisica-moderna.2
+  difficulty: 3
+  kind: static
+  statement:
+    it: 'In un sistema inerziale $S$ ci sono un campo elettrico $\vec E=E\,\hat y$ con $E=30\,\mathrm{kV/m}$ e un campo magnetico $\vec B=B\,\hat z$ con $B=0{,}100\,\mathrm{mT}$ (uniformi). Un osservatore $S''$ si muove rispetto a $S$ con velocità $v=0{,}6\,c$ lungo $\hat x$. Calcola nel suo sistema: la componente $E''_y$; la componente $B''_z$; la grandezza invariante $E^2-c^2B^2$ (verifica che coincide con quella calcolata in $S$).'
+    en: 'In an inertial frame $S$ there are an electric field $\vec E=E\,\hat y$ with $E=30\,\mathrm{kV/m}$ and a magnetic field $\vec B=B\,\hat z$ with $B=0.100\,\mathrm{mT}$ (uniform). An observer $S''$ moves relative to $S$ with velocity $v=0.6\,c$ along $\hat x$. In their frame find: the component $E''_y$; the component $B''_z$; the invariant quantity $E^2-c^2B^2$ (check that it equals the one computed in $S$).'
+  steps:
+    - title:
+        it: Trasformazione dei campi
+        en: Field transformation
+      body:
+        it: 'Per un boost lungo $x$ le componenti trasversali si trasformano come $E''_y=\gamma(E_y-vB_z)$ e $B''_z=\gamma\Big(B_z-\dfrac{v}{c^2}E_y\Big)$, con $\gamma=\dfrac1{\sqrt{1-0{,}36}}=1{,}25$. È il motivo per cui $\vec E$ e $\vec B$ non sono grandezze separate: un campo puramente elettrico in un sistema ha una parte magnetica in un altro.'
+        en: 'For a boost along $x$ the transverse components transform as $E''_y=\gamma(E_y-vB_z)$ and $B''_z=\gamma\Big(B_z-\dfrac{v}{c^2}E_y\Big)$, with $\gamma=\dfrac1{\sqrt{1-0.36}}=1.25$. This is why $\vec E$ and $\vec B$ are not separate quantities: a purely electric field in one frame has a magnetic part in another.'
+    - title:
+        it: Componente elettrica
+        en: Electric component
+      body:
+        it: '$vB=0{,}6\cdot2{,}998\cdot10^{8}\cdot10^{-4}\approx17{,}99\,\mathrm{kV/m}$. $E''_y=1{,}25\,(30{,}00-17{,}99)\,\mathrm{kV/m}\approx15{,}02\,\mathrm{kV/m}$ (dimezzato: il campo elettrico motionale $vB$ sottrae).'
+        en: '$vB=0.6\cdot2.998\cdot10^{8}\cdot10^{-4}\approx17.99\,\mathrm{kV/m}$. $E''_y=1.25\,(30.00-17.99)\,\mathrm{kV/m}\approx15.02\,\mathrm{kV/m}$ (halved: the motional field $vB$ subtracts).'
+    - title:
+        it: Componente magnetica
+        en: Magnetic component
+      body:
+        it: $\dfrac{vE}{c^2}=\dfrac{0{,}6\cdot3\cdot10^{4}}{2{,}998\cdot10^{8}}\approx60{,}04\,\mu\mathrm{T}$. $B'_z=1{,}25\,(100{,}0-60{,}04)\,\mu\mathrm{T}\approx49{,}95\,\mu\mathrm{T}$.
+        en: $\dfrac{vE}{c^2}=\dfrac{0.6\cdot3\cdot10^{4}}{2.998\cdot10^{8}}\approx60.04\,\mu\mathrm{T}$. $B'_z=1.25\,(100.0-60.04)\,\mu\mathrm{T}\approx49.95\,\mu\mathrm{T}$.
+    - title:
+        it: Invariante
+        en: Invariant
+      body:
+        it: 'In $S$: $E^2-c^2B^2=(3\cdot10^{4})^2-(2{,}998\cdot10^{8}\cdot10^{-4})^2\approx9{,}000\cdot10^{8}-8{,}988\cdot10^{8}\approx1{,}25\cdot10^{6}\,\mathrm{V^2/m^2}$. In $S''$: $E''^2-c^2B''^2=(15{,}02\cdot10^3)^2-(2{,}998\cdot10^{8}\cdot49{,}95\cdot10^{-6})^2$ dà lo stesso valore: $E^2-c^2B^2$ è un invariante di Lorentz (come $\vec E\cdot\vec B$, qui nullo in entrambi i sistemi perché $\vec E\perp\vec B$). Poiché è positivo, esiste un sistema in cui $\vec B=0$ (sistema con $v$ tale che $B''=0$); non esiste invece un sistema in cui $\vec E=0$.'
+        en: 'In $S$: $E^2-c^2B^2=(3\cdot10^{4})^2-(2.998\cdot10^{8}\cdot10^{-4})^2\approx9.000\cdot10^{8}-8.988\cdot10^{8}\approx1.25\cdot10^{6}\,\mathrm{V^2/m^2}$. In $S''$: $E''^2-c^2B''^2=(15.02\cdot10^3)^2-(2.998\cdot10^{8}\cdot49.95\cdot10^{-6})^2$ gives the same value: $E^2-c^2B^2$ is a Lorentz invariant (like $\vec E\cdot\vec B$, here zero in both frames because $\vec E\perp\vec B$). Since it is positive, there is a frame in which $\vec B=0$ (the one with $v$ such that $B''=0$); there is no frame in which $\vec E=0$.'
+    - title:
+        it: Controllo
+        en: Check
+      body:
+        it: 'Controllo: per $v\to0$ si ha $E''\to E$ e $B''\to B$; i campi trasformati restano dello stesso ordine di quelli di partenza e l''invariante $E^2-c^2B^2$ non cambia.'
+        en: 'Check: for $v\to0$ one has $E''\to E$, $B''\to B$; the fields keep the same order of magnitude as the initial ones, and the invariant $E^2-c^2B^2$ is unchanged.'
+  answer:
+    - label:
+        it: $E'_y$
+        en: $E'_y$
+      value: 15.016
+      unit: kV/m
+    - label:
+        it: $B'_z$
+        en: $B'_z$
+      value: 49.948
+      unit: μT
+    - label:
+        it: $E^2-c^2B^2$
+        en: $E^2-c^2B^2$
+      value: 1244800.0
+      unit: V²/m²
+      tol: 0.02
+  origin: originale

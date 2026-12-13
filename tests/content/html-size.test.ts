@@ -38,6 +38,8 @@ const EXCEPTIONS: Record<string, string> = {
   'en/anno-2/fisica-2/teoria/campi-variabili/index.html': 'teoria con molte formule',
   // esercizi con molte etichette dei campi in KaTeX (revisione 2, R10: `i_L(τ)`, `|V_{R_2}(0^+)|`…, ~9 KB)
   'it/anno-2/fisica-2/esercizi/campi-variabili/index.html': 'etichette dei campi in KaTeX',
+  // idem in inglese, dopo gli esercizi di livello 3 (revisione di dicembre 2026): ~356 KB, figure e KaTeX
+  'en/anno-2/fisica-2/esercizi/campi-variabili/index.html': 'esercizi di livello 3 con molte formule',
 };
 
 function htmlFiles(dir: string): string[] {

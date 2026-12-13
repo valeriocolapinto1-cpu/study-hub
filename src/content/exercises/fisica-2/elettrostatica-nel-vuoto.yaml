@@ -334,3 +334,130 @@
         en: 'Because the charges are at rest; $\nabla^2V=0$ everywhere'
       correct: false
   origin: originale
+# Livello 3 (revisione di dicembre 2026): più passaggi, scelta del metodo, casi limite; valori verificati in tests/unit/fisica-2/livello-3.test.ts
+- id: f2-l3-ev-1
+  topic: elettrostatica-nel-vuoto
+  objectives:
+    - elettrostatica-nel-vuoto.4
+    - elettrostatica-nel-vuoto.6
+  difficulty: 3
+  kind: static
+  figure:
+    diagram:
+      {
+        type: charge-distribution,
+        params: { shape: sphere, gaussian: 0, radiusLabel: R, densityLabel: ρ = ρ0 r/R },
+      }
+  statement:
+    it: 'Una sfera isolante di raggio $R=10\,\mathrm{cm}$ ha densità di carica non uniforme $\rho(r)=\rho_0\,r/R$ con $\rho_0=2\,\mu\mathrm{C/m^3}$ (cresce linearmente dal centro alla superficie). Calcola: la carica totale $Q$; il modulo del campo elettrico a $r=R/2$ e a $r=2R$; il potenziale al centro, preso nullo all''infinito.'
+    en: 'An insulating sphere of radius $R=10\,\mathrm{cm}$ has a non-uniform charge density $\rho(r)=\rho_0\,r/R$ with $\rho_0=2\,\mu\mathrm{C/m^3}$ (it grows linearly from the centre to the surface). Find: the total charge $Q$; the magnitude of the electric field at $r=R/2$ and at $r=2R$; the potential at the centre, taken as zero at infinity.'
+  steps:
+    - title:
+        it: Carica contenuta in una sfera di raggio r
+        en: Charge enclosed in a sphere of radius r
+      body:
+        it: 'La densità dipende solo da $r$: si integra per gusci sferici di volume $dV=4\pi r''^2dr''$. $q(r)=\int_0^r\rho_0\dfrac{r''}{R}\,4\pi r''^2\,dr''=\dfrac{\pi\rho_0}{R}\,r^4$. Per $r=R$: $Q=\pi\rho_0R^3=\pi\cdot2\cdot10^{-6}\cdot10^{-3}\approx6{,}283\,\mathrm{nC}$.'
+        en: 'The density depends only on $r$: integrate over spherical shells of volume $dV=4\pi r''^2dr''$. $q(r)=\int_0^r\rho_0\dfrac{r''}{R}\,4\pi r''^2\,dr''=\dfrac{\pi\rho_0}{R}\,r^4$. For $r=R$: $Q=\pi\rho_0R^3=\pi\cdot2\cdot10^{-6}\cdot10^{-3}\approx6.283\,\mathrm{nC}$.'
+    - title:
+        it: Campo con Gauss (simmetria sferica)
+        en: Field from Gauss (spherical symmetry)
+      body:
+        it: 'Per simmetria $\vec E=E(r)\,\hat u_r$ e $4\pi r^2E=q(r)/\varepsilon_0$. Dentro: $E=\dfrac{\rho_0r^2}{4\varepsilon_0R}$; a $r=R/2$: $E=\dfrac{\rho_0R}{16\varepsilon_0}\approx1{,}41\cdot10^{3}\,\mathrm{V/m}$. Fuori ($r\ge R$) la sfera si comporta come una carica puntiforme: a $r=2R$, $E=\dfrac{Q}{4\pi\varepsilon_0(2R)^2}\approx1{,}41\cdot10^{3}\,\mathrm{V/m}$. I due valori coincidono (non è un errore): $E(R/2)=\rho_0R/16\varepsilon_0$ e $E(2R)=\pi\rho_0R^3/(16\pi\varepsilon_0R^2)$ sono la stessa espressione.'
+        en: 'By symmetry $\vec E=E(r)\,\hat u_r$ and $4\pi r^2E=q(r)/\varepsilon_0$. Inside: $E=\dfrac{\rho_0r^2}{4\varepsilon_0R}$; at $r=R/2$: $E=\dfrac{\rho_0R}{16\varepsilon_0}\approx1.41\cdot10^{3}\,\mathrm{V/m}$. Outside ($r\ge R$) the sphere behaves like a point charge: at $r=2R$, $E=\dfrac{Q}{4\pi\varepsilon_0(2R)^2}\approx1.41\cdot10^{3}\,\mathrm{V/m}$. The two values coincide (it is not a mistake): $E(R/2)=\rho_0R/16\varepsilon_0$ and $E(2R)=\pi\rho_0R^3/(16\pi\varepsilon_0R^2)$ are the same expression.'
+    - title:
+        it: Potenziale al centro
+        en: Potential at the centre
+      body:
+        it: $V(0)=\int_0^\infty E\,dr=\int_0^R\dfrac{\rho_0r^2}{4\varepsilon_0R}dr+\dfrac{Q}{4\pi\varepsilon_0R}=\dfrac{\rho_0R^2}{12\varepsilon_0}+\dfrac{\rho_0R^2}{4\varepsilon_0}=\dfrac{\rho_0R^2}{3\varepsilon_0}\approx753\,\mathrm{V}$. Si integra il campo da dentro (parte interna) e da fuori (come per una carica puntiforme) perché $E$ cambia espressione in $r=R$ ma è continuo.
+        en: $V(0)=\int_0^\infty E\,dr=\int_0^R\dfrac{\rho_0r^2}{4\varepsilon_0R}dr+\dfrac{Q}{4\pi\varepsilon_0R}=\dfrac{\rho_0R^2}{12\varepsilon_0}+\dfrac{\rho_0R^2}{4\varepsilon_0}=\dfrac{\rho_0R^2}{3\varepsilon_0}\approx753\,\mathrm{V}$. The field is integrated in two pieces (inside, and outside as for a point charge) because $E$ changes expression at $r=R$ but is continuous.
+    - title:
+        it: Controllo
+        en: Check
+      body:
+        it: 'Dimensioni: $\rho_0R^2/\varepsilon_0$ = (C/m³)(m²)/(C/(V·m)) = V ✓. Caso limite: con densità uniforme $\rho_0$ si avrebbe $V(0)=\rho_0R^2/2\varepsilon_0$, più grande: qui la carica è concentrata verso l''esterno, quindi il potenziale al centro è minore ✓.'
+        en: 'Dimensions: $\rho_0R^2/\varepsilon_0$ = (C/m³)(m²)/(C/(V·m)) = V ✓. Limiting case: with uniform density $\rho_0$ one would get $V(0)=\rho_0R^2/2\varepsilon_0$, larger: here the charge sits towards the outside, so the potential at the centre is lower ✓.'
+  answer:
+    - label:
+        it: $Q$
+        en: $Q$
+      value: 6.2832
+      unit: nC
+    - label:
+        it: $E(R/2)$
+        en: $E(R/2)$
+      value: 1411.8
+      unit: V/m
+    - label:
+        it: $E(2R)$
+        en: $E(2R)$
+      value: 1411.8
+      unit: V/m
+    - label:
+        it: $V(0)$
+        en: $V(0)$
+      value: 752.94
+      unit: V
+  origin: originale
+- id: f2-l3-ev-2
+  topic: elettrostatica-nel-vuoto
+  objectives:
+    - elettrostatica-nel-vuoto.2
+    - elettrostatica-nel-vuoto.6
+  difficulty: 3
+  kind: static
+  figure:
+    diagram:
+      {
+        type: charge-distribution,
+        params: { shape: ring, charge: negative, point: { distance: 1, label: P } },
+      }
+  statement:
+    it: Un anello sottile di raggio $a=6\,\mathrm{cm}$ ha carica uniforme $Q=+5\,\mathrm{nC}$ e giace nel piano $z=0$ (asse $z$). Una particella di massa $m=2\cdot10^{-8}\,\mathrm{kg}$ e carica $q=-2\,\mathrm{nC}$ è lasciata ferma sull'asse in $z_0=8\,\mathrm{cm}$ (trascura la gravità). Calcola il potenziale dell'anello in $z_0$ e nel centro; la velocità della particella quando attraversa il centro; il periodo delle piccole oscillazioni attorno al centro.
+    en: A thin ring of radius $a=6\,\mathrm{cm}$ carries a uniform charge $Q=+5\,\mathrm{nC}$ and lies in the plane $z=0$ ($z$ is the axis). A particle of mass $m=2\cdot10^{-8}\,\mathrm{kg}$ and charge $q=-2\,\mathrm{nC}$ is released from rest on the axis at $z_0=8\,\mathrm{cm}$ (neglect gravity). Find the ring potential at $z_0$ and at the centre; the speed of the particle when it crosses the centre; the period of small oscillations about the centre.
+  steps:
+    - title:
+        it: Potenziale sull'asse
+        en: Potential on the axis
+      body:
+        it: 'Ogni elemento dell''anello è alla stessa distanza $\sqrt{a^2+z^2}$ dal punto: $V(z)=\dfrac{Q}{4\pi\varepsilon_0\sqrt{a^2+z^2}}$. Con $kQ=\dfrac{Q}{4\pi\varepsilon_0}\approx44{,}94\,\mathrm{V\cdot m}$: $V(0)=kQ/a\approx749{,}0\,\mathrm{V}$ e $V(z_0)=kQ/\sqrt{a^2+z_0^2}=kQ/0{,}10\,\mathrm{m}\approx449{,}4\,\mathrm{V}$.'
+        en: 'Every element of the ring is at the same distance $\sqrt{a^2+z^2}$ from the point: $V(z)=\dfrac{Q}{4\pi\varepsilon_0\sqrt{a^2+z^2}}$. With $kQ=\dfrac{Q}{4\pi\varepsilon_0}\approx44.94\,\mathrm{V\cdot m}$: $V(0)=kQ/a\approx749.0\,\mathrm{V}$ and $V(z_0)=kQ/\sqrt{a^2+z_0^2}=kQ/0.10\,\mathrm{m}\approx449.4\,\mathrm{V}$.'
+    - title:
+        it: Conservazione dell'energia
+        en: Energy conservation
+      body:
+        it: 'La carica negativa è attratta dall''anello: il campo è conservativo, quindi $\tfrac12mv^2=q\,(V(z_0)-V(0))$, cioè $\tfrac12mv^2=|q|\,(V(0)-V(z_0))\approx2\cdot10^{-9}\cdot299{,}6\approx6{,}0\cdot10^{-7}\,\mathrm{J}$. Da cui $v=\sqrt{2W/m}\approx7{,}74\,\mathrm{m/s}$.'
+        en: 'The negative charge is attracted by the ring: the field is conservative, so $\tfrac12mv^2=q\,(V(z_0)-V(0))$, i.e. $\tfrac12mv^2=|q|\,(V(0)-V(z_0))\approx2\cdot10^{-9}\cdot299.6\approx6.0\cdot10^{-7}\,\mathrm{J}$. Hence $v=\sqrt{2W/m}\approx7.74\,\mathrm{m/s}$.'
+    - title:
+        it: Piccole oscillazioni
+        en: Small oscillations
+      body:
+        it: 'Sull''asse $E_z=\dfrac{Qz}{4\pi\varepsilon_0(a^2+z^2)^{3/2}}\approx\dfrac{kQ}{a^3}\,z$ per $|z|\ll a$. La forza sulla carica negativa è $F=qE_z=-\dfrac{kQ|q|}{a^3}\,z$: richiamo elastico con $\omega^2=\dfrac{kQ|q|}{ma^3}\approx2{,}08\cdot10^{4}\,\mathrm{s^{-2}}$, $\omega\approx144\,\mathrm{rad/s}$ e $T=2\pi/\omega\approx43{,}6\,\mathrm{ms}$.'
+        en: 'On the axis $E_z=\dfrac{Qz}{4\pi\varepsilon_0(a^2+z^2)^{3/2}}\approx\dfrac{kQ}{a^3}\,z$ for $|z|\ll a$. The force on the negative charge is $F=qE_z=-\dfrac{kQ|q|}{a^3}\,z$: an elastic restoring force with $\omega^2=\dfrac{kQ|q|}{ma^3}\approx2.08\cdot10^{4}\,\mathrm{s^{-2}}$, $\omega\approx144\,\mathrm{rad/s}$ and $T=2\pi/\omega\approx43.6\,\mathrm{ms}$.'
+    - title:
+        it: Controllo
+        en: Check
+      body:
+        it: 'Il periodo vale per ampiezze piccole, mentre $z_0=8\,\mathrm{cm}>a$ non lo è: la $v$ del punto 2 non si ricava da $\omega z_0$ (darebbe $\approx11{,}5\,\mathrm{m/s}$, sovrastimata), ma dall''energia, che è esatta. Per una carica positiva il centro sarebbe invece un punto di equilibrio instabile sull''asse.'
+        en: 'The period holds for small amplitudes, whereas $z_0=8\,\mathrm{cm}>a$ is not small: the speed in step 2 cannot be obtained from $\omega z_0$ (it would give $\approx11.5\,\mathrm{m/s}$, overestimated), but from energy, which is exact. For a positive charge the centre would instead be an unstable equilibrium on the axis.'
+  answer:
+    - label:
+        it: $V(z_0)$
+        en: $V(z_0)$
+      value: 449.38
+      unit: V
+    - label:
+        it: $V(0)$
+        en: $V(0)$
+      value: 748.96
+      unit: V
+    - label:
+        it: $v$ al centro
+        en: $v$ at the centre
+      value: 7.7406
+      unit: m/s
+    - label:
+        it: $T$
+        en: $T$
+      value: 43.561
+      unit: ms
+  origin: originale

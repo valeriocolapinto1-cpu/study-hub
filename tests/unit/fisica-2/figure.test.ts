@@ -77,6 +77,19 @@ const SENZA_FIGURA: Record<string, string> = {
   'r2-f2-rm-2': 'fenomeno descrittivo',
   'r2-f2-rm-3': 'principio generale, nessuna configurazione',
   'r2-f2-fm-1': 'calcolo di dilatazione dei tempi, nessuna geometria',
+  // Livello 3
+  'f2-l3-cc-2': 'lastra conduttrice interna al condensatore: configurazione non disponibile nel kit figure',
+  'f2-l3-cc-3':
+    'carica davanti a un piano conduttore (metodo delle immagini): configurazione non disponibile nel kit figure',
+  'f2-l3-di-2': 'guscio dielettrico attorno a una sfera: configurazione non disponibile nel kit figure',
+  'f2-l3-mn-2': 'spettrometro di massa: configurazione non disponibile nel kit figure',
+  'f2-l3-mm-2':
+    'rifrazione del campo B tra due mezzi magnetici: configurazione non disponibile nel kit figure',
+  'f2-l3-on-1': 'sorgente puntiforme isotropa: nessuna geometria da disegnare oltre alla distanza',
+  'f2-l3-fm-1': 'calcolo relativistico lungo una retta, nessuna geometria',
+  'f2-l3-fm-2': 'trasformazione dei campi tra due sistemi, nessuna geometria utile',
+  'f2-l3-lm-1': 'statistica delle misure, nessuna geometria',
+  'f2-l3-lm-2': 'regressione lineare su una tabella di dati, nessuna geometria',
 };
 
 function checkFigure(fig: ExerciseFigure, where: string, lang: 'it' | 'en' = 'it'): void {
