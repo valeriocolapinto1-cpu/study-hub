@@ -29,7 +29,8 @@ import {
 } from './storage';
 import { MIGRATIONS_AREA } from './migrate';
 import { STUDIED_AREA, loadStudied, mergeStudied, sanitizeStudied } from './studied';
-import { EXSTATE_AREA, mergeExstate, sanitizeExstate } from './exstate';
+import { EXSTATE_AREA } from './exstate';
+import { mergeExstate, sanitizeExstate } from './exstate-data';
 
 export const EXPORT_FORMAT = 'study-hub';
 export const EXPORT_VERSION = 1;

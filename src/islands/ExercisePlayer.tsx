@@ -154,23 +154,21 @@ export default function ExercisePlayer({
   // localStorage; l'effetto qui sotto rimette variante, risposte, suggerimenti e correzione.
   /** Punteggio scelto negli esercizi da autovalutare (per salvarlo). */
   const selfResult = useRef<number | null>(null);
-  const restored = useRef(false);
   const firstSave = useRef(true);
   /** Correzione da rifare appena il contenuto della variante salvata è pronto. */
-  const pendingCheck = useRef<{ self?: number } | null>(null);
+  const pendingCheck = useRef<object | null>(null);
   /** Seme a cui appartiene `content` (il contenuto della variante vecchia resta finché arriva la nuova). */
   const contentSeed = useRef<number | null>(null);
   useEffect(() => {
     const saved = loadExerciseState(courseId, exercise.id);
-    restored.current = true;
     if (!saved) return;
     if (generated && saved.seed !== undefined && saved.seed !== seed) setSeed(saved.seed);
     setFields(saved.fields);
     setPicked(saved.picked);
     setHints(saved.hints);
     setRevealed(saved.revealed);
-    if (saved.checked || saved.self !== undefined)
-      pendingCheck.current = saved.self !== undefined ? { self: saved.self } : {};
+    selfResult.current = saved.self ?? null;
+    if (saved.checked || saved.self !== undefined) pendingCheck.current = {};
     if (saved.hints > 0 || saved.revealed > 0 || saved.checked) loadDetails();
   }, []);
 
@@ -180,10 +178,9 @@ export default function ExercisePlayer({
     if (!pending || !content) return;
     if (generated && !staticVariant && contentSeed.current !== seed) return;
     pendingCheck.current = null;
-    if (pending.self !== undefined) {
-      const sc = pending.self;
-      setResult({ status: sc === 1 ? 'correct' : sc > 0 ? 'partial' : 'wrong', score: sc, fields: [] });
-    } else setResult(gradeNow(fieldsRef.current));
+    const sc = selfResult.current;
+    if (sc !== null) setResult(selfGraded_(sc));
+    else setResult(gradeNow(fieldsRef.current));
   }, [content, seed]);
 
   // Salvataggio (con un attimo di attesa mentre si scrive) e subito alla chiusura della pagina.
@@ -194,14 +191,15 @@ export default function ExercisePlayer({
       firstSave.current = false;
       return;
     }
-    if (!restored.current || pendingCheck.current) return;
+    if (pendingCheck.current) return;
     const state = {
       ...(generated ? { seed } : {}),
       fields,
       picked,
       hints,
       revealed,
-      checked: !!result && result.status !== 'blank' && result.status !== 'invalid' && !selfResult.current,
+      checked:
+        !!result && result.status !== 'blank' && result.status !== 'invalid' && selfResult.current === null,
       ...(selfResult.current !== null ? { self: selfResult.current } : {}),
     };
     const write = () => {
@@ -244,6 +242,12 @@ export default function ExercisePlayer({
   const H = `h${headingLevel}` as 'h2' | 'h3';
   const title = number !== undefined ? t(lang, 'exercise.title', { n: number }) : exercise.title;
 
+  const selfGraded_ = (score: number): MultiResult => ({
+    status: score === 1 ? 'correct' : score > 0 ? 'partial' : 'wrong',
+    score,
+    fields: [],
+  });
+
   function gradeNow(current: string[]): MultiResult {
     return content!.choices?.length
       ? gradeChoice({ correct: content!.choices.flatMap((c, i) => (c.correct ? [i] : [])) }, picked)
@@ -273,7 +277,7 @@ export default function ExercisePlayer({
   const selfGrade = (score: number) => {
     selfResult.current = score;
     saveAttempt(courseId, exercise.id, { at: Date.now(), score });
-    setResult({ status: score === 1 ? 'correct' : score > 0 ? 'partial' : 'wrong', score, fields: [] });
+    setResult(selfGraded_(score));
   };
 
   const detailsStatus =

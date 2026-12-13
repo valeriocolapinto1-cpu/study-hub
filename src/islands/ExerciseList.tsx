@@ -8,7 +8,8 @@
  */
 import { useMemo, useState } from 'preact/hooks';
 import type { TopicInfo } from '../engine/course-data';
-import { loadExstate, type ExstateFile } from '../engine/exstate';
+import type { ExstateFile } from '../engine/exstate';
+import { loadExstate } from '../engine/exstate-data';
 import { exerciseStatus, loadProgress, type ExerciseStatus, type ProgressState } from '../engine/progress';
 import { useStored } from './lib/hooks';
 import { t, type Lang } from './lib/i18n';

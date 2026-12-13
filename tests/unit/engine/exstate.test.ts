@@ -1,5 +1,6 @@
 import { afterEach, beforeEach, describe, expect, it } from 'vitest';
 import * as E from '../../../src/engine/exstate';
+import * as D from '../../../src/engine/exstate-data';
 import * as S from '../../../src/engine/storage';
 import * as X from '../../../src/engine/exportImport';
 
@@ -35,7 +36,7 @@ describe('stato dell’esercizio in corso', () => {
     E.saveExerciseState('c', 'a', st(), 1);
     E.saveExerciseState('c', 'b', st(), 2);
     E.saveExerciseState('c', 'a', null);
-    expect(Object.keys(E.loadExstate('c').items)).toEqual(['b']);
+    expect(Object.keys(D.loadExstate('c').items)).toEqual(['b']);
     const blank = { fields: ['', ''], picked: [], hints: 0, revealed: 0, checked: false, seed: 7 };
     expect(E.isBlankState(blank, 7)).toBe(true);
     expect(E.isBlankState({ ...blank, seed: 8 }, 7)).toBe(false);
@@ -45,8 +46,8 @@ describe('stato dell’esercizio in corso', () => {
 
   it('normalizza valori corrotti senza lanciare', () => {
     for (const bad of [null, 'x', 5, [], { items: 3 }, { items: { a: 'no', b: null, c: { at: -1 } } }])
-      expect(E.sanitizeExstate(bad).items).toEqual({});
-    const s = E.sanitizeExerciseState({
+      expect(D.sanitizeExstate(bad).items).toEqual({});
+    const s = D.sanitizeExerciseState({
       at: 5,
       fields: ['ok', 3, 'x'.repeat(500)],
       picked: [1, 1, -2, 2.5, 'a', 3],
@@ -60,13 +61,13 @@ describe('stato dell’esercizio in corso', () => {
     expect(s.picked).toEqual([1, 3]);
     expect([s.hints, s.revealed, s.checked, s.seed, s.self]).toEqual([50, 0, false, undefined, undefined]);
     S.write('c', 'exstate', 'rotto');
-    expect(E.loadExstate('c')).toEqual({ v: 1, items: {} });
+    expect(D.loadExstate('c')).toEqual({ v: 1, items: {} });
   });
 
   it('ricorda al massimo EXSTATE_MAX esercizi, i più recenti', () => {
     const items: Record<string, unknown> = {};
     for (let i = 1; i <= E.EXSTATE_MAX + 20; i++) items[`e${i}`] = { at: i, ...st() };
-    const f = E.sanitizeExstate({ v: 1, items });
+    const f = D.sanitizeExstate({ v: 1, items });
     expect(Object.keys(f.items)).toHaveLength(E.EXSTATE_MAX);
     expect(f.items['e1']).toBeUndefined();
     expect(f.items[`e${E.EXSTATE_MAX + 20}`]).toBeDefined();
@@ -93,7 +94,7 @@ describe('stato dell’esercizio in corso', () => {
     expect(file.ok).toBe(true);
     if (!file.ok) return;
     X.applyImport(file.file, 'merge');
-    const items = E.loadExstate('c').items;
+    const items = D.loadExstate('c').items;
     expect(items['a']!.hints).toBe(3);
     expect(items['b']!.hints).toBe(2);
     expect(items['d']).toBeDefined();
